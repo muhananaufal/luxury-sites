@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurora Suite · Hotel della Riva (design study)</title>
+  <meta name="description" content="Design study: a recreation of a luxury hotel room page with a fictional brand and placeholder imagery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Josefin+Sans:wght@400;600&family=Karla:wght@200..800&family=Mrs+Saint+Delafield&display=block">
+  <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/suite.css">
+</head>
+<body data-page="suite">
+  <div id="chrome-top"></div>
+  <main>
+    <section class="s-top">
+      <div class="s-img" id="imgTop">
+        <div class="mk-up t-1500io"><div class="mk-in t-1500io"><img class="media t-1500io" src="./img/suite-bed.svg" alt=""></div></div>
+      </div>
+      <div class="s-layer" id="imgLayer">
+        <div class="macro upper center"><h1 data-split="words" data-step="50" data-fx="fx-pop2 t-2000 rw">Aurora Suite</h1></div>
+      </div>
+      <div class="scroll-down" id="scrollDown" role="button" tabindex="0" aria-label="Scroll down">
+        <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="#fff" stroke-width="1.2" transform="rotate(-90 24 24)"/></svg>
+        <svg class="arrow fx-fade t-1000 dl" style="--d:600ms" viewBox="0 0 14 10"><path d="M0 5h12.5M8.5 1l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
+        <div class="cap upper"><span class="fx-slide t-800 dl" style="--d:300ms">Scroll down</span></div>
+      </div>
+    </section>
+
+    <section class="s-intro">
+      <div class="intro-copy">
+        <div class="lead center rv"><p data-split="lines">Washed in the clear light of the coast, the <a href="#">Aurora</a> Suite is a bright and private retreat made for slow mornings.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="s-split">
+        <div class="s-split-l"><div class="clip"><img class="media rv" data-px="5" src="./img/suite-arch.svg" alt=""></div></div>
+        <div class="s-split-r">
+          <div class="txt"><div class="para rv"><p data-split="lines">Soft white walls set off cobalt details and the warmth of walnut furniture. The calm carries from the sitting room to a hidden terrace that looks <a href="#">straight over the sea</a>, a quiet corner far from the rest of the world.</p></div></div>
+          <div class="pic rv"><div class="mk-up t-3000"><div class="mk-in t-3000"><img class="t-3000" src="./img/suite-sofa.svg" alt=""></div></div></div>
+        </div>
+      </div>
+      <div class="s-info">
+        <div class="s-info-l">
+          <div class="acc">
+            <div class="acc-head"><h2 class="lead">Spaces</h2><svg class="acc-arrow" viewBox="0 0 31 31" aria-hidden="true"><rect width="31" height="31" fill="#dcb47a"/><path d="M15.5 8v15M9.5 17.5l6 5.5 6-5.5" fill="none" stroke="#faf7f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="acc-body"><div class="para"><p>34 to 42 sqm<br>Sleeps 3<br>King bed<br>Sitting area<br>Private terrace</p></div></div>
+          </div>
+          <div class="acc">
+            <div class="acc-head"><h2 class="lead">Services</h2><svg class="acc-arrow" viewBox="0 0 31 31" aria-hidden="true"><rect width="31" height="31" fill="#dcb47a"/><path d="M15.5 8v15M9.5 17.5l6 5.5 6-5.5" fill="none" stroke="#faf7f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="acc-body"><div class="para"><p>In‑room safe<br>Air conditioning<br>Iron on request<br>Hair dryer<br>Writing desk<br>Espresso machine</p></div></div>
+          </div>
+          <div class="acc">
+            <div class="acc-head"><h2 class="lead">Terms &amp; Conditions</h2><svg class="acc-arrow" viewBox="0 0 31 31" aria-hidden="true"><rect width="31" height="31" fill="#dcb47a"/><path d="M15.5 8v15M9.5 17.5l6 5.5 6-5.5" fill="none" stroke="#faf7f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="acc-body"><div class="para"><p>Free cancellation up to 7 days before arrival<br>Card guarantee at booking<br>Study page: no booking is possible</p></div></div>
+          </div>
+        </div>
+        <div class="s-info-r"><a class="emb rv" href="#book" data-emb="Book this suite"></a></div>
+      </div>
+    </section>
+
+    <section class="s-gallery">
+      <div class="g-slider">
+        <div class="g-track" id="gTrack"></div>
+      </div>
+      <a class="emb simple rv" href="#">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <rect class="sq t-1000 rw" x="24.5" y="24.5" width="23" height="23" fill="#dcb47a"/>
+          <path class="sq corner t-1000 rw dl" style="--d:100ms" d="M5 5h28v10H15v18H5zM67 5v28H57V15H39V5zM5 67V39h10v18h18v10zM67 67H39V57h18V39h10z" fill="#0b406f"/>
+        </svg>
+        <div class="label"><span class="fx-slide t-1500 dl" style="--d:300ms">View all pictures</span></div>
+      </a>
+    </section>
+
+    <section class="s-cta">
+      <div class="macro upper center"><h2>View <em class="script">other</em> Rooms</h2></div>
+      <div class="cta-row">
+        <a class="cta" href="./suite.html"><div class="lead">Riva Suite</div><span class="sqb"></span></a>
+        <a class="cta" href="./suite.html"><div class="lead">Celeste Suite</div><span class="sqb"></span></a>
+        <a class="cta" href="./suite.html"><div class="lead">Junior Suite</div><span class="sqb"></span></a>
+        <a class="cta" href="./suite.html"><div class="lead">Deluxe Sea View Rooms</div><span class="sqb"></span></a>
+        <a class="cta" href="./suite.html"><div class="lead">Superior</div><span class="sqb"></span></a>
+      </div>
+    </section>
+  </main>
+  <div id="chrome-bottom"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
