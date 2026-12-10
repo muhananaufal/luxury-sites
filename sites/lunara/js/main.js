@@ -118,9 +118,9 @@ onScroll(scrollY);
 const bar = document.getElementById('bar');
 const menuBtn = document.querySelector('.menu-btn');
 let lastY = scrollY;
-lenis.on('scroll', ({ scroll, direction }) => {
-  const down = direction === 1 && scroll > 0;
-  if (Math.abs(scroll - lastY) < 2) return;
+lenis.on('scroll', ({ scroll }) => {
+  if (Math.abs(scroll - lastY) < 1) return;
+  const down = scroll > lastY && scroll > 0;
   bar.classList.toggle('hide', down);
   if (!menu.classList.contains('open')) menuBtn.classList.toggle('hide', down);
   lastY = scroll;

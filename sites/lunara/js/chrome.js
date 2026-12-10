@@ -6,7 +6,7 @@ export const logo = `<svg class="logo-svg" viewBox="0 0 129 20" aria-label="Luna
     <path d="M10.5 2.2a8 8 0 1 0 6.6 12.4 6.4 6.4 0 1 1-6.6-12.4z"/>
     <path d="M2.6 12.6c2.2-1.2 4.2-1.2 6.2 0s4 1.2 6.2 0" stroke-linecap="round"/>
   </g>
-  <text x="26" y="16" fill="currentColor" font-family="'Noto Serif Display', Georgia, serif" font-weight="100" font-size="19" letter-spacing="3.4">LUNARA</text>
+  <text x="26" y="16" fill="currentColor" font-family="Newsreader, Georgia, serif" font-weight="200" font-size="19" letter-spacing="3.4">LUNARA</text>
 </svg>`;
 
 const roll = (label, tag = 'span', cls = '') => `<span class="roll${cls ? ' ' + cls : ''}"><${tag}>${label}</${tag}><${tag}>${label}</${tag}></span>`;
@@ -65,9 +65,9 @@ export const header = () => `
 // fictional recognitions, drawn as simple type marks
 const badges = [
   `<svg viewBox="0 0 200 100"><circle cx="34" cy="50" r="22" fill="none" stroke="currentColor"/><path d="M24 50l7 7 14-15" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="66" y="46" font-size="13" letter-spacing="1.6" fill="currentColor" font-family="Instrument Sans, sans-serif">QUIET ISLES</text><text x="66" y="63" font-size="9" letter-spacing="1.2" fill="currentColor" font-family="Instrument Sans, sans-serif">STAY GUIDE · 2026</text></svg>`,
-  `<svg viewBox="0 0 106 100"><g fill="currentColor">${[0, 1, 2, 3, 4].map((i) => `<path transform="translate(${15 + i * 17} 22)" d="M6 0l1.8 4.2 4.4.3-3.4 2.8 1.1 4.3L6 9.3 2.1 11.6l1.1-4.3L0 4.5l4.4-.3z"/>`).join('')}</g><text x="53" y="62" text-anchor="middle" font-size="16" fill="currentColor" font-family="'Noto Serif Display', serif">Atoll Review</text><text x="53" y="80" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="currentColor" font-family="Instrument Sans, sans-serif">FIVE STAR · 2026</text></svg>`,
-  `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-dasharray="2 4"/><text x="100" y="96" text-anchor="middle" font-size="18" fill="currentColor" font-family="'Noto Serif Display', serif">Slow Travel</text><text x="100" y="118" text-anchor="middle" font-size="10" letter-spacing="2" fill="currentColor" font-family="Instrument Sans, sans-serif">MEMBER</text></svg>`,
-  `<svg viewBox="0 0 200 86"><text x="100" y="40" text-anchor="middle" font-size="22" letter-spacing="4" fill="currentColor" font-family="'Noto Serif Display', serif">LAGOON</text><path d="M40 52h120" stroke="currentColor"/><text x="100" y="70" text-anchor="middle" font-size="9" letter-spacing="2.4" fill="currentColor" font-family="Instrument Sans, sans-serif">COLLECTION</text></svg>`,
+  `<svg viewBox="0 0 106 100"><g fill="currentColor">${[0, 1, 2, 3, 4].map((i) => `<path transform="translate(${15 + i * 17} 22)" d="M6 0l1.8 4.2 4.4.3-3.4 2.8 1.1 4.3L6 9.3 2.1 11.6l1.1-4.3L0 4.5l4.4-.3z"/>`).join('')}</g><text x="53" y="62" text-anchor="middle" font-size="16" fill="currentColor" font-family="Newsreader, serif">Atoll Review</text><text x="53" y="80" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="currentColor" font-family="Instrument Sans, sans-serif">FIVE STAR · 2026</text></svg>`,
+  `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor"/><circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-dasharray="2 4"/><text x="100" y="96" text-anchor="middle" font-size="18" fill="currentColor" font-family="Newsreader, serif">Slow Travel</text><text x="100" y="118" text-anchor="middle" font-size="10" letter-spacing="2" fill="currentColor" font-family="Instrument Sans, sans-serif">MEMBER</text></svg>`,
+  `<svg viewBox="0 0 200 86"><text x="100" y="40" text-anchor="middle" font-size="22" letter-spacing="4" fill="currentColor" font-family="Newsreader, serif">LAGOON</text><path d="M40 52h120" stroke="currentColor"/><text x="100" y="70" text-anchor="middle" font-size="9" letter-spacing="2.4" fill="currentColor" font-family="Instrument Sans, sans-serif">COLLECTION</text></svg>`,
 ];
 
 export const footer = () => `
