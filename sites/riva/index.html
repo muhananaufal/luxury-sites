@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel della Riva · Amalfi (design study)</title>
+  <meta name="description" content="Design study: a recreation of a luxury hotel homepage with a fictional brand and placeholder imagery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Lexend+Giga:wght@400;500&family=Karla:wght@200..800&family=WindSong&display=block">
+  <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/home.css">
+</head>
+<body data-page="home">
+  <div id="chrome-top"></div>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-card t-3000" id="heroCard"></div>
+      <div class="hero-layer">
+        <div class="hero-logo" id="heroLogo" aria-label="Hotel della Riva, Amalfi">
+          <svg viewBox="0 0 216 111" aria-hidden="true">
+            <g class="fx-pop t-1500">
+              <path d="M86 1h44v31c0 14-10 23-22 26-12-3-22-12-22-26z" fill="#fff" stroke="#0b406f" stroke-width="1.8"/>
+              <path d="M89.5 4.5h37v27c0 11.5-8 19.5-18.5 22.5-10.5-3-18.5-11-18.5-22.5z" fill="none" stroke="#0b406f" stroke-width="0.8"/>
+              <path d="M108 4.5v49.5M89.5 27h37" stroke="#0b406f" stroke-width="0.8"/>
+              <path d="M92 11c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0M92 16c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0M92 21c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0" fill="none" stroke="#0b406f" stroke-width="0.8"/>
+              <path d="M117.5 8l1.8 5.3h5.5l-4.5 3.3 1.7 5.3-4.5-3.3-4.5 3.3 1.7-5.3-4.5-3.3h5.5z" fill="none" stroke="#0b406f" stroke-width="0.8"/>
+              <path d="M94 35l4 10 4-10M113 40h11M113 44h11M118.5 34v15" fill="none" stroke="#0b406f" stroke-width="0.8"/>
+              <circle cx="108" cy="27" r="5.6" fill="#fff" stroke="#0b406f" stroke-width="1"/>
+            </g>
+            <g class="fx-pop t-1500 dl" style="--d:100ms">
+              <text x="108" y="83" text-anchor="middle" textLength="216" lengthAdjust="spacingAndGlyphs" font-family="Lexend Giga" font-weight="500" font-size="17" fill="#0b406f">HOTEL della RIVA</text>
+            </g>
+            <g class="fx-pop t-1500 dl" style="--d:200ms">
+              <text x="108" y="98" text-anchor="middle" textLength="79" lengthAdjust="spacing" font-family="Lexend Giga" font-size="7.4" fill="#0b406f">AMALFI</text>
+            </g>
+            <path class="fx-pop t-1500 dl" style="--d:250ms" d="M84 103.5l1 2.6h2.8l-2.3 1.6.9 2.7-2.4-1.7-2.4 1.7.9-2.7-2.3-1.6h2.8z" fill="#0b406f"/>
+            <path class="fx-pop t-1500 dl" style="--d:300ms" d="M96 103.5l1 2.6h2.8l-2.3 1.6.9 2.7-2.4-1.7-2.4 1.7.9-2.7-2.3-1.6h2.8z" fill="#0b406f"/>
+            <path class="fx-pop t-1500 dl" style="--d:350ms" d="M108 103.5l1 2.6h2.8l-2.3 1.6.9 2.7-2.4-1.7-2.4 1.7.9-2.7-2.3-1.6h2.8z" fill="#0b406f"/>
+            <path class="fx-pop t-1500 dl" style="--d:400ms" d="M120 103.5l1 2.6h2.8l-2.3 1.6.9 2.7-2.4-1.7-2.4 1.7.9-2.7-2.3-1.6h2.8z" fill="#0b406f"/>
+            <path class="fx-pop t-1500 dl" style="--d:450ms" d="M132 103.5l1 2.6h2.8l-2.3 1.6.9 2.7-2.4-1.7-2.4 1.7.9-2.7-2.3-1.6h2.8z" fill="#0b406f"/>
+          </svg>
+        </div>
+        <div class="hero-pic pic fx-lift2 fx-fade t-3000" id="heroPic"><img src="./img/photos/hero-window.jpg" alt=""></div>
+        <div class="hero-vid pic fx-lift2 fx-fade t-3000" id="heroVid"><img src="./img/photos/hero-sea.jpg" alt=""></div>
+        <div class="hero-text">
+          <div class="macro upper" id="heroTitle">
+            <h1 data-split="words" data-fx="fx-rise t-3000 rw">A Slower<span class="brk"></span>Shade of Blue</h1>
+          </div>
+        </div>
+        <div class="scroll-down" id="scrollDown" role="button" tabindex="0" aria-label="Scroll down">
+          <svg class="ring" viewBox="0 0 48 48"><circle cx="24.9" cy="24.875" r="22.45" fill="none" stroke="#72402d" stroke-width="1.2" transform="rotate(-90 24.9 24.875)"/></svg>
+          <svg class="arrow fx-fade t-1000 dl" style="--d:600ms" viewBox="0 0 14 10"><path d="M0 5h13.6M8 0.1l5.6 4.9-5.6 4.9" fill="none" stroke="#72402d" stroke-width="1"/></svg>
+          <div class="cap upper"><span class="fx-slide t-800 dl" style="--d:300ms">Scroll down</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="lead center rv"><p data-split="lines">A small boutique hotel set high above the bay of Amalfi, quietly keeping the memory of the poets and painters who once wintered in its rooms.</p></div>
+      </div>
+      <div class="band-90 pic"><img class="media rv" data-px="2" src="./img/photos/intro-room.jpg" alt=""></div>
+    </section>
+
+    <section class="linger">
+      <div class="linger-mid">
+        <div class="title center upper rv"><h2 data-split="words" data-fx="fx-rise t-3000 rw">Where <em class="script">calm</em> Rests</h2></div>
+        <div class="linger-row">
+          <div class="linger-txt">
+            <div class="t-400 rv" data-px="-10"><div class="para"><p data-split="lines">Old vaulted ceilings and hand‑laid terracotta floors sit in quiet conversation with the soft light of the bay and the green, terraced slopes that climb <a href="#">Monte Cerreto.</a></p></div></div>
+          </div>
+          <div class="linger-frame t-200 rv" data-px="-20">
+            <div class="fx-lift t-3000">
+              <div class="frame-a"><div class="frame-b"><div class="frame-c"><div class="pic"><img src="./img/photos/facade.jpg" alt=""></div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hideaway">
+      <div class="stripes"></div>
+      <div class="hideaway-row">
+        <div class="hideaway-l">
+          <div class="macro upper rv"><h2 data-split="words" data-fx="fx-rise t-3000 rw">A Hideaway of <em class="script">quiet</em> Light</h2></div>
+          <div class="hideaway-pic pic fx-lift t-3000 rv"><img src="./img/photos/sanctuary.jpg" alt=""></div>
+          <a class="emb rv" href="#" data-emb="Hotel"></a>
+        </div>
+        <div class="hideaway-r">
+          <div class="tall-65"><img class="media rv" data-px="5" src="./img/photos/garden.jpg" alt=""></div>
+        </div>
+      </div>
+      <div class="stripes"></div>
+    </section>
+
+    <section class="stay">
+      <div class="mid-col">
+        <div class="copy-30 lead center rv"><p data-split="lines">With only twenty‑nine rooms and suites, every small courtesy arrives unhurried and is shaped with care around each guest’s own pace of living.</p></div>
+        <div class="titled shift">
+          <div class="pic fx-lift t-3000 rv"><img src="./img/photos/fan.jpg" alt=""></div>
+          <div class="macro upper suites-title rv"><h2 data-split="words" data-fx="fx-rise t-3000 rw">Suites <em class="script">and</em> Rooms</h2></div>
+        </div>
+      </div>
+      <div class="rooms">
+        <div class="rooms-pattern"></div>
+        <a class="room col r1 rv" href="./suite.html">
+          <div class="pic tall fx-lift t-3000"><img src="./img/photos/room-1.jpg" alt=""><div class="cap">Aurora Suite</div></div>
+          <span class="sqb lbl-l gap-t end fx-lift t-3000"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></span>
+        </a>
+        <a class="room col r2 rv" href="./suite.html">
+          <span class="sqb fx-lift t-3000"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></span>
+          <div class="pic gap-t fx-lift t-3000"><img src="./img/photos/room-2.jpg" alt=""><div class="cap">Riva Suite</div></div>
+        </a>
+        <a class="room r3 rv" href="./suite.html">
+          <div class="pic fx-lift t-3000"><img src="./img/photos/room-3.jpg" alt=""><div class="cap">Celeste Suite</div></div>
+          <span class="sqb gap-l fx-lift t-3000"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></span>
+        </a>
+        <a class="room r4 rv" href="./suite.html">
+          <span class="sqb lbl-l fx-lift t-3000"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></span>
+          <div class="pic gap-l fx-lift t-3000"><img src="./img/photos/room-4.jpg" alt=""><div class="cap">Junior Suite</div></div>
+        </a>
+        <a class="room col r5 rv" href="./suite.html">
+          <div class="pic fx-lift t-3000"><img src="./img/photos/room-5.jpg" alt=""><div class="cap">Deluxe Sea View Rooms</div></div>
+          <span class="sqb gap-t fx-lift t-3000"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></span>
+        </a>
+        <a class="room col r6 rv" href="./suite.html">
+          <span class="sqb"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></span>
+          <div class="pic tall gap-t fx-lift t-3000"><img src="./img/photos/room-6.jpg" alt=""><div class="cap">Superior</div></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="dining">
+      <div class="mid-col">
+        <div class="copy-40 lead center rv"><p data-split="lines">Under the old lemon pergola, meals follow the slow arc of the southern sun, from an early spritz at the <a href="#">Limonaia Bar</a> in the garden to long candlelit suppers beneath the stars at <a href="#">Ristorante Riva</a>.</p></div>
+        <div class="titled">
+          <div class="pic fx-lift t-3000 rv"><img src="./img/photos/aperitif.jpg" alt=""></div>
+          <div class="macro upper dining-title rv"><h2 data-split="words" data-fx="fx-rise t-3000 rw">Garden <em class="script">alfresco</em> Dining</h2></div>
+        </div>
+      </div>
+      <div class="dine">
+        <div class="chain"></div>
+        <div class="dine-row">
+          <div class="dine-l"><div class="tall-65"><img class="media rv" data-px="5" src="./img/photos/table.jpg" alt=""></div></div>
+          <div class="dine-r">
+            <div class="para center rv"><p data-split="lines">Across the shared terrace the kitchen honours the coastline. Here the chef turns fresh produce from nearby farms and the morning catch into a menu of quiet precision and simple, honest flavour.</p></div>
+            <div class="dine-pic pic rv"><div class="mk-up t-3000"><div class="mk-in t-3000"><img class="t-3000" src="./img/photos/glass.jpg" alt=""></div></div></div>
+            <a class="emb rv" href="#" data-emb="Book a table now"></a>
+          </div>
+        </div>
+        <div class="chain"></div>
+        <div class="band-100 pic"><img class="media rv" data-px="2" src="./img/photos/pool.jpg" alt=""></div>
+      </div>
+    </section>
+
+    <section class="wellness">
+      <div class="well">
+        <div class="title center upper rv"><h2 data-split="words" data-fx="fx-rise t-3000 rw">Wellness <em class="script">and</em> Fitness</h2></div>
+        <div class="trio">
+          <div class="trio-side rv" data-px="-10"><div class="pic fx-lift2 t-3000"><img src="./img/photos/gym-1.jpg" alt=""></div></div>
+          <div class="trio-mid">
+            <div class="para rv"><p data-split="lines">Beneath the stone vaults of the former olive press, our training room pairs the character of ancient walls with modern equipment. Wide windows open straight onto the sea, turning every early session into a slow, quiet and restorative moment of calm.</p></div>
+            <a class="sqb t-1500 rv" href="#"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></a>
+          </div>
+          <div class="trio-side rv" data-px="-5"><div class="pic tall mt-5 fx-lift2 t-3000 dl" style="--d:200ms"><img src="./img/photos/gym-2.jpg" alt=""></div></div>
+        </div>
+      </div>
+      <div class="wide-612 pic"><img src="./img/photos/arches.jpg" alt=""></div>
+    </section>
+
+    <section class="concierge">
+      <div class="conc">
+        <div class="title center upper rv"><h2 data-split="words" data-fx="fx-rise t-3000 rw">Your <em class="script">personal</em> Concierge</h2></div>
+        <div class="conc-row">
+          <div class="conc-col rv" data-px="-10"><div class="pic mask-pic rv"><div class="mk-up t-3000"><div class="mk-in t-3000"><img class="t-3000" src="./img/photos/curator-1.jpg" alt=""></div></div></div></div>
+          <div class="conc-col pad rv" data-px="-5"><div class="pic sq fx-lift2 t-3000"><img src="./img/photos/curator-2.jpg" alt=""></div></div>
+          <div class="conc-col">
+            <div class="para rv"><p data-split="lines">Our concierge desk plans each day with the care of an artisan. Quietly on hand at any hour, they shape your wishes into unhurried journeys along the coast and out to the nearby islands.</p></div>
+            <a class="sqb t-1500 rv" href="#"><span class="label mk-side t-1000"><span class="mk-in t-1000">View more</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="chrome-bottom"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

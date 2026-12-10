@@ -1,0 +1,172 @@
+{
+  "hero-window": {
+    "from": "hero-window",
+    "i": 5,
+    "max": 900
+  },
+  "hero-sea": {
+    "from": "wp-hero-sea",
+    "i": 4,
+    "max": 1400
+  },
+  "intro-room": {
+    "from": "intro-room",
+    "i": 2,
+    "max": 2048
+  },
+  "facade": {
+    "from": "facade",
+    "i": 3,
+    "max": 1000
+  },
+  "sanctuary": {
+    "from": "sanctuary",
+    "i": 2,
+    "max": 1400
+  },
+  "garden": {
+    "from": "garden",
+    "i": 3,
+    "max": 1600
+  },
+  "fan": {
+    "from": "fan",
+    "i": 6,
+    "max": 1000
+  },
+  "room-1": {
+    "from": "room-1",
+    "i": 5,
+    "max": 1000
+  },
+  "room-2": {
+    "from": "room-2",
+    "i": 3,
+    "max": 1000
+  },
+  "room-3": {
+    "from": "room-2",
+    "i": 2,
+    "max": 1000
+  },
+  "room-4": {
+    "from": "room-4",
+    "i": 2,
+    "max": 1000
+  },
+  "room-5": {
+    "from": "room-6",
+    "i": 5,
+    "max": 1000
+  },
+  "room-6": {
+    "from": "room-6",
+    "i": 1,
+    "max": 1000
+  },
+  "aperitif": {
+    "from": "aperitif",
+    "i": 1,
+    "max": 1000
+  },
+  "table": {
+    "from": "table",
+    "i": 1,
+    "max": 1600
+  },
+  "glass": {
+    "from": "glass",
+    "i": 4,
+    "max": 1200
+  },
+  "pool": {
+    "from": "wp-pool",
+    "i": 7,
+    "max": 2048
+  },
+  "gym-1": {
+    "from": "gym-1",
+    "i": 0,
+    "max": 1000
+  },
+  "gym-2": {
+    "from": "gym-2",
+    "i": 4,
+    "max": 1000
+  },
+  "arches": {
+    "from": "wp-arches",
+    "i": 4,
+    "max": 2048
+  },
+  "curator-1": {
+    "from": "curator-1",
+    "i": 1,
+    "max": 1000
+  },
+  "curator-2": {
+    "from": "curator-2",
+    "i": 3,
+    "max": 1000
+  },
+  "footer-sea": {
+    "from": "footer-sea",
+    "i": 3,
+    "max": 2048
+  },
+  "suite-bed": {
+    "from": "wp-suite-bed",
+    "i": 2,
+    "max": 2048
+  },
+  "suite-arch": {
+    "from": "wp-suite-arch",
+    "i": 0,
+    "max": 1400
+  },
+  "suite-sofa": {
+    "from": "suite-sofa",
+    "i": 2,
+    "max": 1400
+  },
+  "gal-1": {
+    "from": "gal-1",
+    "i": 1,
+    "max": 1000
+  },
+  "gal-2": {
+    "from": "gal-2",
+    "i": 2,
+    "max": 1000
+  },
+  "gal-3": {
+    "from": "gal-3",
+    "i": 1,
+    "max": 1000
+  },
+  "gal-4": {
+    "from": "gal-4",
+    "i": 1,
+    "max": 1000
+  },
+  "gal-5": {
+    "from": "gal-5",
+    "i": 7,
+    "max": 1000
+  },
+  "gal-6": {
+    "from": "gal-6",
+    "i": 6,
+    "max": 1000
+  },
+  "gal-7": {
+    "from": "gal-7",
+    "i": 3,
+    "max": 1000
+  },
+  "gal-8": {
+    "from": "gal-8",
+    "i": 2,
+    "max": 1000
+  }
+}
