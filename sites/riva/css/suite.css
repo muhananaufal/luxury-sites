@@ -72,3 +72,50 @@
 @media (min-width: 1441px) {
   .cta .lead { font-size: 1.55vw; line-height: 3.25vw; letter-spacing: 0.0775vw; }
 }
+
+/* phones and small tablets (768px and below): one column; fitted from the reference at 320 and 768px */
+@media (max-width: 768px) {
+  .s-top { height: 60vh; }
+  .s-img { height: 100%; margin: 0; }
+  .s-layer { inset: 0; width: 100%; height: 100%; }
+  .s-layer .macro { left: 30px; bottom: 30px; width: calc(100% - 60px); line-height: 55px; text-align: left; }
+  .s-top .scroll-down { display: none; }
+
+  .s-intro .intro-copy .lead { width: auto; }
+
+  .s-split { flex-direction: column; height: auto; margin-top: 15px; padding: 0 15px; }
+  .s-split-l { width: 100%; }
+  .s-split-l .clip { height: 138vw; }
+  .s-split-r { width: auto; margin-top: 45px; }
+  .s-split-r .txt { display: block; width: auto; margin: 0; }
+  .s-split-r .pic { width: 100%; height: 75vw; margin-top: 45px; }
+
+  .s-info { flex-direction: column; margin-top: 45px; padding: 0 5vw; }
+  .s-info-l { width: auto; margin: 0; }
+  .acc { padding: 0; }
+  .acc + .acc .acc-head { margin-top: 0; }
+  .acc-head { height: 50px; padding: 0 15px; }
+  .acc-body { margin-top: 0; padding: 0 15px; }
+  .acc-arrow { width: 25px; height: 31px; }
+  .s-info-r { width: auto; margin-top: 30px; }
+
+  .s-gallery { margin-top: 30px; }
+  .g-slider { margin: 0 15px; }
+  .g-track { animation-name: g-run-m; }
+  .g-track .pic { width: calc(100vw - 30px); height: 75vw; margin: 0 7.5px; }
+  .g-track .pic.v { width: 50vw; }
+  .s-gallery .emb { margin-top: 30px; }
+  .emb.simple svg { height: 70px; }
+
+  .s-cta { margin-top: 60px; }
+  .s-cta .macro { height: auto; }
+  .s-cta .macro .script { display: inline-block; font-size: 40px; line-height: 60px; vertical-align: top; }
+  .cta-row { flex-wrap: wrap; justify-content: center; margin-top: 15px; }
+  .cta, .cta:first-child, .cta:last-child { flex: none; width: 50%; height: calc(12.5vw + 2px); border: 0; border-bottom: 2px solid var(--gold); }
+  .cta:nth-child(odd) { border-right: 1px solid var(--gold); }
+  .cta:nth-child(even) { border-left: 1px solid var(--gold); }
+  .cta:last-child { width: calc(50% - 1px); height: 12.5vw; border-right: 0; border-bottom: 0; }
+  .cta .lead { font-size: 3.8vw; line-height: 45px; letter-spacing: 0.05em; }
+  .cta .sqb { display: none; }
+}
+@keyframes g-run-m { from { transform: translateX(0); } to { transform: translateX(calc(-100% + 100vw - 30px)); } }
