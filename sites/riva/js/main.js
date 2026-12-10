@@ -45,38 +45,56 @@ const splitWords = (host) => {
 };
 
 const splitLines = (p) => {
-  // wrap every word (keeping links intact) so line membership can be read from offsetTop
+  // Wrap every word, including the words inside inline elements such as links, so line membership
+  // can be read from offsetTop. Each token remembers the inline element it came from; an element that
+  // wraps across lines is rebuilt as one shallow copy per line.
   const tokens = [];
-  for (const child of [...p.childNodes]) {
-    if (child.nodeType === Node.TEXT_NODE) {
-      for (const part of child.textContent.split(/(\s+)/)) {
-        if (!part) continue;
-        if (/^\s+$/.test(part)) { tokens.push(document.createTextNode(' ')); continue; }
-        const s = document.createElement('span');
-        s.textContent = part;
-        tokens.push(s);
-      }
-    } else {
-      tokens.push(child);
+  const tokenize = (text, owner) => {
+    for (const part of text.split(/(\s+)/)) {
+      if (!part) continue;
+      const space = /^\s+$/.test(part);
+      const node = space ? document.createTextNode(' ') : document.createElement('span');
+      if (!space) node.textContent = part;
+      tokens.push({ node, owner, space });
     }
+  };
+  for (const child of [...p.childNodes]) {
+    if (child.nodeType === Node.TEXT_NODE) tokenize(child.textContent, null);
+    else if (child.nodeType === Node.ELEMENT_NODE) tokenize(child.textContent, child);
   }
-  p.replaceChildren(...tokens);
+  // measure with every word in place, owners' words sitting inside a copy of their owner
+  const measure = [];
+  let open = null;
+  for (const t of tokens) {
+    if (!t.owner) { open = null; measure.push(t.node); continue; }
+    if (!open || open.src !== t.owner) { open = { src: t.owner, el: t.owner.cloneNode(false) }; measure.push(open.el); }
+    open.el.append(t.node);
+  }
+  p.replaceChildren(...measure);
   const lines = [];
   let top = null;
-  for (const tok of tokens) {
-    if (tok.nodeType === Node.TEXT_NODE) { lines.at(-1)?.push(tok); continue; }
-    const y = tok.offsetTop;
+  for (const t of tokens) {
+    if (t.space) { lines.at(-1)?.push(t); continue; }
+    const y = t.node.offsetTop;
     if (top === null || y > top + 2) { lines.push([]); top = y; }
-    lines.at(-1).push(tok);
+    lines.at(-1).push(t);
   }
-  const rows = lines.map((nodes, i) => {
+  const rows = lines.map((line, i) => {
     const row = document.createElement('span');
     row.className = 'ln';
     const inner = document.createElement('span');
     inner.className = 'fx-slide t-2000 rw dl';
     inner.style.setProperty('--d', `${i * 100}ms`);
-    while (nodes.length && nodes.at(-1).nodeType === Node.TEXT_NODE) nodes.pop();
-    for (const n of nodes) inner.append(n.nodeType === Node.ELEMENT_NODE && !n.attributes.length && n.tagName === 'SPAN' ? n.textContent : n);
+    while (line.length && line.at(-1).space) line.pop();
+    while (line.length && line[0].space) line.shift();
+    let cur = null;
+    for (const t of line) {
+      const text = t.space ? ' ' : t.node.textContent;
+      if (!t.owner) { cur = null; inner.append(text); continue; }
+      if (!cur || cur.src !== t.owner) { cur = { src: t.owner, el: t.owner.cloneNode(false) }; inner.append(cur.el); }
+      cur.el.append(text);
+    }
+    inner.normalize();
     row.append(inner);
     return row;
   });
