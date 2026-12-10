@@ -33,6 +33,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* margins compensate the substitute script face so line boxes match the reference (82px / 92px at 1440) */
 .title .script { font-size: 4.5vw; line-height: 5.5vw; margin-bottom: 0.0556vw; }
 .macro .script { font-size: 5.4vw; line-height: 6vw; margin-bottom: -0.5833vw; }
+/* Height of a macro line that carries a script word, by the baseline model described at .title:
+   Parisian 4.8vw / 6.25vw beside a script word 5.4vw / 6vw. Applied where such a line is used. */
+.macro {
+  --m-a1: round(down, calc(round(4.416vw, 1px) + (6.25vw - round(4.416vw, 1px) - round(1.296vw, 1px)) / 2), 1px);
+  --m-a2: round(down, calc(round(10.557vw, 1px) + (6vw - round(10.557vw, 1px) - round(6.9012vw, 1px)) / 2), 1px);
+  --m-h: calc(max(var(--m-a1), var(--m-a2)) + max(6.25vw - var(--m-a1), 6vw - var(--m-a2)));
+}
 /* Reference title box: a Parisian line (3.2vw / 5vw, ascent .92 descent .27) and a script word
    (4.5vw / 5.5vw, ascent 1.955 descent 1.278) share a baseline; each baseline is floored to whole px.
    Height = tallest ascent + deepest descent. Matches the reference at 40 of 42 widths from 1025 to 2560px, 1px off at the rest. */

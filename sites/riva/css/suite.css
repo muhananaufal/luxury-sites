@@ -2,14 +2,14 @@
 .s-top { position: relative; height: 100vh; background: var(--linen); overflow: hidden; }
 .s-img { position: relative; height: calc(100% - 96px - 2.55vw); margin: 96px 2.5vw 0; }
 .s-img .mk-up, .s-img .mk-in { position: absolute; inset: 0; overflow: hidden; }
-.s-layer { position: absolute; top: 96px; left: 2.57vw; width: 95vw; height: calc(100% - 96px - 2.55vw); overflow: hidden; }
+.s-layer { position: absolute; top: 96px; left: 2.57vw; width: 95vw; height: calc(100% - 96px - 2.5vw); overflow: hidden; }
 .s-layer::after {
   content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 20vw; opacity: 0; transform: translateY(20vw);
   background: linear-gradient(to top, rgba(0, 0, 0, 0.8) -18.68%, rgba(0, 0, 0, 0.24) 57.99%, rgba(0, 0, 0, 0) 99.73%);
   transition: transform 2s var(--e-out), opacity 2s var(--e-out);
 }
 .s-layer.on::after { opacity: 1; transform: none; }
-.s-layer .macro { position: absolute; z-index: 2; left: 0; bottom: 9.39vw; width: 100%; color: #fff; }
+.s-layer .macro { position: absolute; z-index: 2; left: 0; bottom: calc(1.75vw + 110px); width: 100%; color: #fff; }
 .s-top .scroll-down { bottom: 4.25vw; color: #fff; }
 .s-top .scroll-down circle, .s-top .scroll-down path { stroke: #fff; }
 
@@ -29,7 +29,8 @@
 .s-info-l { width: 35vw; margin-left: 2.5vw; }
 .acc { padding: 0 2.5vw 0 5vw; border-bottom: 2px solid var(--navy); cursor: pointer; }
 .acc + .acc .acc-head { margin-top: 1.25vw; }
-.acc-head { display: flex; align-items: center; justify-content: space-between; height: 1.75vw; }
+/* the reference title row is a fixed 25px; the taller heading overflows it, centred */
+.acc-head { display: flex; align-items: center; justify-content: space-between; height: 25px; }
 .acc-head .lead { text-transform: uppercase; }
 .acc-arrow { display: block; width: 31px; height: 31px; transition: transform 1s var(--e-out), opacity 1s var(--e-out); }
 .acc.open .acc-arrow { transform: rotate(180deg); }
@@ -48,12 +49,12 @@
 .g-track .pic:first-child { margin-left: 0; }
 .g-track .pic.v { width: 15vw; }
 .s-gallery .emb { margin: 5vw auto 0; width: max-content; }
-.emb.simple svg { height: 72px; }
+.emb.simple svg { height: 5vw; }
 .emb.simple .corner { transition: transform 750ms var(--e-out); transform-origin: center; transform-box: view-box; }
 .emb.simple:hover .corner { transform: scale(0.6); }
 
 .s-cta { margin-top: 10vw; }
-.s-cta .macro { position: relative; z-index: 1; }
+.s-cta .macro { position: relative; z-index: 1; height: var(--m-h); }
 .cta-row { display: flex; margin-top: 1.25vw; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
 .cta {
   position: relative; display: flex; align-items: center; justify-content: center; flex: 1; height: 12.5vw;
@@ -67,3 +68,7 @@
 .cta .sqb { position: absolute; left: calc(50% - 1.875vw); bottom: 1.5vw; transform: scale(0); transition: transform 1s var(--e-out), opacity 1s var(--e-out); }
 .cta .sqb::after { background: var(--linen); }
 .cta:hover .sqb { transform: scale(0.5); }
+
+@media (min-width: 1441px) {
+  .cta .lead { font-size: 1.55vw; line-height: 3.25vw; letter-spacing: 0.0775vw; }
+}

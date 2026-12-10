@@ -61,14 +61,7 @@
 .titled { display: flex; flex-direction: column; align-items: center; }
 .titled.shift { margin-left: 1.25vw; }
 .titled .pic { width: 18.75vw; height: 26.25vw; }
-/* Same baseline model as .title (base.css): Parisian 4.8vw / 6.25vw beside a script word 5.4vw / 6vw. */
-.titled .macro, .hideaway-l .macro {
-  position: relative; z-index: 1;
-  --m-a1: round(down, calc(round(4.416vw, 1px) + (6.25vw - round(4.416vw, 1px) - round(1.296vw, 1px)) / 2), 1px);
-  --m-a2: round(down, calc(round(10.557vw, 1px) + (6vw - round(10.557vw, 1px) - round(6.9012vw, 1px)) / 2), 1px);
-  --m-h: calc(max(var(--m-a1), var(--m-a2)) + max(6.25vw - var(--m-a1), 6vw - var(--m-a2)));
-  height: var(--m-h);
-}
+.titled .macro { position: relative; z-index: 1; height: var(--m-h); }
 /* two lines: a plain first line, then the line carrying the script word */
 .hideaway-l .macro { height: calc(6.25vw + var(--m-h)); }
 .suites-title { margin-top: -14vw; margin-left: -2.5vw; }
