@@ -161,13 +161,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ftr-band { height: 3.125vw; margin-top: 0.5625vw; background: url('../img/squares-cool.svg') repeat 0 0 / 3.125vw auto; }
 .ftr { position: relative; height: 65vw; margin-top: 1.25vw; color: var(--ink); background: rgb(252, 251, 248); }
 .ftr .pic { position: absolute; inset: 0; }
+/* linen wash over photo and wordmark, as on the reference; the text layer sits above it */
+.ftr::after { content: ''; position: absolute; inset: 0; background: rgba(250, 247, 241, 0.5); pointer-events: none; }
 .ftr-mark {
-  position: absolute; left: 0; right: 0; top: 42.2vw; text-align: center; mix-blend-mode: multiply;
-  color: rgba(11, 64, 111, 0.8); font-family: 'Lexend Giga', var(--f-text); font-weight: 500; line-height: 1; white-space: nowrap;
+  position: absolute; z-index: 1; left: 0; right: 0; top: 42.85vw; text-align: center;
+  color: rgba(11, 64, 111, 0.85); font-family: 'Lexend Giga', var(--f-text); font-weight: 500; line-height: 1; white-space: nowrap;
 }
 .ftr-mark b { display: block; font-size: 7.77vw; font-weight: 500; }
-.ftr-mark small { display: block; margin-top: 2.35vw; padding-left: 2.2vw; font-size: 4.15vw; font-weight: 400; letter-spacing: 2.2vw; }
-.ftr-layer { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 4vw 0 1.125vw; text-align: center; }
+.ftr-mark small { display: block; margin-top: 1.7vw; padding-left: 2.2vw; font-size: 4.15vw; font-weight: 400; letter-spacing: 2.2vw; }
+.ftr-layer { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; padding: 4vw 0 1.125vw; text-align: center; }
 .ftr-layer .para b { font-weight: 400; }
 .ftr-codes { margin-top: 2.5vw; }
 .ftr-social { position: absolute; right: 2.5vw; bottom: 0; padding-bottom: 1.125vw; }
@@ -185,6 +187,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .label { font-size: 1.15vw; letter-spacing: 0.0575vw; }
   .sqb .label { top: 2.375vw; }
   .ftr-layer { justify-content: flex-end; padding-top: 0; }
+  /* the reference switches to a crop with the wordmark near the top above 1440px */
+  .ftr-mark { top: 20.35vw; }
   .ftr-addr { width: 30vw; margin: 0 auto; }
   .ftr-codes { width: 22.6vw; margin-left: auto; margin-right: auto; }
 }
