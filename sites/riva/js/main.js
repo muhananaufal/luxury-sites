@@ -173,6 +173,15 @@ const setMenu = (open) => {
   if (open) lenis.stop(); else lenis.start();
 };
 menuBtn.addEventListener('click', () => setMenu(!menuEl.classList.contains('on')));
+/* phones: a menu row opens in place when its title is tapped, closing any other */
+const phone = matchMedia('(max-width: 768px)');
+menuEl.querySelectorAll('.mcol .mhead').forEach((h) => h.addEventListener('click', () => {
+  if (!phone.matches) return;
+  const col = h.closest('.mcol');
+  const open = !col.classList.contains('open');
+  menuEl.querySelectorAll('.mcol.open').forEach((c) => c.classList.remove('open'));
+  col.classList.toggle('open', open);
+}));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 /* ambience toggle: icon only, this study ships no audio */

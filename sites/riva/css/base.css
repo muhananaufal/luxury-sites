@@ -252,4 +252,23 @@ main, .ftr { isolation: isolate; }
   .ftr-links { text-align: center; }
   .ftr-links a + a { margin-top: 0; }
   .ftr-mark { top: auto; bottom: 0; }
+
+  /* menu: a side rail with upright labels and three rows that open in place (main.js toggles .open) */
+  .menu-cols { position: absolute; top: 60px; left: 0; right: 0; bottom: 0; display: block; height: auto; }
+  .mcol {
+    width: auto; height: 68px; margin-left: 70px; padding-left: 60px; overflow: hidden;
+    transition: height 1.5s var(--e-out), background-color 1.5s var(--e-out);
+  }
+  .mcol.open { height: calc(66.667vh - 16.87px); background: var(--linen); }
+  .mcol::before { display: none; }
+  .mcol::after { top: auto; bottom: 0; left: 0; width: 100%; height: 2px; transform: scaleX(0); transform-origin: left center; }
+  .mcol:nth-child(3)::after { display: none; }
+  .mlink { margin: 1.9px 0; font-size: 16px; line-height: 35px; letter-spacing: 0.8px; }
+  .mlink::after { bottom: 6px; }
+  .mcol .mhead { flex: none; height: 68px; margin-top: 15px; cursor: pointer; }
+  .mtitle { font-size: 30px; line-height: 70px; letter-spacing: 1.5px; }
+  .mside { position: absolute; top: 0; left: 0; bottom: 0; width: 70px; border-right: 2px solid var(--gold); }
+  .mside a, .mside a:first-child { flex: 1; align-items: center; height: auto; padding: 0; }
+  .mside a:first-child { flex: none; height: 68px; }
+  .mside .mtitle { writing-mode: sideways-lr; font-size: 25px; line-height: 70px; letter-spacing: 1.25px; }
 }
