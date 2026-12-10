@@ -3,6 +3,7 @@
 // Usage: node tools/boxdiff.mjs <pairs.json> <origUrl> <cloneUrl> <w> <h> [tolerancePx]
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
+import { settle } from './settle.mjs';
 
 const [pairsFile, origUrl, cloneUrl, w, h, tolArg] = process.argv.slice(2);
 if (!cloneUrl) throw new Error('usage: boxdiff.mjs <pairs.json> <origUrl> <cloneUrl> <w> <h> [tol]');
@@ -12,7 +13,7 @@ const props = ['fontSize', 'lineHeight', 'letterSpacing', 'fontWeight', 'color',
 
 const measure = async (page, url, side) => {
   await page.goto(url, { waitUntil: 'load' });
-  await page.waitForTimeout(3500);
+  await settle(page);
   await page.addStyleTag({ content: '*,*::before,*::after{transform:none!important;transition:none!important;animation:none!important}' });
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(300);

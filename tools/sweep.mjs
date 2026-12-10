@@ -3,6 +3,7 @@
 // Usage: node tools/sweep.mjs <pairs.json> <url> <orig|clone> <out.json> <w1[xh1],w2[xh2],...>
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
+import { settle } from './settle.mjs';
 
 const [pairsFile, url, side, outFile, widthsArg] = process.argv.slice(2);
 if (!widthsArg) throw new Error('usage: sweep.mjs <pairs.json> <url> <orig|clone> <out.json> <w1[xh1],w2[xh2],...>');
@@ -15,7 +16,7 @@ for (const { w, h } of sizes) {
   const key = `${w}x${h}`;
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(url, { waitUntil: 'load' });
-  await page.waitForTimeout(3500);
+  await settle(page);
   await page.addStyleTag({ content: '*,*::before,*::after{transform:none!important;transition:none!important;animation:none!important}' });
   await page.waitForTimeout(200);
   result[key] = await page.evaluate(({ pairs, side }) => {

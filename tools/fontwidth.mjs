@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 const [refUrl, refFamily, candArg] = process.argv.slice(2);
 if (!candArg) throw new Error('usage: fontwidth.mjs <refUrl> <refFamily> <cand1,cand2,...>');
 const candidates = candArg.split(',');
-const samples = [
+const samples = process.env.SAMPLES ? process.env.SAMPLES.split('|') : [
   'WHERE HOURS LINGER',
   'A PRIVATE HIDEAWAY BY THE SEA',
   'Wellness & Fitness',
@@ -27,7 +27,11 @@ const browser = await chromium.launch({ channel: 'msedge' });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto(refUrl, { waitUntil: 'load' });
 await page.waitForTimeout(3000);
-await page.evaluate(() => document.fonts.ready);
+// some reference faces are registered by a stylesheet that only arrives after scrolling
+await page.mouse.move(700, 450);
+for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, 200); await page.waitForTimeout(60); }
+const bare = refFamily.replace(/["']/g, '');
+await page.waitForFunction((fam) => [...document.fonts].some((f) => f.family.replace(/["']/g, '') === fam && f.status === 'loaded'), bare, { timeout: 30000 });
 const ref = await measure(page, refFamily);
 console.log(`${'reference'.padEnd(22)} ${ref.join('  ')}`);
 
