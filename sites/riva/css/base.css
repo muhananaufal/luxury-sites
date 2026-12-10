@@ -105,6 +105,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .book-btn .row { position: relative; z-index: 1; }
 
 /* menu overlay */
+/* page content gets its own stacking context so its z-indexed pieces never rise above the menu */
+main, .ftr { isolation: isolate; }
 .menu { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 .menu.on { pointer-events: all; }
 .menu-bg { position: absolute; inset: 0; background: #fff; opacity: 0; transform: scale(0.95); }
