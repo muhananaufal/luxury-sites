@@ -70,7 +70,11 @@ document.querySelectorAll('[data-fx]').forEach((el) => {
 const revealObs = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
 }), { rootMargin: '0px 0px -50% 0px' });
-document.querySelectorAll('[data-reveal]').forEach((el) => revealObs.observe(el));
+// restaurant photos open a little earlier: the lower row on phones is already open at 56% of the screen
+const dineObs = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); dineObs.unobserve(e.target); }
+}), { rootMargin: '0px 0px -40% 0px' });
+document.querySelectorAll('[data-reveal]').forEach((el) => (el.classList.contains('dine') ? dineObs : revealObs).observe(el));
 
 /* ---------- scroll-linked effects ---------- */
 const heroBg = document.querySelector('.hero-bg');
@@ -95,9 +99,9 @@ const onScroll = (y) => {
     f.el.style.transform = p < 1 ? `scale(${0.9 + 0.1 * p})` : '';
     f.inner.style.transform = p < 1 ? `scale(${1.1 - 0.1 * p})` : '';
   });
-  // the pinned sentence gains its second part once the lower half of the gallery comes up
+  // the pinned sentence gains its second part once the lower half of the gallery is a third of the way up the screen
   const g = gallery.getBoundingClientRect();
-  if (!step2 && g.top < -830) {
+  if (!step2 && g.top < -(g.height / 2 - vh() / 3)) {
     step2 = true;
     const before = s1.getBoundingClientRect().top;
     gallery.classList.add('step2');

@@ -18,7 +18,7 @@ export const sections = [
 ];
 
 const contact = `
-  <a class="roll-link" href="mailto:hello@lunara-island.example">${roll('hello@lunara-island.example')}</a>
+  <a class="roll-link" href="mailto:stay@lunara.example">${roll('stay@lunara.example')}</a>
   <a class="roll-link" href="#contact">${roll('+000 0000 000')}</a>
   <a class="roll-link" href="#contact">${roll('Contact &amp; Location')}</a>`;
 const socials = (third) => `
@@ -54,10 +54,11 @@ export const header = () => `
           <div class="menu-row"><span class="num label">Socials</span><div class="menu-links">${socials('Youtube')}</div></div>
         </div>
       </div>
+      <a class="menu-book" href="#book" data-book>${roll('Book now', 'span', 'h6')}</a>
     </div>
   </div>
   <button class="menu-btn" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false">
-    <span class="menu-icon"><i></i><i></i></span>
+    <span class="menu-icon"><i></i><i></i><i></i></span>
     ${roll('Menu', 'span', 'h6 menu-word')}
   </button>
 </div>`;
@@ -87,7 +88,7 @@ export const footer = () => `
   </div>
   <div class="foot-bottom">
     <a class="roll-link" href="#privacy">${roll('Privacy Policy')}</a>
-    <p class="foot-note">Lunara Private Island is a fictional resort, made as a design and motion study of velaaprivateisland.com. All text, marks and media are original or CC0.</p>
+    <p class="foot-note">Lunara is fictional: a design and motion study of velaaprivateisland.com. Original text and marks, CC0 media.</p>
     <p class="foot-copy">© 2026 Lunara Private Island</p>
   </div>
 </footer>`;
