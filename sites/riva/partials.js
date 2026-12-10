@@ -63,15 +63,15 @@ export const footer = `
     <div class="pic"><img src="${footerImg}" alt=""></div>
     <div class="ftr-mark" aria-hidden="true"><b>HOTEL della RIVA</b><small>AMALFI</small></div>
     <div class="ftr-layer">
-      <p class="para"><b class="upper">Via della Riva, 12 | Amalfi, Italy<br>Tel. +39 000 000 00 00 | </b>hello@hotel-riva.example</p>
-      <p class="para ftr-codes">Hotel della Riva is a fictional brand.<br><br>This page is a design study that recreates<br>the layout and motion of hoteldutassosorrento.com.<br>All text, imagery and graphics are original placeholders.<br><br>© 2026 Hotel della Riva | Study only</p>
+      <p class="para ftr-addr"><b class="upper">Via della Riva, 12 | Amalfi, Italy<br>Tel. +39 000 000 00 00 | </b>hello@hotel-riva.example</p>
+      <p class="para ftr-codes">Hotel della Riva is a fictional brand.<br><br>DESIGN STUDY:<br>Layout and motion recreated from<br>hoteldutassosorrento.com<br>Text written for this study<br>Imagery from open licences<br>Graphics drawn for this study<br><br>© 2026 Hotel della Riva | Study only</p>
       <div class="ftr-social para"><b class="upper">Follow us</b>
         <div class="icons">
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 18 33" width="18"><path d="M12 33V18h5l1-6h-6V8.5c0-1.7.6-2.8 3-2.8h3V.4C17.5.3 15.9 0 14 0 9.8 0 7 2.6 7 7.3V12H2v6h5v15z" fill="#72402d"/></svg></a>
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 34 34" width="34"><rect x="2" y="2" width="30" height="30" rx="8" fill="none" stroke="#72402d" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#72402d" stroke-width="3"/><circle cx="26" cy="8" r="2" fill="#72402d"/></svg></a>
         </div>
       </div>
-      <div class="ftr-links para"><a href="#"><b class="upper">Privacy policy</b></a><a href="#"><b class="upper">Study note</b></a></div>
+      <div class="ftr-links"><a class="para" href="#"><b class="upper">Privacy policy</b></a><a class="para" href="#"><b class="upper">Study note</b></a></div>
     </div>
   </div>
 </footer>`;

@@ -5,11 +5,11 @@
 .hero-card { position: absolute; top: 2.5vw; left: 2.5vw; width: 95vw; height: calc(100% - 5vw); background: #fff; transform: scale(1.2); }
 .hero-card.on { transform: none; }
 .hero-layer { position: relative; width: 95vw; height: calc(100% - 5vw); margin: 2.55vw 2.5vw 0; }
-.hero-logo { position: absolute; top: 2.5vw; left: 40vw; width: 15vw; height: 8.06vw; }
+.hero-logo { position: absolute; top: 2.5vw; left: 40vw; width: 15vw; height: calc(7.7vw + 4.8px); }
 .hero-logo svg { display: block; width: 15vw; height: 7.71vw; overflow: visible; }
 .hero-pic { position: absolute; top: 5vw; left: 5vw; width: 12.5vw; height: 17.5vw; }
-.hero-vid { position: absolute; top: 20vw; left: 67.5vw; width: 25vw; height: 35vw; }
-.hero-text { position: absolute; top: 27.5vw; bottom: 0; left: 5vw; display: flex; align-items: center; width: 42.5vw; }
+.hero-vid { position: absolute; bottom: 2.5vw; left: 67.5vw; width: 25vw; height: min(35vw, 100% - 10vw); }
+.hero-text { position: absolute; bottom: 0; left: 5vw; height: min(30vw, 100% - 22.5vw); display: flex; align-items: center; width: 42.5vw; }
 .hero-text .macro { width: 42.5vw; }
 .hero-text .brk { display: block; }
 
@@ -44,7 +44,7 @@
 .frame-c .pic { width: 17.5vw; height: 22.5vw; }
 
 /* hideaway */
-.stripes { height: calc(4.4vw + 8px); border-top: 4px solid var(--gold); border-bottom: 4px solid var(--gold); background: url('../img/stripe.svg') repeat 0 0 / 0.8293vw auto; }
+.stripes { box-sizing: content-box; height: 4.4vw; border-top: 0.3vw solid var(--gold); border-bottom: 0.3vw solid var(--gold); background: url('../img/stripe.svg') repeat 0 0 / 0.8293vw auto; }
 .hideaway-row { display: flex; align-items: flex-end; height: 65vw; }
 .hideaway-l { display: flex; flex-direction: column; align-items: center; width: 60vw; padding: 0 10vw 5vw; }
 .hideaway-l .macro { position: relative; z-index: 1; width: 40vw; }
@@ -61,11 +61,12 @@
 .titled { display: flex; flex-direction: column; align-items: center; }
 .titled.shift { margin-left: 1.25vw; }
 .titled .pic { width: 18.75vw; height: 26.25vw; }
-.titled .macro { position: relative; z-index: 1; }
-.suites-title { margin-top: -14vw; margin-left: -2.5vw; }
+.titled .macro { position: relative; z-index: 1; height: calc(6.3616vw + 0.1px); }
+.hideaway-l .macro { height: calc(12.6116vw + 0.1px); }
+.suites-title { margin-top: -14vw; margin-left: -2.5vw; word-spacing: -0.3vw; }
 .suites-title .script { margin-right: 20vw; }
 .dining-title { margin-left: -3vw; }
-.dining-title .script { margin: 0 1.5vw; }
+.dining-title .script { margin-left: 1.5vw; margin-right: 1.5vw; }
 
 /* rooms grid */
 .rooms { position: relative; height: 85vw; margin-top: 2.5vw; }
@@ -122,3 +123,11 @@
 .conc-col .para { margin-top: 7.5vw; }
 .conc-col .sqb { margin-top: 5vw; }
 .mt-5 { margin-top: 5vw; }
+
+/* wide screens: the reference switches to a calmer type scale and taller bands above 1440px */
+@media (min-width: 1441px) {
+  .band-90 { height: 125vh; }
+  .linger { min-height: 125vh; padding: 0; }
+  .dine-r .para { width: 22.5vw; text-align: left; }
+  .room .cap { font-size: 1.15vw; line-height: 1.75vw; letter-spacing: 0.0575vw; }
+}
