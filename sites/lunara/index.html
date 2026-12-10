@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunara Private Island — design study</title>
+  <meta name="description" content="Lunara Private Island is a fictional resort, built as a design and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Noto+Serif+Display:wght@100&family=Source+Serif+4:ital,opsz,wght@1,8..60,200&family=Nothing+You+Could+Do&display=swap">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <div id="chrome-slot"></div>
+
+  <main class="page">
+    <!-- hero: still sky with a slow drift, fades out as the page scrolls -->
+    <section class="hero" id="hero">
+      <div class="hero-bg"><img src="./img/photos/hero-sky.jpg" alt=""></div>
+      <button class="sound" type="button" data-sound>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="sound-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.8a7.2 7.2 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span class="h6" data-sound-label>Sound on</span>
+      </button>
+    </section>
+
+    <!-- handwritten welcome -->
+    <section class="letter">
+      <div class="letter-note" aria-label="A note from the owners">
+        <p class="hand l1">Lunara was first a summer house for our family,</p>
+        <p class="hand l2">a place we kept returning to across the lagoon.</p>
+        <p class="hand l3">It has quietly become part of who we are,</p>
+        <p class="hand l4">and now we would love you to come and stay.</p>
+      </div>
+      <div class="letter-sign fx-rise" data-fx>
+        <svg viewBox="0 0 260 176" aria-label="Signed by Amira and Jonas">
+          <path d="M22 96c10-22 22-40 30-38 9 2-6 40-12 52m7-26c8-2 18-1 26 2M86 92c-4-10-14-6-14 4 0 8 8 10 14 2 2 10 6 12 12 8 4-3 7-12 5-18m6 4c8 1 18-1 30-6" fill="none" stroke="#1b1712" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M130 120h16m-8-8v16" stroke="#1b1712" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M176 60c6 20 4 48-6 66-6 10-16 12-20 6m32-60c10-4 22-2 30 4m-14 24c-4 10-2 20 6 20 10 0 14-14 10-24" fill="none" stroke="#1b1712" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- dark gallery: two columns of photos, sentence pinned in the middle -->
+    <section class="gallery" id="gallery">
+      <div class="gallery-pin">
+        <div class="gallery-titles" data-gallery-titles>
+          <h2 class="h2 g-s1" data-split="words">Lunara keeps its own time.</h2>
+          <h2 class="h2 g-s3" data-split="words" data-manual>Here you are not a visitor.<br><em>You are expected.</em></h2>
+        </div>
+      </div>
+      <div class="gallery-images">
+        <div class="g-col g-col-1" data-drift>
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-1.jpg" alt=""></div></div>
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-3.jpg" alt=""></div></div>
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-5.jpg" alt=""></div></div>
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-7.jpg" alt=""></div></div>
+        </div>
+        <div class="g-col g-col-2">
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-2.jpg" alt=""></div></div>
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-4.jpg" alt=""></div></div>
+          <div class="reveal" data-reveal><div class="reveal-mask"><img src="./img/photos/gal-6.jpg" alt=""></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-text">
+      <h2 class="h2 st-title" data-split="letters">The quiet art of arriving, where <em>every room already knows you</em></h2>
+      <div class="cols">
+        <div class="spacer"></div>
+        <div class="desc fx-rise" data-fx style="padding:55px 0">
+          <p class="body">The boat slows, the engine falls silent and the lagoon does the rest. Shoes come off at the jetty and stay off. Your villa is already cool, the fruit is cut, and someone has remembered how you take your coffee.</p>
+          <a class="arrow-link" href="#villas"><span class="al-icon"><i></i></span><span class="roll"><span>Find your villa</span><span>Find your villa</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="full" data-full>
+      <div class="full-media"><img src="./img/photos/home-full.jpg" alt=""></div>
+      <div class="full-title">
+        <h2 class="h2" data-split="words">Beyond the lagoon there is a stillness that settles in slowly, <em>and feels like being home again</em></h2>
+      </div>
+    </section>
+
+    <section class="care">
+      <div class="care-left">
+        <div class="reveal tall" data-reveal><div class="reveal-mask"><video src="./media/care.webm" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="care-text fx-lift" data-fx="0.6">
+          <a class="arrow-link light" href="#story"><span class="al-icon"><i></i></span><span class="roll"><span>Watch the Lunara story</span><span>Watch the Lunara story</span></span></a>
+        </div>
+      </div>
+      <div class="care-right">
+        <div class="reveal small" data-reveal><div class="reveal-mask"><img src="./img/photos/care-side.jpg" alt=""></div></div>
+        <div class="care-desc">
+          <div class="care-heads">
+            <h2 class="h2" data-split="words"><em>Attentive and unseen,</em></h2>
+            <h2 class="h2" data-split="words">always a step ahead</h2>
+          </div>
+          <div class="fx-rise" data-fx><p class="body">Each villa has its own host, who learns the shape of your days without asking twice. Breakfast arrives when you wake, the boat is waiting before you think of it, and the evenings are left gloriously empty unless you want them full. Nothing is announced and nothing is forgotten, which is exactly the point.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="full" data-full>
+      <div class="full-media"><img src="./img/photos/trust-full.jpg" alt=""></div>
+      <div class="full-title">
+        <h2 class="h2" data-split="words">"For once we planned nothing at all. Everything was simply there when we wanted it."</h2>
+      </div>
+    </section>
+
+    <div class="gap0" aria-hidden="true"></div>
+
+    <section class="free">
+      <div class="free-left">
+        <div class="reveal small" data-reveal><div class="reveal-mask"><img src="./img/photos/free-small.jpg" alt=""></div></div>
+        <div class="free-desc">
+          <h2 class="h2" data-split="words">Freedom on your own terms,<br><em>at your own pace</em></h2>
+          <div class="fx-rise" data-fx><p class="body muted">Mornings start with a swim off the deck and drift towards the reef, the tennis court or a long nap in the shade. Our guides know every channel and sandbank, and none of it comes with a timetable unless you ask for one. Children find their own adventures at the club, while the grown-ups find a hammock.</p></div>
+        </div>
+      </div>
+      <div class="free-right">
+        <div class="reveal tall" data-reveal><div class="reveal-mask"><img src="./img/photos/free-big.jpg" alt=""></div></div>
+        <div class="free-shade">
+          <a class="arrow-link light" href="#activities"><span class="al-icon"><i></i></span><span class="roll"><span>Find an adventure</span><span>Find an adventure</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dining">
+      <div class="cols tight">
+        <div class="spacer"></div>
+        <h1 class="h1" data-split="letters">Long tables, <em>shared plates &amp; slow evenings by the sea</em></h1>
+      </div>
+      <div class="dine-row">
+        <div class="dine-item fx-rise" data-fx data-delay="0"><div class="reveal dine" data-reveal><div class="reveal-mask"><img src="./img/photos/dine-1.jpg" alt=""></div></div><div class="dine-name fx-nudge" data-fx data-delay="0.3"><h3 class="h3">Mora</h3></div></div>
+        <div class="dine-item low fx-rise" data-fx data-delay="0.1"><div class="reveal dine" data-reveal><div class="reveal-mask"><img src="./img/photos/dine-2.jpg" alt=""></div></div><div class="dine-name fx-nudge" data-fx data-delay="0.4"><h3 class="h3">Ember</h3></div></div>
+        <div class="dine-item fx-rise" data-fx data-delay="0.2"><div class="reveal dine" data-reveal><div class="reveal-mask"><img src="./img/photos/dine-3.jpg" alt=""></div></div><div class="dine-name fx-nudge" data-fx data-delay="0.5"><h3 class="h3">Tide</h3></div></div>
+        <div class="dine-item low fx-rise" data-fx data-delay="0.3"><div class="reveal dine" data-reveal><div class="reveal-mask"><img src="./img/photos/dine-4.jpg" alt=""></div></div><div class="dine-name fx-nudge" data-fx data-delay="0.6"><h3 class="h3">Coral</h3></div></div>
+      </div>
+      <div class="cols">
+        <div class="spacer"></div>
+        <div class="desc fx-rise" data-fx style="padding:70px 0">
+          <p class="body">Dinner on the sandbank, lunch with your toes in the water, a tasting menu that changes with the morning catch. Four kitchens, one rule: you eat whatever, wherever and whenever suits you, and the chefs will happily cook what is not on the menu.</p>
+          <a class="arrow-link" href="#dining"><span class="al-icon"><i></i></span><span class="roll"><span>See all restaurants</span><span>See all restaurants</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="news">
+      <div class="news-head">
+        <h1 class="h1 news-title" data-split="letters">The joy of <em>the unplanned</em></h1>
+        <div class="cols">
+          <div class="spacer"></div>
+          <div class="desc fx-rise" data-fx style="padding:40px 0">
+            <p class="body">Small surprises and big nights. Visiting chefs, evenings under the stars, music on the jetty and the occasional party that nobody quite saw coming until it began.</p>
+            <a class="arrow-link" href="#news"><span class="al-icon"><i></i></span><span class="roll"><span>See what is coming</span><span>See what is coming</span></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="cards">
+        <a class="card" href="#news-1">
+          <div class="card-img"><video src="./media/news.webm" muted loop playsinline autoplay preload="metadata"></video><span class="chip">Culinary</span></div>
+          <div class="card-text">
+            <div class="card-meta"><span class="h6s">Jan 8, 2027</span><span class="h6s">–</span><span class="h6s">Jan 10, 2027</span></div>
+            <h5 class="h5">Guest kitchen: a chef from Lyon — Kitchen Month 2027</h5>
+            <span class="arrow-link"><span class="al-icon"><i></i></span><span class="roll"><span>Read more</span><span>Read more</span></span></span>
+          </div>
+        </a>
+        <a class="card" href="#news-2">
+          <div class="card-img"><img src="./img/photos/news-1.jpg" alt=""><span class="chip">Culinary</span></div>
+          <div class="card-text">
+            <div class="card-meta"><span class="h6s">Jan 13, 2027</span><span class="h6s">–</span><span class="h6s">Jan 15, 2027</span></div>
+            <h5 class="h5">Island harvest dinners — Kitchen Month 2027</h5>
+            <span class="arrow-link"><span class="al-icon"><i></i></span><span class="roll"><span>Read more</span><span>Read more</span></span></span>
+          </div>
+        </a>
+        <a class="card" href="#news-3">
+          <div class="card-img"><img src="./img/photos/news-3.jpg" alt=""><span class="chip">Culinary</span></div>
+          <div class="card-text">
+            <div class="card-meta"><span class="h6s">Jan 20, 2027</span><span class="h6s">–</span><span class="h6s">Jan 20, 2027</span></div>
+            <h5 class="h5">A champagne evening at the jetty bar, hosted by our sommelier</h5>
+            <span class="arrow-link"><span class="al-icon"><i></i></span><span class="roll"><span>Read more</span><span>Read more</span></span></span>
+          </div>
+        </a>
+        <a class="card" href="#news-4">
+          <div class="card-img"><img src="./img/photos/news-4.jpg" alt=""><span class="chip">Seasonal</span></div>
+          <div class="card-text">
+            <div class="card-meta"><span class="h6s">Feb 2, 2027</span></div>
+            <h5 class="h5">Lunara turns ten: a night on the sandbank</h5>
+            <span class="arrow-link"><span class="al-icon"><i></i></span><span class="roll"><span>Read more</span><span>Read more</span></span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="full cta" data-full data-full-inner>
+      <div class="full-media"><img src="./img/photos/cta-full.jpg" alt=""></div>
+      <div class="cta-content">
+        <div class="cta-title">
+          <div class="cta-heads">
+            <h2 class="h2" data-split="words">Somewhere, a jetty</h2>
+            <h2 class="h2" data-split="words"><em>is waiting for you.</em></h2>
+          </div>
+          <div class="fx-nudge" data-fx data-delay="0.3"><a class="btn-white" href="#book" data-book><span class="roll"><span class="h6">Book your stay</span><span class="h6">Book your stay</span></span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
