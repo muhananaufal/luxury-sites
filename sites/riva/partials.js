@@ -67,8 +67,8 @@ export const footer = `
       <p class="para ftr-codes">Hotel della Riva is a fictional brand.<br><br>DESIGN STUDY:<br>Layout and motion recreated from<br>hoteldutassosorrento.com<br>Text written for this study<br>Imagery from open licences<br>Graphics drawn for this study<br><br>© 2026 HOTEL DELLA RIVA | STUDY ONLY</p>
       <div class="ftr-social para"><b class="upper">Follow us</b>
         <div class="icons">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 18 33" width="18"><path d="M12 33V18h5l1-6h-6V8.5c0-1.7.6-2.8 3-2.8h3V.4C17.5.3 15.9 0 14 0 9.8 0 7 2.6 7 7.3V12H2v6h5v15z" fill="#72402d"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 34 34" width="34"><rect x="2" y="2" width="30" height="30" rx="8" fill="none" stroke="#72402d" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#72402d" stroke-width="3"/><circle cx="26" cy="8" r="2" fill="#72402d"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 18 33" width="18"><path d="M4 32V16.1H0V10h4V7.2C4 2.6 6.2 0 10.2 0H17v5.9h-6c-.4 0-.5.3-.5.7V10h6.3l-.8 6.1h-5.5V32z" fill="#72402d"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 34 34" width="34"><rect x="1.5" y="1.5" width="31" height="31" rx="8.5" fill="none" stroke="#72402d" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#72402d" stroke-width="3"/><circle cx="26" cy="8" r="2" fill="#72402d"/></svg></a>
         </div>
       </div>
       <div class="ftr-links"><a class="para" href="#"><b class="upper">Privacy policy</b></a><a class="para" href="#"><b class="upper">Study note</b></a></div>
@@ -78,9 +78,10 @@ export const footer = `
 
 export const emblem = (label) => `
 <svg viewBox="0 0 72 89.27" aria-hidden="true">
-  <rect class="bar t-1000 rw" x="0" y="0" width="72" height="5" fill="#0b406f"/>
-  <rect class="bar t-1000 rw" x="0" y="84.27" width="72" height="5" fill="#0b406f"/>
-  <path class="sq t-1500 rw dl" style="--d:300ms" d="M0 8.6h72v72H0zM8 16.6v56h56v-56z" fill="#0b406f" fill-rule="evenodd"/>
-  <rect class="sq sq-in t-800 rw" x="20.5" y="29.1" width="31" height="31" fill="#dcb47a" stroke="#0b406f" stroke-width="3"/>
+  <rect class="bar t-1000 rw" x="0" y="0" width="72" height="4.75" fill="#dcb47a"/>
+  <rect class="bar t-1000 rw" x="0" y="84.52" width="72" height="4.75" fill="#dcb47a"/>
+  <path class="sq t-1500 rw dl" style="--d:300ms" fill="#0b406f"
+    d="M0 8.6h72v5H0zM0 75.6h72v5H0zM0 8.6h5v72H0zM67 8.6h5v72h-5zM33.5 12.6h5v12.5h-5zM33.5 63.85h5v12.75h-5zM4 41.85h12.5v5H4zM55.5 41.85h12.5v5h-12.5zM15.5 24.1h41v5.5h-41zM15.5 59.35h41v5.5h-41zM15.5 24.1h5.5v40.75h-5.5zM51 24.1h5.5v40.75H51z"/>
+  <path class="sq sq-in t-800 rw" d="M20.5 29.1h31v30.75h-31zM24 32.6v23.75h24V32.6z" fill="#dcb47a" fill-rule="evenodd"/>
 </svg>
 <div class="label"><span class="fx-slide t-1500 dl" style="--d:300ms">${label}</span></div>`;

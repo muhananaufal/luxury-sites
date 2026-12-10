@@ -189,6 +189,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ftr-social .icons { display: flex; justify-content: space-between; margin-top: 1.25vw; }
 .ftr-social .icons a { display: block; height: 39px; }
 .ftr-social svg { display: block; height: 33px; }
+.ftr-social a[aria-label="Instagram"] svg { height: 34px; }
 .ftr-links { position: absolute; left: 2.5vw; bottom: 0; padding-bottom: 1.125vw; text-align: left; }
 .ftr-links a + a { display: block; margin-top: 10px; }
 .ftr-links b, .ftr-social b { font-weight: 400; }
