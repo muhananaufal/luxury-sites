@@ -33,8 +33,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* margins compensate the substitute script face so line boxes match the reference (82px / 92px at 1440) */
 .title .script { font-size: 4.5vw; line-height: 5.5vw; margin-bottom: 0.0556vw; }
 .macro .script { font-size: 5.4vw; line-height: 6vw; margin-bottom: -0.5833vw; }
-/* single-line titles carrying a script word: the reference line box grows to 5.67vw */
-.title { height: calc(5.625vw + 1px); }
+/* Reference title box: a Parisian line (3.2vw / 5vw, ascent .92 descent .27) and a script word
+   (4.5vw / 5.5vw, ascent 1.955 descent 1.278) share a baseline; each baseline is floored to whole px.
+   Height = tallest ascent + deepest descent. Matches the reference at 40 of 42 widths from 1025 to 2560px, 1px off at the rest. */
+.title {
+  --t-a1: round(down, calc(round(2.944vw, 1px) + (5vw - round(2.944vw, 1px) - round(0.864vw, 1px)) / 2), 1px);
+  --t-a2: round(down, calc(round(8.7975vw, 1px) + (5.5vw - round(8.7975vw, 1px) - round(5.751vw, 1px)) / 2), 1px);
+  height: calc(max(var(--t-a1), var(--t-a2)) + max(5vw - var(--t-a1), 5.5vw - var(--t-a2)));
+}
 .upper { text-transform: uppercase; }
 .center { text-align: center; }
 
