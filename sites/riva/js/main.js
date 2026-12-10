@@ -188,7 +188,7 @@ document.getElementById('bookBtn').addEventListener('click', (e) => e.preventDef
 const track = document.getElementById('gTrack');
 if (track) {
   const shots = ['gal-1', 'gal-2', 'gal-3', 'gal-4', 'gal-5', 'gal-6', 'gal-7', 'gal-8', 'gal-1', 'gal-2', 'gal-3', 'gal-4'];
-  track.innerHTML = shots.map((s) => `<div class="pic${['gal-3', 'gal-6'].includes(s) ? ' v' : ''}"><img src="${new URL(`../img/${s}.svg`, import.meta.url).href}" alt=""></div>`).join('');
+  track.innerHTML = shots.map((s) => `<div class="pic${['gal-3', 'gal-6'].includes(s) ? ' v' : ''}"><img src="${new URL(`../img/photos/${s}.jpg`, import.meta.url).href}" alt=""></div>`).join('');
 }
 
 /* suite page: accordions */

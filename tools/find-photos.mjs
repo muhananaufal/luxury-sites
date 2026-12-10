@@ -1,6 +1,6 @@
 // Looks up CC0 / public-domain photo candidates on Openverse for each image slot and
 // writes a contact sheet (HTML) plus candidate metadata, so photos can be chosen by eye.
-// Usage: node tools/find-photos.mjs <slots.json> <outDir>
+// Usage: [SOURCES=a,b] node tools/find-photos.mjs <slots.json> <outDir>
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -20,11 +20,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const [slot, { q, shape }] of Object.entries(slots)) {
   await sleep(4000);
   const params = new URLSearchParams({ q, license: 'cc0,pdm', page_size: '12' });
+  // optional: restrict to providers, e.g. SOURCES=stocksnap,wordpress for CC0 stock photography
+  if (process.env.SOURCES) params.set('source', process.env.SOURCES);
   if (shape) params.set('aspect_ratio', shape);
   const res = await fetch(`${api}?${params}`, { headers: { 'User-Agent': 'luxury-clones-study/1.0' } });
   if (!res.ok) { console.log(`${slot}: openverse ${res.status}, skipped`); out[slot] = []; continue; }
   const body = await res.json();
-  out[slot] = body.results.slice(0, 6).map(pick);
+  out[slot] = body.results.slice(0, 8).map(pick);
   console.log(`${slot}: ${body.result_count} results, kept ${out[slot].length}`);
 }
 fs.writeFileSync(path.join(outDir, 'candidates.json'), JSON.stringify(out, null, 2));

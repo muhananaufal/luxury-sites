@@ -1,7 +1,7 @@
 // Shared markup for header, menu and footer, injected before the page scripts run.
 // Kept in one place so the homepage and the suite page stay identical.
 
-const footerImg = new URL('./img/footer-sea.svg', import.meta.url).href;
+const footerImg = new URL('./img/photos/footer-sea.jpg', import.meta.url).href;
 
 const crest = `
 <svg viewBox="0 0 58 74" aria-hidden="true">
