@@ -21,8 +21,8 @@ export const header = (shown) => `
     <span class="rows"><span class="row t-800">Menu</span><span class="row t-800">Close</span></span>
   </button>
   <button class="audio t-1500 fx-rise" id="audio" type="button" aria-label="Toggle ambience">
-    <svg class="snd-on" viewBox="0 0 15 15"><path d="M2 5h3l4-3v11l-4-3H2z" fill="none" stroke="#72402d" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 4.5c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="#72402d" stroke-width="1.4" stroke-linecap="round"/></svg>
-    <svg class="snd-off" viewBox="0 0 15 15"><path d="M2 5h3l4-3v11l-4-3H2z" fill="none" stroke="#72402d" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 5.5l3 4M14 5.5l-3 4" stroke="#72402d" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="snd-on" viewBox="0 0 15 15"><path d="M0.8 4.05H5.15l4-3v13.1l-4-3.3H0.8z" fill="none" stroke="#72402d" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.75 2.85Q15.55 7.35 12.75 11.85" fill="none" stroke="#72402d" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg class="snd-off" viewBox="0 0 15 15"><path d="M0.8 4.05H5.15l4-3v13.1l-4-3.3H0.8z" fill="none" stroke="#72402d" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.55 5.05l3 4.6M14.55 5.05l-3 4.6" stroke="#72402d" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
   <a class="hdr-logo" href="./index.html" aria-label="Hotel della Riva, home">${crest}</a>
   <a class="book-btn" href="#book" id="bookBtn"><span class="row">Book now</span></a>

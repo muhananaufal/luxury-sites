@@ -89,17 +89,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; align-items: center; justify-content: center;
   border-radius: 50px; background: rgba(248, 247, 240, 0.4); cursor: pointer;
 }
-.audio svg { width: 15px; height: 15px; }
+.audio svg { width: 15px; height: 15px; overflow: visible; }
 .audio .snd-off, .audio.muted .snd-on { display: none; }
 .audio.muted .snd-off { display: block; }
 .hdr-logo { position: absolute; left: calc(50% - 29px); top: 10.2px; width: 58px; height: 73.6px; }
 .hdr-logo svg { display: block; width: 100%; height: 100%; }
 .book-btn {
   position: relative; display: flex; align-items: center; justify-content: center;
-  width: 190.56px; height: 68.14px; background: var(--linen);
+  width: 190.56px; height: 68.141px; background: var(--linen);
 }
 .book-btn::after {
-  content: ''; position: absolute; inset: 5.1px 6.8px 5.1px 7.27px; opacity: 0.8;
+  content: ''; position: absolute; inset: 6.19px 6.84px 6.22px 6.83px; opacity: 0.8;
   background: var(--linen); border: 2px solid var(--gold); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 .book-btn .row { position: relative; z-index: 1; }
