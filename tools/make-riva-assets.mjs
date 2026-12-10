@@ -60,13 +60,13 @@ for (const [name, [w, h, stops, glow]] of Object.entries(photos)) {
 const gold = '#dcb47a';
 const patterns = {
   // vertical pinstripe band, one tile per stripe pitch
-  'stripe.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="64" viewBox="0 0 12 64"><rect width="12" height="64" fill="#ffffff"/><rect x="3" width="5" height="64" fill="#3a4466"/></svg>\n`,
+  'stripe.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="64" viewBox="0 0 12 64"><rect width="12" height="64" fill="#ffffff"/><rect x="7.5" width="4" height="63.2" fill="#3c415e"/></svg>\n`,
   // chain of nested squares
-  'chain.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="47" viewBox="0 0 44 47"><rect width="44" height="47" fill="#3a4466"/><rect x="4" y="5" width="36" height="37" fill="#ffffff"/><rect x="11" y="12" width="22" height="23" fill="${gold}"/><rect x="15" y="16" width="14" height="15" fill="#ffffff"/></svg>\n`,
+  'chain.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="43.56" height="46.8" viewBox="0 0 43.56 46.8"><rect width="43.56" height="46.8" fill="#ffffff"/><g fill="#3a4466"><rect width="43.56" height="3"/><rect y="43.8" width="43.56" height="3"/><rect width="3" height="46.8"/><rect x="22" width="3" height="46.8"/><rect y="21.25" width="43.56" height="3.1"/><rect x="10" y="10" width="27" height="26.25"/></g><rect x="13" y="13" width="21" height="20.25" fill="${gold}"/><rect x="16" y="16" width="15" height="14.25" fill="#ffffff"/></svg>\n`,
   // hollow square grid, warm tone
-  'squares-warm.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><rect x="9" y="9" width="54" height="54" fill="none" stroke="#e6d6b8" stroke-width="12"/></svg>\n`,
+  'squares-warm.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><rect x="23.5" y="23.5" width="43" height="43" fill="none" stroke="#f3ebdb" stroke-width="11"/></svg>\n`,
   // hollow square grid, cool tone
-  'squares-cool.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45"><rect x="7" y="7" width="31" height="31" fill="none" stroke="#dbe9fb" stroke-width="7"/></svg>\n`,
+  'squares-cool.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 45 45"><rect x="14.5" y="14.5" width="27" height="27" fill="none" stroke="#e0effe" stroke-width="7"/></svg>\n`,
 };
 for (const [file, svg] of Object.entries(patterns)) fs.writeFileSync(path.join(outDir, file), svg);
 

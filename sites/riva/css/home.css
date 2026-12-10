@@ -63,7 +63,7 @@
 .titled .pic { width: 18.75vw; height: 26.25vw; }
 .titled .macro { position: relative; z-index: 1; height: calc(6.3616vw + 0.1px); }
 .hideaway-l .macro { height: calc(12.6116vw + 0.1px); }
-.suites-title { margin-top: -14vw; margin-left: -2.5vw; word-spacing: -0.3vw; }
+.suites-title { margin-top: -14vw; margin-left: -2.5vw; }
 .suites-title .script { margin-right: 20vw; }
 .dining-title { margin-left: -3vw; }
 .dining-title .script { margin-left: 1.5vw; margin-right: 1.5vw; }

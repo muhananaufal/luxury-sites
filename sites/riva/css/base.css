@@ -6,7 +6,7 @@
   --sky: rgb(224, 239, 254);
   --linen: rgb(250, 247, 241);
   --f-deco: 'Italiana', 'Didot', serif;
-  --f-script: 'Mrs Saint Delafield', cursive;
+  --f-script: 'WindSong', cursive;
   --f-text: 'Karla', sans-serif;
 }
 
@@ -14,7 +14,10 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
-body { color: var(--ink); font-family: var(--f-text); font-size: 20px; background: #fff; overflow-x: hidden; }
+/* as on the reference: the viewport never scrolls natively (Lenis drives it), no scrollbar is drawn,
+   the arrow cursor stays everywhere and text is antialiased */
+body { color: var(--ink); font-family: var(--f-text); font-size: 20px; overflow: hidden; cursor: default; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { display: none; }
 a { color: inherit; text-decoration: none; }
 img { display: block; }
 h1, h2, h3 { font-weight: inherit; font-size: inherit; }
@@ -156,14 +159,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* footer */
 .ftr-band { height: 3.125vw; margin-top: 0.5625vw; background: url('../img/squares-cool.svg') repeat 0 0 / 3.125vw auto; }
-.ftr { position: relative; height: 65vw; margin-top: 1.25vw; color: var(--ink); }
+.ftr { position: relative; height: 65vw; margin-top: 1.25vw; color: var(--ink); background: rgb(252, 251, 248); }
 .ftr .pic { position: absolute; inset: 0; }
 .ftr-mark {
-  position: absolute; left: 5vw; right: 5vw; bottom: 8.5vw; text-align: center; mix-blend-mode: multiply;
-  color: rgba(11, 64, 111, 0.55); font-family: 'Josefin Sans', var(--f-text); font-weight: 600; line-height: 1;
+  position: absolute; left: 0; right: 0; top: 42.2vw; text-align: center; mix-blend-mode: multiply;
+  color: rgba(11, 64, 111, 0.8); font-family: 'Lexend Giga', var(--f-text); font-weight: 500; line-height: 1; white-space: nowrap;
 }
-.ftr-mark b { display: block; font-size: 9.6vw; letter-spacing: 0.2vw; }
-.ftr-mark small { display: block; margin-top: 1.8vw; font-size: 3.4vw; font-weight: 400; letter-spacing: 1.6vw; }
+.ftr-mark b { display: block; font-size: 7.77vw; font-weight: 500; }
+.ftr-mark small { display: block; margin-top: 2.35vw; padding-left: 2.2vw; font-size: 4.15vw; font-weight: 400; letter-spacing: 2.2vw; }
 .ftr-layer { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 4vw 0 1.125vw; text-align: center; }
 .ftr-layer .para b { font-weight: 400; }
 .ftr-codes { margin-top: 2.5vw; }
