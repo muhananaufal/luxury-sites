@@ -1,0 +1,25 @@
+{
+  "name": "luxury-clones",
+  "version": "1.0.0",
+  "description": "Study recreations of luxury hospitality websites with fictional brands",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "assets": "node tools/make-riva-assets.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "lenis": "^1.3.30"
+  },
+  "private": true
+}

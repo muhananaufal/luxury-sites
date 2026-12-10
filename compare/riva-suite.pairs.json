@@ -1,0 +1,48 @@
+[
+  { "name": "top section", "orig": "section#top", "clone": ".s-top" },
+  { "name": "top image", "orig": "#imgTop", "clone": "#imgTop" },
+  { "name": "top layer", "orig": "#imgLayer", "clone": "#imgLayer" },
+  { "name": "suite title", "orig": "#imgLayer .macroTitle", "clone": "#imgLayer .macro", "text": true },
+  { "name": "scroll down", "orig": "#scrollDown", "clone": "#scrollDown" },
+  { "name": "scroll caption", "orig": "#scrollDown .scrollDownLabel", "clone": "#scrollDown .cap", "text": true },
+
+  { "name": "intro section", "orig": "section#top + section", "clone": ".s-intro" },
+  { "name": "intro block", "orig": "#firstBlock", "clone": ".s-intro .lead" },
+  { "name": "intro copy", "orig": "#firstBlock .copy01 p", "clone": ".s-intro .lead p", "text": true },
+
+  { "name": "split row", "orig": ".fullContainer.c10", "clone": ".s-split" },
+  { "name": "split left pic", "orig": ".c10 .left .pic", "clone": ".s-split-l" },
+  { "name": "split right", "orig": ".c10 .right", "clone": ".s-split-r" },
+  { "name": "split text block", "orig": ".c10 .right .textBlock", "clone": ".s-split-r .txt" },
+  { "name": "split paragraph", "orig": ".c10 .right .paragrafo", "clone": ".s-split-r .para", "text": true },
+  { "name": "split right pic", "orig": ".c10 .right .pic", "clone": ".s-split-r .pic" },
+
+  { "name": "info row", "orig": ".accordions", "clone": ".s-info" },
+  { "name": "info left", "orig": ".accordions .left", "clone": ".s-info-l" },
+  { "name": "accordion 1", "orig": ".accordions .accordion:nth-child(1)", "clone": ".acc:nth-child(1)" },
+  { "name": "accordion 1 title", "orig": ".accordions .accordion:nth-child(1) .accordionTitle", "clone": ".acc:nth-child(1) .acc-head" },
+  { "name": "accordion 1 h2", "orig": ".accordions .accordion:nth-child(1) h2", "clone": ".acc:nth-child(1) h2", "text": true },
+  { "name": "accordion 1 arrow", "orig": ".accordions .accordion:nth-child(1) .accordionArrow", "clone": ".acc:nth-child(1) .acc-arrow" },
+  { "name": "accordion 2", "orig": ".accordions .accordion:nth-child(2)", "clone": ".acc:nth-child(2)" },
+  { "name": "accordion 3", "orig": ".accordions .accordion:nth-child(3)", "clone": ".acc:nth-child(3)" },
+  { "name": "info right", "orig": ".accordions .right", "clone": ".s-info-r" },
+  { "name": "book emblem", "orig": ".accordions .right a.button", "clone": ".s-info-r .emb" },
+  { "name": "book emblem label", "orig": ".accordions .right a.button .buttonLabel", "clone": ".s-info-r .emb .label", "text": true },
+
+  { "name": "gallery", "orig": ".gallery", "clone": ".s-gallery" },
+  { "name": "gallery slider", "orig": ".gallerySlider", "clone": ".g-slider" },
+  { "name": "gallery simple button", "orig": ".gallery .button.simple", "clone": ".emb.simple" },
+  { "name": "gallery button label", "orig": ".gallery .button.simple .buttonLabel", "clone": ".emb.simple .label", "text": true },
+
+  { "name": "cta block", "orig": "#ctaBlock", "clone": ".s-cta" },
+  { "name": "cta title", "orig": "#ctaBlock .macroTitle", "clone": ".s-cta .macro", "text": true },
+  { "name": "cta row", "orig": ".ctaRow", "clone": ".cta-row" },
+  { "name": "cta 1", "orig": ".ctaRow > *:nth-child(1)", "clone": ".cta:nth-child(1)" },
+  { "name": "cta 1 label", "orig": ".ctaRow > *:nth-child(1) .copy01", "clone": ".cta:nth-child(1) .lead", "text": true },
+  { "name": "cta 1 square", "orig": ".ctaRow > *:nth-child(1) .squareButton", "clone": ".cta:nth-child(1) .sqb" },
+  { "name": "cta 5", "orig": ".ctaRow > *:nth-child(5)", "clone": ".cta:nth-child(5)" },
+
+  { "name": "footer band", "orig": "#footerDecal", "clone": ".ftr-band" },
+  { "name": "footer body", "orig": "#footerContent", "clone": ".ftr" },
+  { "name": "footer social", "orig": "#footerSocials", "clone": ".ftr-social" }
+]

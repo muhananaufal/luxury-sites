@@ -1,0 +1,59 @@
+/*
+  Reveal system.
+  An element (or any ancestor) gaining `.on` plays its entrance; losing it rewinds.
+  Hidden states, durations and easings were measured from the reference in DevTools;
+  the selectors and structure are written for this study.
+*/
+:root {
+  --e-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --e-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --e-io: cubic-bezier(0.575, 0.005, 0.285, 1.005);
+  --e-snap: cubic-bezier(0.22, 0.72, 0.54, 1.01);
+}
+
+/* hidden states */
+.fx-rise { transform: translateY(20px); opacity: 0.01; }
+.fx-pop { transform: translateY(50px); opacity: 0; }
+.fx-pop2 { transform: translateY(100px); opacity: 0; }
+.fx-slide { transform: translateY(101%); }
+.fx-lift { transform: translateY(5vw); }
+.fx-lift2 { transform: translateY(20vw); }
+.fx-fade { opacity: 0; }
+
+.on.fx-rise, .on .fx-rise,
+.on.fx-pop, .on .fx-pop,
+.on.fx-pop2, .on .fx-pop2 { transform: none; opacity: 1; }
+.on.fx-slide, .on .fx-slide,
+.on.fx-lift, .on .fx-lift,
+.on.fx-lift2, .on .fx-lift2 { transform: none; }
+.on.fx-fade, .on .fx-fade { opacity: 1; }
+
+/* masks: wrapper and inner move in opposite directions, the picture settles from 1.05 */
+.mk-up { transform: translateY(100.5%); }
+.mk-up .mk-in { transform: translateY(-100.5%); }
+.mk-up .mk-in img { transform: scale(1.05); }
+.mk-side { transform: translateX(-50%); }
+.mk-side .mk-in { transform: translateX(100%); }
+.on > .mk-up, .on > .mk-up .mk-in, .on > .mk-up .mk-in img,
+.on > .mk-side, .on > .mk-side .mk-in { transform: none; }
+
+/* durations: transform / opacity */
+.t-200 { transition: transform 200ms var(--e-out), opacity 200ms var(--e-out); }
+.t-400 { transition: transform 400ms var(--e-out), opacity 400ms var(--e-out); }
+.t-800 { transition: transform 800ms var(--e-out), opacity 800ms var(--e-out); }
+.t-1000 { transition: transform 1000ms var(--e-out), opacity 1000ms var(--e-out); }
+.t-1500 { transition: transform 1500ms var(--e-out), opacity 1000ms var(--e-out); }
+.t-2000 { transition: transform 2000ms var(--e-out), opacity 1000ms var(--e-out); }
+.t-3000 { transition: transform 3000ms var(--e-soft), opacity 3000ms var(--e-soft); }
+.t-1500io { transition: transform 1500ms var(--e-io), opacity 1500ms var(--e-io); }
+
+/* rewinding is quicker than entering */
+.rw { transition-duration: 600ms; }
+.on .rw.t-800, .on.rw.t-800 { transition-duration: 800ms, 800ms; }
+.on .rw.t-1000, .on.rw.t-1000 { transition-duration: 1000ms, 1000ms; }
+.on .rw.t-1500, .on.rw.t-1500 { transition-duration: 1500ms, 1000ms; }
+.on .rw.t-2000, .on.rw.t-2000 { transition-duration: 2000ms, 1000ms; }
+.on .rw.t-3000, .on.rw.t-3000 { transition-duration: 3000ms, 3000ms; }
+
+/* staggering only applies on the way in */
+.on .dl, .on.dl { transition-delay: var(--d, 0ms) !important; }
