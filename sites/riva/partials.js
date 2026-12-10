@@ -63,7 +63,7 @@ export const footer = `
     <div class="pic"><img src="${footerImg}" alt=""></div>
     <div class="ftr-mark" aria-hidden="true"><b>HOTEL della RIVA</b><small>AMALFI</small></div>
     <div class="ftr-layer">
-      <p class="para ftr-addr"><b class="upper">Via della Riva, 12 | Amalfi, Italy<br>Tel. +39 000 000 00 00 | </b>hello@hotel-riva.example</p>
+      <p class="para ftr-addr"><b class="upper">Via della Riva, 12 | Amalfi, Italy<br>Tel. +39 000 000 00 00 | </b>hello@hoteldellariva.example</p>
       <p class="para ftr-codes">Hotel della Riva is a fictional brand.<br><br>DESIGN STUDY:<br>Layout and motion recreated from<br>hoteldutassosorrento.com<br>Text written for this study<br>Imagery from open licences<br>Graphics drawn for this study<br><br>© 2026 HOTEL DELLA RIVA | STUDY ONLY</p>
       <div class="ftr-social para"><b class="upper">Follow us</b>
         <div class="icons">

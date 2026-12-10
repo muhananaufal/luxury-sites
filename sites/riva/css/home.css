@@ -132,3 +132,108 @@
   .dine-r .para { width: 22.5vw; text-align: start; }
   .room .cap { font-size: 1.15vw; line-height: 1.75vw; letter-spacing: 0.0575vw; }
 }
+
+/* phones and small tablets (768px and below): one column; fitted from the reference at 320 and 768px */
+@media (max-width: 768px) {
+  .hero-card, .hero-pic { display: none; }
+  .hero-layer { width: 100%; height: 100%; margin: 0; }
+  .hero-logo { top: 30px; left: calc(50% - 100px); width: 200px; height: 107.5px; }
+  .hero-logo svg { width: 200px; height: 102.5px; }
+  .hero-vid { inset: 0; width: 100%; height: 100%; }
+  .hero-text { top: 366px; bottom: auto; left: 5vw; width: 90vw; height: auto; display: block; }
+  .hero-text .macro { width: 90vw; color: #fff; text-align: center; }
+  .scroll-down { bottom: 30px; }
+  .scroll-down circle, .scroll-down path { stroke: #fff; }
+  .scroll-down .cap { margin-top: 0; color: #fff; }
+
+  .intro-copy { padding: 60px 15px; }
+  .intro-copy .lead { width: auto; }
+  .band-90 { height: 75vw; }
+
+  .linger { display: block; padding: 60px 0; }
+  .linger-mid { width: auto; margin: 0; }
+  .linger .title { margin: 0 30px; }
+  .linger-row { flex-direction: column; align-items: stretch; margin: 0 15px; }
+  .linger-txt { order: 1; display: block; width: auto; margin: 45px 15px 0; }
+  .linger-txt .para { width: auto; }
+  .linger-frame { width: auto; height: 95vw; margin: 45px 15px 0; }
+  .frame-a { width: 100%; height: 95vw; }
+  .frame-b { width: calc(100% - 75px); height: calc(95vw - 60px); }
+  .frame-c { width: calc(100% - 30px); height: calc(100% - 30px); }
+  .frame-c .pic { width: calc(100% - 30px); height: calc(100% - 30px); }
+
+  .stripes { box-sizing: content-box; height: 75px; border-top-width: 5px; border-bottom-width: 5px; background-size: 15.873px auto; }
+  .hideaway-row { display: block; height: auto; margin: 45px 0; }
+  .hideaway-r { display: none; }
+  .hideaway-l { width: auto; align-items: stretch; padding: 0 30px 15px; }
+  .hideaway-l .macro { width: auto; height: auto; text-align: center; }
+  .hideaway-pic { width: 100%; height: 75vw; margin-top: 45px; }
+  .hideaway-l .emb { align-self: center; margin-top: -35px; }
+
+  .mid-col { margin: 0; padding: 0; }
+  .stay .mid-col { margin-top: 60px; }
+  .dining .mid-col { margin-top: 90px; }
+  .copy-30, .copy-40 { order: 1; align-self: stretch; width: auto; margin: 45px 30px 0; padding: 0; }
+  .titled, .titled.shift { margin: 0; }
+  .titled .macro { order: -1; align-self: stretch; height: auto; padding: 0 30px; text-align: start; }
+  .stay .titled { width: min(100vw, 538.3px); }
+  .stay .titled .pic { width: 100%; height: 150vw; margin-top: 45px; }
+  .dining .titled { width: min(100vw, 683.6px); }
+  .dining .titled .pic { width: calc(100% - 90px); height: 100vw; margin-top: 45px; }
+  .suites-title, .dining-title { margin: 0; }
+  .suites-title { line-height: 35px; }
+  /* the reference stacks these titles by wrapping, not by forcing lines: the first word fills its line,
+     the script word and the last word carry margins and wrap only when the column is narrow */
+  .suites-title .wd:first-child, .well .title .wd:first-child { width: 100%; }
+  .suites-title .script { line-height: 35px; margin: 0 0 0 78px; }
+  .suites-title .wd:last-child { margin-left: 20px; }
+  .dining-title { line-height: 40px; }
+  .dining-title { display: flow-root; }
+  .dining-title .script { line-height: 40px; margin: 0 5.85px 0 114px; }
+  .dining-title .wd:last-child { float: right; margin-top: 20px; }
+  .conc .title .wd:last-child { margin: 14px 0 0 188px; }
+
+  .rooms { display: flex; flex-direction: column; align-items: center; height: auto; margin-top: 30px; padding: 4.7vw 0 19.1vw; }
+  .rooms-pattern { background-size: 19.1vw auto; }
+  .room, .room.col { position: relative; inset: auto; flex-direction: column; align-items: center; width: 100%; margin-top: 23.7vw; }
+  .room.r1 { margin-top: 0; }
+  .room .pic { display: none; }
+  .room .gap-t, .room .gap-l { margin: 0; }
+  .room .end { align-self: center; }
+
+  .chain { height: 11.8vw; background-size: 11.01vw auto; }
+  .dine { margin-top: 45px; }
+  .dine-row { display: block; height: auto; margin: 45px 0; padding: 0 30px; }
+  .dine-l { display: none; }
+  .dine-r { width: auto; align-items: stretch; }
+  .dine-r .para { width: auto; text-align: start; }
+  .dine-pic { width: 100%; height: 127vw; margin-top: 45px; }
+  .dine-r .emb { align-self: center; margin-top: 45px; }
+  .band-100 { height: 75vw; }
+
+  .well { margin: 65px 0 0; }
+  .well .title, .conc .title { line-height: 35px; text-align: left; }
+  .well .title { padding: 0 30px; }
+  .well .title .script { line-height: 35px; margin: 0 10px 0 118px; }
+  .trio { flex-direction: column; margin-top: 45px; }
+  .trio-side, .trio-side .pic { width: 100%; height: 75vw; }
+  .trio-side:last-child { height: auto; margin-top: 90px; }
+  .trio-side .pic.tall { height: 150vw; }
+  .mt-5 { margin-top: 0; }
+  .trio-mid { width: auto; padding: 0 30px; }
+  .trio-mid .para { margin-top: 45px; }
+  .trio-mid .sqb { margin: 45px auto 0; }
+  .wide-612 { display: none; }
+
+  .conc { margin: 90px 15px 0; padding: 0; }
+  .conc .title { margin: 0; padding: 0; }
+  .conc .title .script { line-height: 35px; margin: 0 0 0 15px; }
+  .conc-row { flex-wrap: wrap; align-items: flex-end; gap: 0 15px; }
+  .conc-col { width: calc(50% - 7.5px); }
+  .conc-col:last-child { order: -1; display: flex; flex-direction: column; width: 100%; }
+  .conc-col .pic { width: 100%; height: 75vw; }
+  .conc-col.pad { padding-top: 15px; }
+  .conc-col .pic.sq { height: 50vw; margin-top: 45px; }
+  .conc-col .para { margin-top: 45px; }
+  .conc-col .sqb { align-self: flex-end; margin: 15px 30px 0 0; }
+}
