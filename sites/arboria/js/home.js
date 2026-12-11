@@ -100,7 +100,8 @@ onTick(() => {
   // text: halfway through each card's reveal the old title and text rise out while the new ones rise in
   const active = Math.max(0, Math.min(4, Math.floor(rel / STEP() + 0.5)));
   for (let k = 0; k < 5; k++) showCard(k, k === active);
-  counter.style.transform = `translateY(${-14 * unit() * active}px)`;
+  // one step is one digit row; the rows are 14u tall on desktop and 12u on phones, so step by the share of the column
+  counter.style.transform = `translateY(${(-100 / counter.children.length) * active}%)`;
 });
 
 /* ---------- story slider on phones: drag sideways between the two images ---------- */

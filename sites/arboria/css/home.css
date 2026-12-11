@@ -351,3 +351,9 @@
   .hero .text-bottom { top: calc(100vh - 79.7 * var(--u) - 1px); }
   .hero .play { width: calc(44 * var(--u)); height: calc(44 * var(--u)); margin: calc(-22 * var(--u)) 0 0 calc(-22 * var(--u)); }
 }
+/* phones: the reference ships the innovation backdrops as desktop-only pictures, so the pinned cards sit on the
+   page ink under the 25% black veil */
+@media (max-width: 767.98px) { .innovation .bg .image { display: none; } }
+/* the counter's dash, drawn at the reference font's measure (glyph-ink: 0.72em rule, 0.79em advance, 1px, its
+   bottom 0.24em above the baseline); the stand-in font's em dash is half as long again */
+.innovation .number .dash { display: inline-block; width: 0.72em; height: 1px; margin: 0 0.035em; vertical-align: 0.24em; background: currentColor; }

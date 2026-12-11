@@ -493,3 +493,6 @@ html.is-loading { overflow: hidden; }
   .footer .social p { font-size: calc(16 * var(--u)); }
   .footer .socmed-list { margin-top: calc(24 * var(--u)); }
 }
+/* section labels: on the reference the label text is a masked line pulled up 0.2em, so its box is 0.8em tall and
+   that short box is what centres against the icon */
+.text-label .text { display: flex; flex-direction: column; justify-content: flex-end; height: 0.8em; }
