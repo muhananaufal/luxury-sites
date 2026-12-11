@@ -160,6 +160,7 @@ for (const width of widths) {
       if (Math.abs((o.lh || o.size * 1.2) - (c.lh || c.size * 1.2)) > TOL.font) d.push(`lh ${o.lh}→${c.lh}`);
       if (Math.abs(o.ls - c.ls) > TOL.ls) d.push(`ls ${o.ls}→${c.ls}`);
       if (o.upper !== c.upper) d.push(`case ${o.upper}→${c.upper}`);
+      if (o.weight !== c.weight) d.push(`weight ${o.weight}→${c.weight}`);
       if (o.rgb.some((v, i) => Math.abs(v - c.rgb[i]) > TOL.color)) d.push(`rgb ${o.rgb}→${c.rgb}`);
       if (Math.abs(o.a - c.a) > TOL.alpha) d.push(`alpha ${o.a.toFixed(2)}→${c.a.toFixed(2)}`);
       if (Math.abs(o.x - c.x) > TOL.pos) d.push(`x ${Math.round(o.x)}→${Math.round(c.x)}`);
