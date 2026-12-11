@@ -1,0 +1,5 @@
+[
+  { "name": "menu item", "orig": ".popup .menu__item:nth-child(2) .button-link", "clone": ".popup .menu__item:nth-child(2) .button-link", "pre": { "orig": "header .hamburger", "clone": ".site-header .hamburger" } },
+  { "name": "menu email", "orig": ".popup .contact .item .link", "clone": ".popup .contact .item a", "pre": { "orig": "header .hamburger", "clone": ".site-header .hamburger" } },
+  { "name": "menu social", "orig": ".popup .socmed-list li a", "clone": ".popup .socmed-list li a", "pre": { "orig": "header .hamburger", "clone": ".site-header .hamburger" } }
+]
