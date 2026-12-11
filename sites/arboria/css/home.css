@@ -240,3 +240,7 @@ html.is-ready .hero-mask:not([style]) { display: none; }
 .innovation .poster .line { transform: translate3d(0, 130%, 0); transition-duration: 0.9s; transition-delay: calc(var(--i, 0) * 0.04s); }
 .innovation .poster .is-in .line { transform: none; }
 .innovation .poster .is-out .line { transform: translate3d(0, -130%, 0); }
+.hero .play { color: #fff; cursor: pointer; }
+.hero .play .ic-play { display: none; }
+.hero .play.paused .ic-play { display: block; }
+.hero .play.paused .ic-pause { display: none; }

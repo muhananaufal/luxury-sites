@@ -292,3 +292,5 @@ html.menu-open .nav .menu { opacity: 0; pointer-events: none; }
 .popup .overlay-black { display: none; }
 @media (min-width: 768px) { html.menu-open .site-header .nav { transition: opacity 0.2s linear 0.75s; } }
 .popup.open .content-wrapper { transition-delay: 0.4s; }
+.popup { --bg: var(--sage); }
+.footer { --bg: var(--ink); }

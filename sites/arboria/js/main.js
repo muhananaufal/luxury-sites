@@ -3,7 +3,8 @@ import Lenis from 'lenis';
 import { header, footer, extras } from './chrome.js';
 
 document.getElementById('chrome-slot').outerHTML = header();
-document.getElementById('footer-slot').outerHTML = footer();
+const footSlot = document.getElementById('footer-slot');
+if (footSlot) footSlot.outerHTML = footer();
 document.body.insertAdjacentHTML('beforeend', extras());
 
 const root = document.documentElement;

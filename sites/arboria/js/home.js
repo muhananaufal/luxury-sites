@@ -130,3 +130,10 @@ document.querySelectorAll('.buttonlist-directional').forEach((a) => a.addEventLi
   if (cur) { cur.classList.remove('is-active'); cur.classList.add('was-active'); }
   next.classList.add('is-active');
 }));
+
+/* ---------- phones: the round button pauses and resumes the film ---------- */
+const playBtn = hero.querySelector('[data-play]');
+playBtn.addEventListener('click', () => {
+  if (video.paused) { video.play().catch(() => {}); playBtn.classList.remove('paused'); playBtn.setAttribute('aria-label', 'Pause the film'); }
+  else { video.pause(); playBtn.classList.add('paused'); playBtn.setAttribute('aria-label', 'Play the film'); }
+});
