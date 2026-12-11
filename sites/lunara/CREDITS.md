@@ -37,3 +37,27 @@ is required by the licences; it is given here anyway.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | media/care.webm | Garip large island looking out across the sea (1080p transcode) | Tom Hannen | wikimedia_commons | CC0 | https://commons.wikimedia.org/wiki/File:Garip_large_island_looking_out_across_the_sea.webm |
 | media/news.webm | Milchkochen (480p transcode) | Lulumara | wikimedia_commons | CC0 | https://commons.wikimedia.org/wiki/File:Milchkochen.webm |
+
+## Villas page photos
+
+| File | Title | Author | Provider | Licence | Source page |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| v-hero.jpg | Swimming pool | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6030792/swimming-pool-free-public-domain-cc0-photo |
+| v-villa-1.jpg | Hotel room view | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6022778/photo-image-public-domain-space-living-room |
+| v-villa-2.jpg | Free hotel room image | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/5922902/photo-image-public-domain-free-bedroom |
+| v-villa-3.jpg | Modern Room | World Travel Adventures | stocksnap | CC0 | https://stocksnap.io/photo/modern-room-ORRHZ1VULX |
+| v-villa-4.jpg | untitled | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6048012/free-public-domain-cc0-photo |
+| v-house-1.jpg | untitled | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6068430/free-public-domain-cc0-photo |
+| v-house-2.jpg | Free beach hotel resort image | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/5920310/photo-image-public-domain-blue-ocean |
+| v-res-1.jpg | House pool, real estate | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6023165/photo-image-public-domain-house-summer |
+| v-res-2.jpg | Modern apartment interior | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6043312/photo-image-public-domain-table-living-room |
+| v-res-3.jpg | Infinity pool Haiku, Hawaii, United | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/3285748/free-photo-image-vacation-summer-pool |
+| v-res-4.jpg | Furniture Patio | World Travel Adventures | stocksnap | CC0 | https://stocksnap.io/photo/furniture-patio-U9WC0VGYWB |
+| v-res-5.jpg | Coastal Island | JJ Skys the Limit | stocksnap | CC0 | https://stocksnap.io/photo/coastal-island-PNFMDTMB4P |
+| v-slide-1.jpg | Child Beach | Monica Gozalo | stocksnap | CC0 | https://stocksnap.io/photo/child-beach-U8M2JD06QU |
+| v-slide-2.jpg | Bikes Bicycles | Pawel Kadysz | stocksnap | CC0 | https://stocksnap.io/photo/bikes-bicycles-4WNE643A53 |
+| v-slide-3.jpg | Ocean Snorkeling | Aleksei Bakulin | stocksnap | CC0 | https://stocksnap.io/photo/ocean-snorkeling-QDP7WB6RUD |
+| v-slide-4.jpg | Woman hammock, nature travel | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/6042187/photo-image-public-domain-nature-person |
+| v-slide-5.jpg | Surfer silhouette wet sand beach | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/3289701/free-photo-image-beach-ocean-images-pictures |
+| v-slide-6.jpg | Child playing at the beach | microcanadian | wordpress | CC0 | https://wordpress.org/photos/photo/39262c5c5a/ |
+| v-cta.jpg | Wooden jetty lake | unknown | rawpixel | CC0 | https://www.rawpixel.com/image/5921242/photo-image-background-public-domain-water |

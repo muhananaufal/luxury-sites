@@ -1,0 +1,141 @@
+/* Lunara villas page (design study). Measured on the reference villas page at 1440 x 900. */
+
+/* hero: still photo, title bottom-left, text bottom-right */
+.vhero { position: relative; height: 100vh; min-height: 600px; background: var(--black); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.vhero-bg { position: absolute; inset: 0; }
+.vhero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.vhero-text {
+  position: relative; display: flex; justify-content: space-between; align-items: flex-end; padding: 96px 24px 48px; color: #fff;
+  background: linear-gradient(rgba(1, 1, 1, 0) 0%, rgba(1, 1, 1, 0.4) 100%);
+}
+.vhero-title { width: 50%; font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 72; font-size: 120px; line-height: 120px; }
+.vhero-text .body { width: 480px; }
+/* arrival: the photo settles from 1.05, then the title and the text rise in (timings read off the reference) */
+/* a fresh visit waits a little longer than an arrival from another page */
+.vhero { --d-vbg: 0.68s; --d-vletters: 0.775s; --d-vtitle: 0.955s; --d-vbody: 1.17s; }
+html.arrived .vhero { --d-vbg: 0.6s; --d-vletters: 0.3s; --d-vtitle: 0.3s; --d-vbody: 0.49s; }
+.vhero-bg { animation: vhero-settle var(--d-vbg) cubic-bezier(0.5, 1, 0.89, 1) backwards; }
+.vhero-title { animation: vhero-rise 0.4s cubic-bezier(0.5, 1, 0.89, 1) var(--d-vtitle) backwards; }
+.vhero-letters { display: inline-block; animation: vhero-letters 0.41s cubic-bezier(0.45, 0, 0.55, 1) var(--d-vletters) backwards; }
+.vhero-body { animation: vhero-rise 0.4s cubic-bezier(0.5, 1, 0.89, 1) var(--d-vbody) backwards; }
+@keyframes vhero-settle { from { transform: scale(1.05); } to { transform: none; } }
+@keyframes vhero-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes vhero-letters { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vhero-bg, .vhero-title, .vhero-letters, .vhero-body { animation: none; } }
+
+/* intro, tabs and the three blocks */
+.vmain { padding: 0 24px; display: flex; flex-direction: column; }
+.vintro { display: flex; flex-direction: column; gap: 96px; }
+.vintro-text { display: flex; flex-direction: column; gap: 48px; }
+.vintro-title { width: 50%; }
+.vtabs { display: flex; gap: 24px; align-items: flex-end; padding-bottom: 24px; height: 40px; color: var(--ink); }
+.vtabs .roll-link { display: flex; }
+
+.vblock { padding-top: 96px; display: flex; flex-direction: column; gap: 96px; }
+.vblock-head { display: flex; flex-direction: column; gap: 24px; }
+.vblock-head .body { width: 480px; }
+.vb-villas { padding-right: 48px; }
+.vb-villas .h1 { width: 640px; }
+.vline { height: 1px; background: rgba(75, 67, 53, 0.2); }
+.vblock .vline { margin-top: 0; }
+
+.vgrid { display: flex; gap: 8px; align-items: flex-start; }
+.vcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.vcol.low { padding-top: 40px; }
+
+/* villa and house cards: photo that grows a little on hover, name and facts over a soft shade */
+.vcard { position: relative; display: block; height: 450px; overflow: clip; color: #fff; }
+.vcard-img { position: absolute; inset: 0; overflow: clip; }
+.vcard-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s cubic-bezier(0.44, 0, 0.56, 1); }
+.vcard:hover .vcard-img img, .rcard:hover .vcard-img img { transform: scale(1.06); }
+.vcard-text {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 24px 24px; display: flex; flex-direction: column; gap: 16px;
+  background: linear-gradient(rgba(1, 1, 1, 0) 0%, rgba(1, 1, 1, 0.4) 100%);
+}
+.specs { display: flex; gap: 24px; height: 24px; overflow: clip; }
+.spec p { margin: 0; }
+.spec { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 16px; color: rgba(255, 255, 255, 0.8); white-space: nowrap; }
+.ic { width: 24px; height: 24px; flex: none; background: currentColor; -webkit-mask: var(--m) center / 24px 24px no-repeat; mask: var(--m) center / 24px 24px no-repeat; }
+.ic-guests { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.1'%3E%3Ccircle cx='9' cy='9' r='3'/%3E%3Cpath d='M3.5 18.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5'/%3E%3Ccircle cx='16.5' cy='10' r='2.3'/%3E%3Cpath d='M15.5 14.2c2.4-.3 4.3 1 5 3.8'/%3E%3C/svg%3E"); }
+.ic-area { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E"); }
+.ic-bed { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M3.5 18V6.5M3.5 14.5h17V18M3.5 11.5h17v3'/%3E%3Crect x='6' y='8.5' width='4.5' height='3' rx='.8'/%3E%3C/svg%3E"); }
+.ic-pool { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M8 15V5.5a2 2 0 0 1 4 0M14 15V5.5a2 2 0 0 1 4 0M8 8.5h6M8 12h6'/%3E%3Cpath d='M3.5 18c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 2 1'/%3E%3C/svg%3E"); }
+
+/* residences: wide cards that step left and right */
+.rlist { display: flex; flex-direction: column; gap: 8px; }
+.rcard { position: relative; display: block; height: 675px; color: #fff; }
+.rcard-box { position: absolute; top: 0; bottom: 0; width: 75%; overflow: clip; }
+.rcard.zig .rcard-box { left: 0; }
+.rcard.zag .rcard-box { right: 0; }
+.rcard .h3 { width: min(800px, 100%); }
+.chip-white > span { display: block; }
+.chip-white {
+  position: absolute; left: 24px; top: 24px; height: 32px; padding: 8px 16px; border-radius: 4px; background: #fff; color: var(--ink);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 12px; line-height: 16px; letter-spacing: 0.48px; white-space: nowrap;
+}
+
+/* photo slider: two photos in view, steps by one every 1.5 s, loops */
+.vslider { position: relative; padding: 0 24px; }
+.vslider-view { position: relative; height: 720px; }
+.vslider-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; height: 100%; will-change: transform; }
+.slide { flex: none; width: calc((100% - 24px) / 2); height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.vslider-arrows { position: absolute; inset: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.vslider-btn { position: relative; width: 40px; height: 40px; border-radius: 4px; background: rgba(0, 0, 0, 0.2); overflow: hidden; pointer-events: auto; }
+.vslider-btn i {
+  position: absolute; inset: 0; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M18 15l5 5-5 5' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / 40px 40px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M18 15l5 5-5 5' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / 40px 40px no-repeat;
+}
+.vslider-btn.prev i { transform: scaleX(-1); }
+.vslider-dots { position: absolute; left: 50%; top: 744px; transform: translateX(-50%); display: flex; }
+.vslider-dots button { width: 20px; height: 8px; padding: 0 6px; }
+.vslider-dots button:first-child { width: 14px; padding-left: 0; }
+.vslider-dots button:last-child { width: 14px; padding-right: 0; }
+.vslider-dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); opacity: 0.25; transition: opacity 0.3s var(--out); }
+.vslider-dots button.on i { opacity: 1; }
+
+/* quote: letters fade in as the section scrolls up */
+.vquote { height: 720px; padding: 96px 24px; display: flex; align-items: center; justify-content: center; transform-origin: 50% 50%; }
+.vquote-text {
+  width: min(960px, 100%); text-align: center; color: var(--ink); text-wrap: balance;
+  font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 72; font-size: 80px; line-height: 80px;
+}
+.vquote-text .c { opacity: 0; }
+
+/* call to action */
+.vcta-title { gap: 0; }
+.vcta-title .h1 { width: min(800px, calc(100vw - 48px)); }
+.vcta-title .body { width: 480px; margin-top: 24px; }
+.vcta-title > .fx-nudge { margin-top: 48px; }
+.vcta .cta-content { background: rgba(0, 0, 0, 0.03); }
+
+/* tablet */
+@media (max-width: 1199.98px) {
+  .vhero-title { font-size: 96px; line-height: 96px; }
+  .vcard .specs .spec:nth-child(n+3) { display: none; }
+  .vquote-text { width: 100%; font-size: 60px; line-height: 60px; }
+}
+
+/* phone */
+@media (max-width: 809.98px) {
+  .vhero-text { flex-direction: column; align-items: stretch; gap: 48px; }
+  .vhero-title { width: auto; font-size: 72px; line-height: 72px; }
+  .vhero-text .body { width: auto; }
+  .vintro-title { width: auto; }
+  .vb-villas { padding-right: 0; }
+  .vb-villas .h1 { width: auto; }
+  .vcta-title { padding: 0 24px; }
+  .vblock-head .body { width: auto; }
+  .vgrid { flex-direction: column; }
+  .vcol { flex: none; width: 100%; }
+  .vcol.low { padding-top: 0; }
+  .rcard { height: 640px; }
+  .rcard .specs .spec:nth-child(n+3) { display: none; }
+  .rcard-box { width: 100%; }
+  .vslider { padding: 0; }
+  .slide { width: 100%; }
+  .vquote-text { font-size: 48px; line-height: 48px; }
+  .vcta-title .body { width: auto; }
+  .vcta { height: 100vh; }
+}

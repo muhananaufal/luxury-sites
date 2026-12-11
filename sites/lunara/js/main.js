@@ -1,4 +1,5 @@
-// Lunara Private Island (design study): page behaviour, written from observed timing.
+// Lunara Private Island (design study): behaviour shared by every page, written from observed timing.
+// Page-only parts (hero fade, gallery) run when their elements exist.
 import Lenis from 'lenis';
 import { header, footer } from './chrome.js';
 
@@ -92,14 +93,15 @@ addEventListener('load', measure);
 
 let step2 = false;
 const onScroll = (y) => {
-  heroBg.style.opacity = String(clamp01(1 - y / vh()));
-  drift.style.transform = `translateY(${-y / 10}px)`;
+  if (heroBg) heroBg.style.opacity = String(clamp01(1 - y / vh()));
+  if (drift) drift.style.transform = `translateY(${-y / 10}px)`;
   fulls.forEach((f, i) => {
     const p = clamp01((y - (fullTops[i] - vh())) / vh());
     f.el.style.transform = p < 1 ? `scale(${0.9 + 0.1 * p})` : '';
-    f.inner.style.transform = p < 1 ? `scale(${1.1 - 0.1 * p})` : '';
+    if (f.inner) f.inner.style.transform = p < 1 ? `scale(${1.1 - 0.1 * p})` : '';
   });
   // the pinned sentence gains its second part once the lower half of the gallery is a third of the way up the screen
+  if (!gallery) return;
   const g = gallery.getBoundingClientRect();
   if (!step2 && g.top < -(g.height / 2 - vh() / 3)) {
     step2 = true;
@@ -146,7 +148,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 // booking is part of the study only: nothing is sent anywhere
 document.addEventListener('click', (e) => { if (e.target.closest('[data-book]')) e.preventDefault(); });
 const sound = document.querySelector('[data-sound]');
-sound.addEventListener('click', () => {
+sound?.addEventListener('click', () => {
   const off = sound.classList.toggle('off');
   sound.querySelector('[data-sound-label]').textContent = off ? 'Sound off' : 'Sound on';
 });

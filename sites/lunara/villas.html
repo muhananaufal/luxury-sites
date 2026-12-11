@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Villas — Lunara Private Island (design study)</title>
+  <meta name="description" content="Villas, houses and residences at Lunara Private Island, a fictional resort built as a design and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,300&family=Cedarville+Cursive&display=swap">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/villas.css">
+<script>
+    // fresh visit (typed URL or reload) plays the opening sequence; arriving from another Lunara page skips the header part
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      document.documentElement.classList.add(nav && nav.type !== 'reload' && same ? 'arrived' : 'fresh');
+      document.documentElement.dataset.page = 'villas';
+    })();
+  </script>
+</head>
+<body>
+  <div id="chrome-slot"></div>
+
+  <main class="page">
+    <section class="vhero">
+      <div class="vhero-bg"><img src="./img/photos/v-hero.jpg" alt=""></div>
+      <div class="vhero-text">
+        <h1 class="vhero-title"><span class="vhero-letters">Villas</span></h1>
+        <p class="body vhero-body">From a one-bedroom hideaway on the water to a residence with its own beach, every home at Lunara is built around the same simple idea: plenty of space, deep shade, and the sea only a few steps from your door, morning, noon and night.</p>
+      </div>
+    </section>
+
+    <section class="vmain">
+      <div class="vintro">
+        <div class="vintro-text">
+          <h1 class="h1 vintro-title" data-split="letters">Shaped by the island, <em>made for slow days</em></h1>
+          <div class="cols">
+            <div class="spacer"></div>
+            <div class="desc fx-rise" data-fx><p class="body">Here the weather does the designing. Rooms open wide to the breeze, roofs are thatched against the midday sun, and every floor is only a few bare steps from sand or water. Whichever home you choose, the island sets the pace and you simply follow it.</p></div>
+          </div>
+        </div>
+        <nav class="vtabs">
+          <a class="roll-link" href="#villas"><span class="roll h6"><span>Villas</span><span>Villas</span></span></a>
+          <a class="roll-link" href="#houses"><span class="roll h6"><span>Houses</span><span>Houses</span></span></a>
+          <a class="roll-link" href="#residences"><span class="roll h6"><span>Residences</span><span>Residences</span></span></a>
+        </nav>
+      </div>
+
+      <div class="vblock" id="villas">
+        <div class="vblock-head vb-villas">
+          <h1 class="h1" data-split="letters">Villas, kept <em>just for two</em></h1>
+          <p class="body fx-rise" data-fx>A private pool, a deck over the lagoon and nobody else in sight. Our villas are made for couples who want the sea to themselves, with breakfast on the terrace and slow evenings by the water.</p>
+        </div>
+        <div class="vgrid">
+          <div class="vcol">
+            <a class="vcard" href="#v-villa-1"><div class="vcard-img"><img src="./img/photos/v-villa-1.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Lagoon Pool Villa</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>2+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>310 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>1 Bedroom</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>9 m pool</p></span></div></div></a>
+            <a class="vcard" href="#v-villa-3"><div class="vcard-img"><img src="./img/photos/v-villa-3.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Garden Pool Villa</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>2+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>280 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>1 Bedroom</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>8 m pool</p></span></div></div></a>
+          </div>
+          <div class="vcol low">
+            <a class="vcard" href="#v-villa-2"><div class="vcard-img"><img src="./img/photos/v-villa-2.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Dusk Lagoon Water Pool Villa</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>2+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>250 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>1 Bedroom</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>9 m pool</p></span></div></div></a>
+            <a class="vcard" href="#v-villa-4"><div class="vcard-img"><img src="./img/photos/v-villa-4.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Dawn Water Villa</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>2+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>220 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>1 Bedroom</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>7 m pool</p></span></div></div></a>
+          </div>
+        </div>
+        <div class="vline"></div>
+      </div>
+
+      <div class="vblock" id="houses">
+        <div class="vblock-head">
+          <h1 class="h1" data-split="letters">Houses, <em>for the whole table</em></h1>
+          <p class="body fx-rise" data-fx>Two bedrooms, one long table and a garden that runs all the way down to the water. Our houses are made for the days you want the people you love close by, and room enough for everyone.</p>
+        </div>
+        <div class="vgrid">
+          <div class="vcol"><a class="vcard" href="#v-house-1"><div class="vcard-img"><img src="./img/photos/v-house-1.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Reef Pool House</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>4+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>490 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>2 Bedrooms</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>11 m infinity pool</p></span></div></div></a></div>
+          <div class="vcol low"><a class="vcard" href="#v-house-2"><div class="vcard-img"><img src="./img/photos/v-house-2.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Palm Pool House</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>4+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>580 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>2 Bedrooms</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>10 m infinity pool</p></span></div></div></a></div>
+        </div>
+        <div class="vline"></div>
+      </div>
+
+      <div class="vblock" id="residences">
+        <div class="vblock-head">
+          <h1 class="h1" data-split="letters">Residences, <em>a home of your own</em></h1>
+          <p class="body fx-rise" data-fx>Our largest homes come with their own staff, their own stretch of beach and as much privacy as you could ever ask for, and then a little more. Each one is shaped around the family who stays in it.</p>
+        </div>
+        <div class="rlist">
+          <a class="rcard zig" href="#v-res-1"><div class="rcard-box"><div class="vcard-img"><img src="./img/photos/v-res-1.jpg" alt=""></div><span class="chip-white fx-nudge" data-fx><span>Designed with Studio Maré</span></span><div class="vcard-text"><h3 class="h3">Sandbar Residence</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>10 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>1320 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>4 Bedrooms</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>17 m pool</p></span></div></div></div></a>
+          <a class="rcard zag" href="#v-res-2"><div class="rcard-box"><div class="vcard-img"><img src="./img/photos/v-res-2.jpg" alt=""></div><span class="chip-white fx-nudge" data-fx><span>Designed with Atelier Nord</span></span><div class="vcard-text"><h3 class="h3">Coral Residence</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>10 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>1320 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>4 Bedrooms</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>17 m pool</p></span></div></div></div></a>
+          <a class="rcard zig" href="#v-res-3"><div class="rcard-box"><div class="vcard-img"><img src="./img/photos/v-res-3.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Lantern Residence</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>10 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>1320 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>4 Bedrooms</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>17 m pool</p></span></div></div></div></a>
+          <a class="rcard zag" href="#v-res-4"><div class="rcard-box"><div class="vcard-img"><img src="./img/photos/v-res-4.jpg" alt=""></div><div class="vcard-text"><h3 class="h3">Heron Residence</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>10 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>1320 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>4 Bedrooms</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>17 m pool</p></span></div></div></div></a>
+          <a class="rcard zig" href="#v-res-5"><div class="rcard-box"><div class="vcard-img"><img src="./img/photos/v-res-5.jpg" alt=""></div><span class="chip-white fx-nudge" data-fx><span>Reached by boat only</span></span><div class="vcard-text"><h3 class="h3">The Hideaway</h3><div class="specs"><span class="spec fx-nudge" data-fx="1" data-delay="0"><i class="ic ic-guests"></i><p>2+1 Guests</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.1"><i class="ic ic-area"></i><p>600 m²</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.2"><i class="ic ic-bed"></i><p>1 Bedroom</p></span><span class="spec fx-nudge" data-fx="1" data-delay="0.3"><i class="ic ic-pool"></i><p>17 m pool</p></span></div></div></div></a>
+        </div>
+        <div class="vline"></div>
+      </div>
+    </section>
+
+    <section class="vslider" data-slider aria-roledescription="carousel" aria-label="Days at Lunara">
+      <div class="vslider-view">
+        <ul class="vslider-track" data-track><li class="slide"><img src="./img/photos/v-slide-1.jpg" alt=""></li><li class="slide"><img src="./img/photos/v-slide-2.jpg" alt=""></li><li class="slide"><img src="./img/photos/v-slide-3.jpg" alt=""></li><li class="slide"><img src="./img/photos/v-slide-4.jpg" alt=""></li><li class="slide"><img src="./img/photos/v-slide-5.jpg" alt=""></li><li class="slide"><img src="./img/photos/v-slide-6.jpg" alt=""></li></ul>
+        <div class="vslider-arrows">
+          <button class="vslider-btn prev" type="button" aria-label="Previous" data-prev><i></i></button>
+          <button class="vslider-btn next" type="button" aria-label="Next" data-next><i></i></button>
+        </div>
+      </div>
+      <div class="vslider-dots" data-dots><button type="button" aria-label="Show photo 1"><i></i></button><button type="button" aria-label="Show photo 2"><i></i></button><button type="button" aria-label="Show photo 3"><i></i></button><button type="button" aria-label="Show photo 4"><i></i></button><button type="button" aria-label="Show photo 5"><i></i></button><button type="button" aria-label="Show photo 6"><i></i></button></div>
+    </section>
+
+    <section class="vquote" data-full>
+      <h2 class="vquote-text" data-chars>"We came for a week of quiet and left already counting the days until we could come back."</h2>
+    </section>
+
+    <section class="full cta vcta" data-full data-full-inner>
+      <div class="full-media"><img src="./img/photos/v-cta.jpg" alt=""></div>
+      <div class="cta-content">
+        <div class="cta-title vcta-title">
+          <h1 class="h1" data-split="words">The whole island, <em>for your people</em></h1>
+          <p class="body fx-rise" data-fx>Close the jetty to everyone else and the island is yours: every villa, every chef.</p>
+          <div class="fx-nudge" data-fx data-delay="0.3"><a class="btn-white" href="#buyout" data-book><span class="roll"><span class="h6">Island buyout details</span><span class="h6">Island buyout details</span></span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/villas.js"></script>
+</body>
+</html>

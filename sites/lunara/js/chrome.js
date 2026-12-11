@@ -12,7 +12,7 @@ export const logo = `<svg class="logo-svg" viewBox="0 0 129 20" aria-label="Luna
 const roll = (label, tag = 'span', cls = '') => `<span class="roll${cls ? ' ' + cls : ''}"><${tag}>${label}</${tag}><${tag}>${label}</${tag}></span>`;
 
 export const sections = [
-  ['Villas', '#villas'], ['Dining', '#dining'], ['Activities', '#activities'], ['Wellbeing', '#wellbeing'],
+  ['Villas', './villas.html'], ['Dining', '#dining'], ['Activities', '#activities'], ['Wellbeing', '#wellbeing'],
   ['Spa', '#spa'], ['Kids Club', '#kids'], ['Events &amp; News', '#news'], ['Celebrations', '#celebrations'],
   ['Magazine', '#magazine'], ['Gallery', '#gallery-page'],
 ];
@@ -31,7 +31,7 @@ export const header = () => `
   <div class="bar-shade"></div>
   <nav class="bar-links">
     <span class="bar-line"></span>
-    <a class="roll-link" href="#villas">${roll('Villas', 'span', 'h6')}</a>
+    <a class="roll-link" href="./villas.html">${roll('Villas', 'span', 'h6')}</a>
     <a class="roll-link" href="#dining">${roll('Dining', 'span', 'h6')}</a>
     <a class="roll-link" href="#activities">${roll('Activities', 'span', 'h6')}</a>
   </nav>

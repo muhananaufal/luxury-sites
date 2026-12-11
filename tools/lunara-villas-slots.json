@@ -1,0 +1,21 @@
+{
+  "v-hero": { "q": "luxury villa pool", "shape": "wide" },
+  "v-villa-1": { "q": "hotel bedroom ocean view", "shape": "wide" },
+  "v-villa-2": { "q": "resort bedroom", "shape": "wide" },
+  "v-villa-3": { "q": "villa interior", "shape": "wide" },
+  "v-villa-4": { "q": "water bungalow", "shape": "wide" },
+  "v-house-1": { "q": "resort aerial", "shape": "wide" },
+  "v-house-2": { "q": "beach house pool", "shape": "wide" },
+  "v-res-1": { "q": "tropical house", "shape": "wide" },
+  "v-res-2": { "q": "living room luxury", "shape": "wide" },
+  "v-res-3": { "q": "infinity pool", "shape": "wide" },
+  "v-res-4": { "q": "outdoor lounge", "shape": "wide" },
+  "v-res-5": { "q": "island aerial", "shape": "wide" },
+  "v-slide-1": { "q": "child beach", "shape": "tall" },
+  "v-slide-2": { "q": "bicycle", "shape": "tall" },
+  "v-slide-3": { "q": "snorkeling", "shape": "tall" },
+  "v-slide-4": { "q": "hammock", "shape": "tall" },
+  "v-slide-5": { "q": "sunset swim", "shape": "tall" },
+  "v-slide-6": { "q": "seashells", "shape": "tall" },
+  "v-cta": { "q": "wooden jetty", "shape": "wide" }
+}

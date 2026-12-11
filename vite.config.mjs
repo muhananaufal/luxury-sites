@@ -14,6 +14,7 @@ export default defineConfig({
         riva: resolve(root, 'riva/index.html'),
         rivaSuite: resolve(root, 'riva/suite.html'),
         lunara: resolve(root, 'lunara/index.html'),
+        lunaraVillas: resolve(root, 'lunara/villas.html'),
       },
     },
   },
