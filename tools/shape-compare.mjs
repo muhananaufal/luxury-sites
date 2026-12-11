@@ -4,7 +4,8 @@
 // underline shows up without anyone having listed it in a pairs file.
 //
 // Usage: node tools/shape-compare.mjs <refUrl> <cloneUrl> [--width 1440] [--height 900] [--open 'refSel|cloneSel']
-//          [--within 'refSel|cloneSel'] [--wait 6000] [--scroll y]
+//          [--within 'refSel|cloneSel'] [--wait 6000] [--scroll y|within]
+//   --scroll within: scroll each page so its --within container's top is at the top of the viewport
 //   --open    clicks these first (the menu button), then compares what is on screen
 //   --within  only shapes inside these containers
 // Shapes are paired by largest overlap. Reported: position and size (2px tolerance), colour, border, radius,
@@ -18,7 +19,7 @@ if (!cloneUrl) throw new Error('usage: shape-compare.mjs <refUrl> <cloneUrl> [--
 const width = Number(opt('--width', 1440));
 const height = Number(opt('--height', 900));
 const wait = Number(opt('--wait', 6000));
-const scroll = Number(opt('--scroll', 0));
+const scrollArg = opt('--scroll', '0');
 const pick = (v, side) => (v ? v.split('|')[side === 'ref' ? 0 : 1] : null);
 const TOL = 2;
 
@@ -117,7 +118,15 @@ const snap = async (browser, url, side) => {
   await page.waitForTimeout(wait);
   await page.mouse.move(width / 2, height - 3);
   await page.evaluate(() => { for (const b of document.querySelectorAll('button, a, span')) if (/^(okay|ok|accept)$/i.test((b.textContent || '').trim()) && b.closest('[class*=cookie]') && !b.children.length) { b.click(); break; } });
-  if (scroll) { await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll); await page.waitForTimeout(1800); }
+  // walk down in steps first so scroll-triggered reveals on the way have fired, as a visitor would see them
+  const scroll = scrollArg === 'within'
+    ? await page.evaluate((sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect().top + scrollY : 0; }, pick(opt('--within', null), side))
+    : Number(scrollArg);
+  if (scroll) {
+    for (let y = 0; y < scroll; y += height * 0.6) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(120); }
+    await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll);
+    await page.waitForTimeout(2200);
+  }
   const open = pick(opt('--open', null), side);
   if (open) { await page.locator(open).first().click(); await page.waitForTimeout(2800); }
   await page.mouse.move(width / 2, height - 3);

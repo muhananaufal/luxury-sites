@@ -11,6 +11,8 @@
 //     sel may hold two selectors as "a|b" (reference|clone) to share one spec between both sides; --side picks
 //   --side ref|clone (default ref): which half of "a|b" selectors to use
 //   --diff a.json b.json: compare two saved results (--save out.json) instead of measuring
+//   --split 768: fit sizes below and from this width separately (rules change at a breakpoint; a joint fit is junk)
+//   sizes are read unrounded (getBoundingClientRect of the untransformed box), so 0.25px steps show
 import { chromium } from 'playwright-core';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -31,6 +33,10 @@ const fit = (rows) => {
   const miss = Math.max(...rows.map(({ u, v, val }) => Math.abs(coef[0] + coef[1] * u + coef[2] * v - val)));
   return { coef, miss };
 };
+const split = Number((() => { const i = process.argv.indexOf('--split'); return i >= 0 ? process.argv[i + 1] : 0; })());
+// below the split, u is the phone unit (width/375) as in the clones' CSS
+const groups = (rows) => (split ? [['<' + split, rows.filter((r) => r.w < split).map((r) => ({ ...r, u: r.w / 375 }))], ['>=' + split, rows.filter((r) => r.w >= split)]].filter(([, g]) => g.length) : [['', rows]]);
+const showAll = (rows) => groups(rows).map(([n, g]) => `${n ? n + ': ' : ''}${show(fit(g))}`).join('   |   ');
 const show = (f) => {
   if (!f) return 'no fit';
   const [a, b, c] = f.coef;
@@ -47,7 +53,7 @@ if (opt('--diff', null)) {
   for (const name of Object.keys(a)) {
     const ra = a[name]; const rb = b[name] || [];
     const worst = Math.max(...ra.map((r) => { const o = rb.find((x) => x.w === r.w && x.h === r.h); return o ? Math.abs(o.val - r.val) : Infinity; }));
-    console.log(`${worst > 1 ? '!' : ' '} ${name.padEnd(28)} ref ${show(fit(ra))}\n  ${''.padEnd(28)} cln ${show(fit(rb))}   worst gap ${worst.toFixed(1)}px`);
+    console.log(`${worst > 1 ? '!' : ' '} ${name.padEnd(28)} ref ${showAll(ra)}\n  ${''.padEnd(28)} cln ${showAll(rb)}   worst gap ${worst.toFixed(1)}px`);
   }
   process.exit(0);
 }
@@ -78,8 +84,11 @@ for (const [w, h] of sizes) {
     }
     if (['top', 'left', 'width', 'height', 'bottom', 'right'].includes(prop)) {
       // layout box without transforms: offset chain for position, offset size for size
-      if (prop === 'width') return e.offsetWidth ?? e.getBoundingClientRect().width;
-      if (prop === 'height') return e.offsetHeight ?? e.getBoundingClientRect().height;
+      // unrounded size; a transform would scale the rect, so undo it for the read
+      const t = e.style.transform; e.style.transform = 'none';
+      const rr = e.getBoundingClientRect(); e.style.transform = t;
+      if (prop === 'width') return rr.width;
+      if (prop === 'height') return rr.height;
       let x = 0; let y = 0;
       for (let a = e; a; a = a.offsetParent) { x += a.offsetLeft; y += a.offsetTop; }
       if (prop === 'top') return y; if (prop === 'left') return x;
@@ -91,5 +100,5 @@ for (const [w, h] of sizes) {
   await page.close();
 }
 await browser.close();
-for (const s of spec) console.log(`${s.name.padEnd(28)} ${show(fit(results[s.name]))}`);
+for (const s of spec) console.log(`${s.name.padEnd(28)} ${showAll(results[s.name])}`);
 if (opt('--save', null)) writeFileSync(opt('--save'), JSON.stringify(results));

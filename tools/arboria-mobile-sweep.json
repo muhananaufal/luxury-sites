@@ -1,0 +1,14 @@
+[
+  { "name": "hero title top", "sel": ".hero .text-title|.hero .text-title", "prop": "top" },
+  { "name": "hero title height", "sel": ".hero .text-title|.hero .text-title", "prop": "height" },
+  { "name": "hero marquee font", "sel": ".hero .textmarquee|.hero .textmarquee", "prop": "fontSize" },
+  { "name": "hero bottom top", "sel": ".hero .text-bottom|.hero .text-bottom", "prop": "top" },
+  { "name": "hero center text", "sel": ".hero .text-center|.hero .center-slot p", "prop": "text-top" },
+  { "name": "hero center font", "sel": ".hero .text-center|.hero .center-slot p", "prop": "fontSize" },
+  { "name": "hero center lh", "sel": ".hero .text-center|.hero .center-slot p", "prop": "lineHeight" },
+  { "name": "hero play size", "sel": ".hero .play|.hero .play", "prop": "width" },
+  { "name": "phone wrap h", "sel": ".form-select .input-wrapper|.form-select .input-wrapper", "nth": 0, "prop": "height" },
+  { "name": "country wrap h", "sel": ".form-select .input-wrapper|.form-select .input-wrapper", "nth": 1, "prop": "height" },
+  { "name": "name input h", "sel": ".form-input .input|.form-input .input", "nth": 0, "prop": "height" },
+  { "name": "form-select gap", "sel": ".form-select .label|.form-select .label", "nth": 0, "prop": "height" }
+]
