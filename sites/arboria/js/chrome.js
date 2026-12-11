@@ -55,6 +55,7 @@ export const header = () => `
       ${[pages[1], pages[2], pages[3], pages[4], pages2[0], pages2[1]].map(([t, h]) => `<li><a class="link underline-link${isActive(h) ? ' active' : ''}" href="${h}">${t}</a></li>`).join('')}
     </ul>
     <div class="hamburger-wrapper">
+      <a class="join-btn" href="./index.html#join"><svg class="frame" preserveAspectRatio="none" aria-hidden="true"><rect class="frame-rect" x="0" y="0" width="100%" height="100%" pathLength="100"/><rect class="frame-draw" x="0" y="0" width="100%" height="100%" pathLength="1"/></svg><span>Join Us</span>${arrowRight}</a>
       <div class="hamburger-spacing" role="button" tabindex="0" aria-label="Open menu" data-menu-open>
         <div class="hamburger"><div class="line-h"></div><div class="line-h"></div><div class="line-h"></div></div>
       </div>

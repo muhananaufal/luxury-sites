@@ -358,3 +358,14 @@ html.is-loading { overflow: hidden; }
 .button-link .border-fill { transform-origin: right; transition: transform 0.8s var(--hover-ease); }
 .button-link:hover .border-fill { transform: none; transform-origin: left; }
 .underline-link { transition: none; }
+
+/* hamburger as measured: each line slides 170% right while its copy comes in from the left, 0.15s apart */
+.hamburger .line-h { position: relative; transform: none; transform-origin: center; transition: transform 0.8s var(--hover-ease); }
+.hamburger .line-h::before { content: ''; position: absolute; inset: 0; background: inherit; transform: translateX(-170%); }
+.hamburger .line-h:nth-child(2) { transition-delay: 0.15s; }
+.hamburger .line-h:nth-child(3) { transition-delay: 0.3s; }
+.hamburger-spacing:hover .line-h { transform: translateX(170%); }
+/* Join Us: a second frame is drawn over the first, after 0.3s, in 0.8s; the label stays still */
+.join-btn .frame .frame-draw { fill: none; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s var(--hover-ease) 0.3s; }
+.join-btn:hover .frame .frame-draw { stroke-dashoffset: 0; }
+.site-header.active .join-btn .frame .frame-draw { stroke: var(--ink); }
