@@ -16,7 +16,7 @@ export const wordmark = (cls = '') => {
   return `<svg class="${cls}" viewBox="0 0 170 41" aria-hidden="true"><g fill="currentColor" text-anchor="middle" font-family="Hanken Grotesk, Helvetica, Arial, sans-serif" font-weight="300">${top}${sub}</g></svg>`;
 };
 
-const arrowUpRight = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8" fill="none" stroke="currentColor"/></svg>';
+const arrowUpRight = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.06 11.65l-.71-.71L9.9 1.4H3V0h9v9h-1.4V2.1z" fill="currentColor"/></svg>';
 const arrowRight = '<svg class="arr" viewBox="0 0 10 13" aria-hidden="true"><path d="M0 6.4h9M5 2l4 4.4L5 10.8" fill="none" stroke="currentColor"/></svg>';
 
 // our own simple marks for the social links; drawn to fill the same share of their box as the reference's
@@ -109,4 +109,4 @@ export const extras = () => `
 <div class="preloader" aria-hidden="true">${wordmark('pre-logo')}</div>
 <div class="popup-cookies" role="region" aria-label="Cookie note"><div class="content"><p>This website uses cookies.</p><span class="okay link" role="button" tabindex="0">Okay</span></div></div>
 <div class="base-page-transition" aria-hidden="true"></div>
-<div class="base-cursor" aria-hidden="true"><div class="dot"><svg class="ic ic-play" viewBox="0 0 15 16"><path d="M2.5 1.8v12.4L13 8 2.5 1.8Z" fill="currentColor"/></svg><span class="ic ic-explore">Explore</span><svg class="ic ic-close" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.2"/></svg></div><div class="discover"><p>Discover More</p><svg viewBox="0 0 12 12"><path d="M1.35 11.35l-.7-.7L9.29 2H3V1h8v8h-1V2.71z" fill="currentColor"/></svg></div></div>`;
+<div class="base-cursor" aria-hidden="true"><div class="dot"><svg class="ic ic-play" viewBox="0 0 15 16"><path d="M2.5 1.8v12.4L13 8 2.5 1.8Z" fill="currentColor"/></svg><span class="ic ic-explore">Explore</span><svg class="ic ic-close" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.2"/></svg></div><div class="discover"><p>Discover More</p><svg viewBox="0 0 12 12"><path d="M1.06 11.65l-.71-.71L9.9 1.4H3V0h9v9h-1.4V2.1z" fill="currentColor"/></svg></div></div>`;

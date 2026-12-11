@@ -524,3 +524,5 @@ html.is-loading { overflow: hidden; }
 .base-cursor[data-mode='discover'] .dot { display: none; }
 /* every cursor shape hangs 30 units below the pointer, as on the reference */
 .base-cursor .dot { top: calc(30 * var(--u)); }
+/* the rule hangs just below the link box, as on the reference */
+.button-link .border { bottom: -1px; }
