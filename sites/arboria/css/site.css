@@ -533,3 +533,6 @@ html.is-loading { overflow: hidden; }
   .footer .socmed-list svg { width: min(calc(28 * var(--u)), calc(28px + 2.5 * var(--u))); height: min(calc(28 * var(--u)), calc(28px + 2.5 * var(--u))); max-width: none; }
 }
 @media (min-width: 768px) { .footer .socmed-list li:nth-child(2), .footer .socmed-list li:nth-child(3) { width: min(calc(28 * var(--u)), 24px); } }
+/* footer page links: the underline sits 0.2em below the baseline (measured at 390, 430 and 1440) */
+.footer .menu-page .link::before, .footer .menu-page-2 .link::before { margin-top: -1px; }
+@media (max-width: 767.98px) { .footer .menu-page .link::before, .footer .menu-page-2 .link::before { margin-top: 0.165em; } }
