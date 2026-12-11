@@ -9,6 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,300&family=Cedarville+Cursive&display=swap">
   <link rel="stylesheet" href="./css/site.css">
+<script>
+    // fresh visit (typed URL or reload) plays the opening sequence; arriving from another Lunara page skips the header part
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      document.documentElement.classList.add(nav && nav.type !== 'reload' && same ? 'arrived' : 'fresh');
+      document.documentElement.dataset.page = 'home';
+    })();
+  </script>
 </head>
 <body>
   <div id="chrome-slot"></div>
@@ -81,7 +91,7 @@
         <div class="spacer"></div>
         <div class="desc pad-split fx-rise" data-fx>
           <p class="body">The boat slows, the engine falls silent and the lagoon does the rest. Shoes come off at the jetty and stay off all week. Your villa is cool and waiting, the mangoes are sliced, and someone has remembered exactly how you take your coffee.</p>
-          <a class="arrow-link" href="#villas"><span class="al-icon"><i></i></span><span class="roll"><span>Find your villa</span><span>Find your villa</span></span></a>
+          <a class="arrow-link" href="./villas.html"><span class="al-icon"><i></i></span><span class="roll"><span>Find your villa</span><span>Find your villa</span></span></a>
         </div>
       </div>
     </section>
@@ -89,7 +99,7 @@
     <section class="full" data-full>
       <div class="full-media"><img src="./img/photos/home-full.jpg" alt=""></div>
       <div class="full-title">
-        <h2 class="h2" data-split="words">Beyond the lagoon there is a stillness that settles in slowly, <em>and feels like being home again</em></h2>
+        <h2 class="h2" data-split="words">Beyond the lagoon there is a stillness that settles slowly, <em>like coming home again</em></h2>
       </div>
     </section>
 
@@ -104,8 +114,8 @@
         <div class="reveal small" data-reveal><div class="reveal-mask"><img src="./img/photos/care-side.jpg" alt=""></div></div>
         <div class="care-desc">
           <div class="care-heads">
-            <h2 class="h2" data-split="words"><em>Attentive and always unseen,</em></h2>
-            <h2 class="h2" data-split="words">always a quiet step ahead</h2>
+            <h2 class="h2" data-split="words"><em>Attentive care, never seen,</em></h2>
+            <h2 class="h2" data-split="words">always half a step ahead</h2>
           </div>
           <div class="fx-rise" data-fx><p class="body">Each villa has its own host, who learns the shape of your days without asking twice. Breakfast arrives when you wake, the boat is waiting before you think of it, and the evenings are left empty unless you want them full. Nothing is announced and nothing is forgotten.</p></div>
         </div>
@@ -126,7 +136,7 @@
         <div class="reveal small" data-reveal><div class="reveal-mask"><img src="./img/photos/free-small.jpg" alt=""></div></div>
         <div class="free-desc">
           <h2 class="h2" data-split="words">Freedom on your own terms,<br><em>at your own pace</em></h2>
-          <div class="fx-rise" data-fx><p class="body muted">Mornings start with a swim off the deck and drift towards the reef, the tennis court or a long nap in the shade. Our guides know every channel and sandbank, and none of it comes with a timetable unless you ask for one. Children find their own adventures at the club, while the grown-ups find a hammock.</p></div>
+          <div class="fx-rise" data-fx><p class="body muted">Mornings start with a swim off the deck and drift towards the reef, the tennis court or a nap in the shade. Our guides know every channel and sandbank, and nothing comes with a timetable unless you ask. Children find their own adventures at the club, the grown-ups find a hammock.</p></div>
         </div>
       </div>
       <div class="free-right">
@@ -181,7 +191,7 @@
           <div class="card-img"><img src="./img/photos/news-1.jpg" alt=""><span class="chip">Culinary</span></div>
           <div class="card-text">
             <div class="card-meta"><span class="h6s">Jan 13, 2027</span><span class="h6s">–</span><span class="h6s">Jan 15, 2027</span></div>
-            <h5 class="h5">Island harvest dinners — Kitchen Month 2027</h5>
+            <h5 class="h5">Island harvest dinners in the garden — Kitchen Month 2027</h5>
             <span class="arrow-link"><span class="al-icon"><i></i></span><span class="roll"><span>Read more</span><span>Read more</span></span></span>
           </div>
         </a>
