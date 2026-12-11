@@ -312,3 +312,10 @@ html.is-ready .hero-mask:not([style]) { display: none; }
 .form-button { transition: background-color 0.3s; }
 .form-button:hover { background-color: rgb(48, 73, 61); }
 .form-button:hover .icon-wrapper svg { transform: none; }
+
+/* the marquee separator: the stand-in font draws U+2022 as a square, so the dot is drawn here at the
+   reference's measured size (tools/glyph-ink.mjs: advance 0.2424em, a 0.163em disc, 0.0465em in, 0.194em up) */
+.bullet { position: relative; display: inline-block; width: 0.2424em; height: 0; }
+.bullet::before { content: ''; position: absolute; left: 0.0465em; bottom: 0.194em; width: 0.163em; height: 0.163em; border-radius: 50%; background: currentColor; }
+/* the stand-in font's space is 2.3px narrower at 144px (glyph-ink: 34.6 vs 36.9) */
+.textmarquee .text { word-spacing: 0.016em; }
