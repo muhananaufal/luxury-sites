@@ -1,0 +1,164 @@
+[
+  {
+    "name": "menu open",
+    "click": {
+      "orig": "header .hamburger-spacing",
+      "clone": ".site-header .hamburger-spacing"
+    },
+    "watch": [
+      {
+        "label": "overlay",
+        "orig": ".popup .overlay-black",
+        "clone": ".popup .overlay-black"
+      },
+      {
+        "label": "content-wrapper",
+        "orig": ".popup .content-wrapper",
+        "clone": ".popup .content-wrapper"
+      },
+      {
+        "label": "images-wrapper",
+        "orig": ".popup .images-wrapper",
+        "clone": ".popup .images-wrapper"
+      },
+      {
+        "label": "images",
+        "orig": ".popup .images",
+        "clone": ".popup .images"
+      },
+      {
+        "label": "image",
+        "orig": ".popup .images img",
+        "clone": ".popup .images img"
+      },
+      {
+        "label": "subtitle",
+        "orig": ".popup .content > .subtitle",
+        "clone": ".popup .content > .subtitle"
+      },
+      {
+        "label": "item",
+        "orig": ".popup .menu__item",
+        "clone": ".popup .menu__item"
+      },
+      {
+        "label": "contact",
+        "orig": ".popup .contact",
+        "clone": ".popup .contact"
+      },
+      {
+        "label": "policies",
+        "orig": ".popup .policies",
+        "clone": ".popup .policies"
+      },
+      {
+        "label": "close",
+        "orig": ".popup [class*=close]",
+        "clone": ".popup .close-desktop"
+      },
+      {
+        "label": "header line",
+        "orig": "header .hamburger .line",
+        "clone": ".site-header .hamburger .line-h"
+      },
+      {
+        "label": "header nav",
+        "orig": "header nav",
+        "clone": ".site-header .nav"
+      },
+      {
+        "label": "close line",
+        "orig": ".popup .close-desktop .line",
+        "clone": ".popup .close-desktop .line"
+      },
+      {
+        "label": "close wrapper",
+        "orig": ".popup .close-desktop .line-wrapper",
+        "clone": ".popup .close-desktop .line-wrapper"
+      }
+    ]
+  },
+  {
+    "name": "menu close",
+    "pre": {
+      "orig": "header .hamburger-spacing",
+      "clone": ".site-header .hamburger-spacing"
+    },
+    "click": {
+      "orig": ".popup .close-desktop",
+      "clone": ".popup .close-desktop"
+    },
+    "watch": [
+      {
+        "label": "overlay",
+        "orig": ".popup .overlay-black",
+        "clone": ".popup .overlay-black"
+      },
+      {
+        "label": "content-wrapper",
+        "orig": ".popup .content-wrapper",
+        "clone": ".popup .content-wrapper"
+      },
+      {
+        "label": "images-wrapper",
+        "orig": ".popup .images-wrapper",
+        "clone": ".popup .images-wrapper"
+      },
+      {
+        "label": "images",
+        "orig": ".popup .images",
+        "clone": ".popup .images"
+      },
+      {
+        "label": "image",
+        "orig": ".popup .images img",
+        "clone": ".popup .images img"
+      },
+      {
+        "label": "subtitle",
+        "orig": ".popup .content > .subtitle",
+        "clone": ".popup .content > .subtitle"
+      },
+      {
+        "label": "item",
+        "orig": ".popup .menu__item",
+        "clone": ".popup .menu__item"
+      },
+      {
+        "label": "contact",
+        "orig": ".popup .contact",
+        "clone": ".popup .contact"
+      },
+      {
+        "label": "policies",
+        "orig": ".popup .policies",
+        "clone": ".popup .policies"
+      },
+      {
+        "label": "close",
+        "orig": ".popup [class*=close]",
+        "clone": ".popup .close-desktop"
+      },
+      {
+        "label": "header line",
+        "orig": "header .hamburger .line",
+        "clone": ".site-header .hamburger .line-h"
+      },
+      {
+        "label": "header nav",
+        "orig": "header nav",
+        "clone": ".site-header .nav"
+      },
+      {
+        "label": "close line",
+        "orig": ".popup .close-desktop .line",
+        "clone": ".popup .close-desktop .line"
+      },
+      {
+        "label": "close wrapper",
+        "orig": ".popup .close-desktop .line-wrapper",
+        "clone": ".popup .close-desktop .line-wrapper"
+      }
+    ]
+  }
+]

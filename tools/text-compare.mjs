@@ -4,12 +4,17 @@
 //
 // Usage: node tools/text-compare.mjs <referenceUrl> <cloneUrl> [widths=1440,1024,390] [--menu]
 //   --menu  also opens the menu panel (button with aria-expanded) and compares its text.
+//   --open 'refSel|cloneSel'  opens the menu by clicking these instead of guessing the button (a div.btn has no aria).
+//   --height n  viewport height (default 900); sizes in vh-like units only show up when heights are tried too.
 import { chromium } from 'playwright-core';
 
 const [refUrl, cloneUrl, widthArg = '1440,1024,390', ...flags] = process.argv.slice(2);
 if (!refUrl || !cloneUrl) throw new Error('usage: text-compare.mjs <referenceUrl> <cloneUrl> [widths] [--menu]');
 const widths = widthArg.split(',').map(Number);
-const withMenu = flags.includes('--menu');
+const flag = (k, d) => { const i = flags.indexOf(k); return i >= 0 ? flags[i + 1] : d; };
+const openSel = flag('--open', null);
+const withMenu = flags.includes('--menu') || !!openSel;
+const height = Number(flag('--height', 900));
 const TOL = { pos: 2, size: 2, font: 0.5, ls: 0.3, color: 12, alpha: 0.08 };
 
 // runs in the page: collects text blocks in page coordinates
@@ -48,6 +53,17 @@ function collect([menuOnly, inView]) {
       if (r.top >= c.bottom - 1 || r.bottom <= c.top + 1 || r.left >= c.right - 1 || r.right <= c.left + 1) clipped = true;
     }
     if (clipped) continue;
+    // covered by something else on top (a menu panel over the header): not visible, so not compared
+    const cx = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2));
+    const cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+    if (r.top < innerHeight && r.bottom > 0) {
+      const top = document.elementFromPoint(cx, cy);
+      if (top && !el.contains(top) && !top.contains(el) && !top.closest('.base-cursor, .cursor')) {
+        const ts = getComputedStyle(top);
+        const opaque = ts.backgroundColor !== 'rgba(0, 0, 0, 0)' || /^(IMG|VIDEO|CANVAS)$/.test(top.tagName);
+        if (opaque) continue;
+      }
+    }
     const fixed = (() => { for (let a = el; a; a = a.parentElement) if (getComputedStyle(a).position === 'fixed') return true; return false; })();
     if (fixed !== menuOnly) continue;
     const m = s.color.match(/[\d.]+/g).map(Number);
@@ -64,8 +80,8 @@ function collect([menuOnly, inView]) {
   return out;
 }
 
-async function snapshot(browser, url, width, menu) {
-  const page = await browser.newPage({ viewport: { width, height: 900 } });
+async function snapshot(browser, url, width, menu, side) {
+  const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
   await page.waitForTimeout(3000);
   if (!menu) {
@@ -86,6 +102,14 @@ async function snapshot(browser, url, width, menu) {
     }
     await page.close();
     return [...fixedBlocks, ...byId.values()];
+  }
+  if (openSel) {
+    await page.waitForTimeout(5000);
+    await page.locator(openSel.split('|')[side === 'ref' ? 0 : 1]).first().click();
+    await page.waitForTimeout(2800);
+    const blocks = await page.evaluate(collect, [true, false]);
+    await page.close();
+    return blocks;
   }
   // the clone's menu button carries aria-expanded; the reference's is found by its MENU label
   const spot = await page.evaluate(() => {
@@ -115,7 +139,7 @@ const browser = await chromium.launch({ channel: 'msedge' });
 let total = 0;
 for (const width of widths) {
   for (const menu of withMenu ? [false, true] : [false]) {
-    const [ref, clone] = await Promise.all([snapshot(browser, refUrl, width, menu), snapshot(browser, cloneUrl, width, menu)]);
+    const [ref, clone] = await Promise.all([snapshot(browser, refUrl, width, menu, 'ref'), snapshot(browser, cloneUrl, width, menu, 'clone')]);
     const used = new Set();
     const rows = [];
     for (const o of ref) {

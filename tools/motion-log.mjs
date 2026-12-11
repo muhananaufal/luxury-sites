@@ -7,6 +7,7 @@
 //   --click:    loads <url>, then clicks and records what follows (same document or the next page)
 //   --click @x,y clicks a point on screen
 //   --pre:      clicks this first and waits (for example open a menu, then record its closing with --click)
+//   --wait n:   ms to wait after load before anything else (default 3500; long intros need more)
 import { chromium } from 'playwright-core';
 
 const args = process.argv.slice(2);
@@ -63,7 +64,7 @@ const browser = await chromium.launch({ channel: 'msedge' });
 const page = await browser.newPage({ viewport: { width, height: 900 } });
 if (click) {
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
-  await page.waitForTimeout(3500);
+  await page.waitForTimeout(Number(opt('--wait', 3500)));
   if (scroll) { await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll); await page.waitForTimeout(1500); }
   if (pre) { await page.locator(pre).first().click(); await page.waitForTimeout(2000); }
   await page.addInitScript(recorder, ms);
