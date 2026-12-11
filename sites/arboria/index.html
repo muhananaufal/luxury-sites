@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arboria Wellness Retreats — design study</title>
+  <meta name="description" content="Arboria Wellness Retreats is a fictional brand, built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&display=swap">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <script>
+    // a typed URL or a reload shows the preloader; arriving from another Arboria page skips it
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      document.documentElement.classList.add(nav && nav.type !== 'reload' && same ? 'arrived' : 'fresh');
+      document.documentElement.dataset.page = 'home';
+    })();
+  </script>
+</head>
+<body>
+  <div id="chrome-slot"></div>
+
+  <main class="index">
+    <div class="main-wrapper">
+      <!-- hero: looping fog clip behind a sliding title -->
+      <section class="hero">
+        <div class="overlay-gradient"></div>
+        <div class="image">
+          <video class="hero-video" src="./media/hero-fog.webm" poster="./img/hero-poster.jpg" autoplay muted loop playsinline></video>
+        </div>
+        <div class="mask hero-mask" data-stripes></div>
+        <div class="text-title">
+          <h1 class="visually-hidden">Stillness • Craft • Forest • Belonging</h1>
+          <div class="text-title-inner">
+            <div class="textmarquee font-heading1" data-marquee aria-hidden="true">
+              <div class="marquee__wrapper"><div class="marquee__group"><p class="text">Stillness • Craft • Forest • Belonging • Stillness • Craft • Forest • Belonging • Stillness • Craft • Forest • Belonging •</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-bottom">
+          <div class="container">
+            <div class="border"></div>
+            <div class="text-bottom-wrapper">
+              <div class="icon-wrapper masking-text"><svg class="arrow-down" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0v15M1 10l5 5 5-5" fill="none" stroke="currentColor"/></svg></div>
+              <span class="center-slot"><p class="text-center font-body2" data-lines>A quieter way of living, rooted in a kinder, greener future</p></span>
+              <span class="right-slot"><p class="text-scroll font-body2" data-lines>( Scroll Gently )</p></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- introduction -->
+      <section class="story-page intro" id="introduction">
+        <div class="grid">
+          <div class="big-image" data-reveal-img><div class="img-in"><img src="./img/photos/a-intro.jpg" alt="A timber villa among trees at dusk"></div></div>
+          <div class="section-title">
+            <div class="text-label"><div class="icon"><svg viewBox="0 0 12 15" aria-hidden="true"><path d="M1 0h10M6 0v15" fill="none" stroke="currentColor"/></svg></div><div class="text font-body1"><h2 class="title">Introduction</h2></div></div>
+          </div>
+          <div class="wellness-description">
+            <h3 class="font-heading3" data-lines><span class="spacer"></span>Step into a place where <span class="highlight">rest</span> <span class="highlight">and</span> <span class="highlight">renewal</span> meet, as Arboria gathers restorative retreats and forest residences in some of the most quietly remarkable and untouched landscapes left on earth today.</h3>
+          </div>
+          <div class="wellness-details">
+            <p class="font-body2" data-lines>At Arboria, every stay follows a whole-person approach that looks after body, mind and surroundings alike, so the calm you find here keeps working long after you have travelled home.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- wellness, half image half text -->
+      <section class="half-grid" id="wellness">
+        <div class="grid">
+          <div class="image" data-reveal-img><div class="img-in"><img src="./img/photos/a-wellness.jpg" alt="Morning yoga beside still water"></div></div>
+          <div class="content">
+            <div class="text-label label"><div class="icon"><svg viewBox="0 0 12 15" aria-hidden="true"><path d="M1 0h10M6 0v15" fill="none" stroke="currentColor"/></svg></div><div class="text font-body1"><h2 class="title">Wellness Retreat</h2></div></div>
+            <div class="title-wrapper"><h3 class="font-heading3" data-lines><span class="highlight">Tailored</span> rituals, thoughtful design and nature, in one place</h3></div>
+            <div class="description-wrapper"><p class="description font-body2" data-lines>Each programme is shaped around you, pairing time-honoured practice with quiet modern care, so that sleep, movement, breath and nourishment settle into an easy daily rhythm you can carry home.</p></div>
+            <div class="btn"><a class="button-link font-button1" href="#wellness"><span class="text">Discover Arboria</span><span class="icon-wrapper"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8" fill="none" stroke="currentColor"/></svg></span><span class="border"><span class="border-fill"></span></span></a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- innovation: pinned, five cards change as the page scrolls -->
+      <div class="pin-spacer" id="innovation">
+        <section class="innovation" data-pin>
+          <div class="bg">
+            <div class="bg-wrapper image-gradient">
+              <div class="image image-0"><img src="./img/photos/a-inn-0.jpg" alt=""></div>
+              <div class="image image-1"><img src="./img/photos/a-inn-1.jpg" alt=""></div>
+              <div class="image image-2"><img src="./img/photos/a-inn-2.jpg" alt=""></div>
+              <div class="image image-3"><img src="./img/photos/a-inn-3.jpg" alt=""></div>
+              <div class="image image-4"><img src="./img/photos/a-inn-4.jpg" alt=""></div>
+            </div>
+            <div class="overlay-black"></div>
+          </div>
+          <div class="text-floating">
+            <div class="text-label"><div class="icon"><svg viewBox="0 0 12 15" aria-hidden="true"><path d="M1 0h10M6 0v15" fill="none" stroke="currentColor"/></svg></div><div class="text font-body1"><h2 class="title">Innovation</h2></div></div>
+            <p class="scroll font-body1">( Scroll Onward )</p>
+          </div>
+          <div class="poster">
+            <div class="number font-body2"><span class="current"><span class="current__inner"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></span><span class="inactive">&nbsp;— <span class="total">05</span></span></div>
+            <div class="title-wrapper">
+              <h3 class="title title-0 font-subheading2" data-lines>Arboria Craft Philosophy</h3>
+              <h3 class="title title-1 font-subheading2" data-lines>Responsibly Grown Timber</h3>
+              <h3 class="title title-2 font-subheading2" data-lines>Daylight Glass Facades</h3>
+              <h3 class="title title-3 font-subheading2" data-lines>Passive Cooling Systems</h3>
+              <h3 class="title title-4 font-subheading2" data-lines>Quietly Considered Design</h3>
+            </div>
+            <div class="image-wrapper">
+              <div class="image-center image-center-0"><img src="./img/photos/a-innc-0.jpg" alt=""></div>
+              <div class="image-center image-center-1"><img src="./img/photos/a-innc-1.jpg" alt=""></div>
+              <div class="image-center image-center-2"><img src="./img/photos/a-innc-2.jpg" alt=""></div>
+              <div class="image-center image-center-3"><img src="./img/photos/a-innc-3.jpg" alt=""></div>
+              <div class="image-center image-center-4"><img src="./img/photos/a-innc-4.jpg" alt=""></div>
+            </div>
+            <div class="desc-wrapper">
+              <div class="desc desc-0 font-body3" data-lines>We look for better ways to build, testing each new idea against how it feels to live with day to day, and keeping only what makes ordinary life calmer and kinder.</div>
+              <div class="desc desc-1 font-body3" data-lines>Our frames use timber from carefully managed forests that are replanted as they are harvested, so each house stores carbon for decades while bringing warmth, scent and texture to every room.</div>
+              <div class="desc desc-2 font-body3" data-lines>Tall panes of low-glare glass pull daylight deep into each space, keeping rooms bright and open to the trees while quietly holding out the heat of the afternoon.</div>
+              <div class="desc desc-3 font-body3" data-lines>Shaded eaves, cross breezes and cool thermal floors do most of the work, so rooms stay comfortable through the warmest months of the year with only a small fraction of the energy that a conventional building of the same size would need.</div>
+              <div class="desc desc-4 font-body3" data-lines>Every line, joint and finish is drawn with restraint, letting natural light, local stone and timber set the mood, so the architecture steps back and lets the landscape and the people in it come forward.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- story -->
+      <section class="story-page story" id="story">
+        <div class="container">
+          <div class="grid">
+            <div class="section-title"><div class="text-label"><div class="icon"><svg viewBox="0 0 12 15" aria-hidden="true"><path d="M1 0h10M6 0v15" fill="none" stroke="currentColor"/></svg></div><div class="text font-body1"><h2 class="title">Arboria Story</h2></div></div></div>
+            <div class="story-text"><h3 class="font-heading3" data-lines><span class="spacer"></span>Our roots are in building <span class="highlight">lasting</span> <span class="highlight">friendships,</span> offering honest care and keeping a firm, patient promise to the land, the forests and the people who live around us.</h3></div>
+            <div class="buttons-section">
+              <a class="button-link font-button1" href="#story"><span class="text">Discover Arboria</span><span class="icon-wrapper"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8" fill="none" stroke="currentColor"/></svg></span><span class="border"><span class="border-fill"></span></span></a>
+              <a class="button-link font-button1" href="#story"><span class="text">Meet the Arboria Team</span><span class="icon-wrapper"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8" fill="none" stroke="currentColor"/></svg></span><span class="border"><span class="border-fill"></span></span></a>
+            </div>
+            <div class="slider" data-story-slider>
+              <div class="slider-wrapper">
+                <div class="slide-1"><div class="slide-1-img" data-reveal-img><div class="img-in"><img src="./img/photos/a-story-1.jpg" alt="A pool lit at night"></div></div></div>
+                <div class="slide-2"><div class="slide-2-img" data-reveal-img><div class="img-in"><img src="./img/photos/a-story-2.jpg" alt="Loungers in a garden"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- sustainability -->
+      <section class="sustainability-page" id="nature">
+        <h2 class="visually-hidden">Nature</h2>
+        <div class="marquee-container-wrapper">
+          <div class="textmarquee font-heading1" data-marquee aria-hidden="true">
+            <div class="marquee__wrapper"><div class="marquee__group"><p class="text">Living Forest Retreat • Living Forest Retreat • Living Forest •</p></div></div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="sustainability-descriptions">
+            <div class="sustainability-description-1"><p class="font-body2" data-lines>Every Arboria retreat is planned with the forest rather than around it. We map old trees, water and animal paths before drawing a single room, then build lightly between them so the land keeps working as it did, and guests share in that care during their stay.</p></div>
+            <div class="sustainability-description-2"><p class="font-body2" data-lines>We measure what each stay uses and give back more than we take, through replanting, local hiring and small daily habits that guests are warmly invited to join and carry on, at home as well as here.</p></div>
+          </div>
+          <div class="image-wrapper">
+            <div class="image image-m"><img src="./img/photos/a-sus-0.jpg" alt=""></div>
+            <div class="image image-0 is-active"><img src="./img/photos/a-sus-0.jpg" alt=""></div>
+            <div class="image image-1"><img src="./img/photos/a-sus-1.jpg" alt=""></div>
+            <div class="image image-2"><img src="./img/photos/a-sus-2.jpg" alt=""></div>
+            <div class="image image-3"><img src="./img/photos/a-sus-3.jpg" alt=""></div>
+            <div class="image image-4"><img src="./img/photos/a-sus-4.jpg" alt=""></div>
+          </div>
+          <div class="buttons-section">
+            <a class="button-link buttonlist-directional" href="#story" data-i="0"><span class="text-wrapper"><span class="number font-caption1">01</span><span class="text font-subheading3">Arboria Story</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15L15 1M4 1h11v11" fill="none" stroke="currentColor"/></svg></a>
+            <a class="button-link buttonlist-directional" href="#story" data-i="1"><span class="text-wrapper"><span class="number font-caption1">02</span><span class="text font-subheading3">Vision &amp; Purpose</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15L15 1M4 1h11v11" fill="none" stroke="currentColor"/></svg></a>
+            <a class="button-link buttonlist-directional" href="#story" data-i="2"><span class="text-wrapper"><span class="number font-caption1">03</span><span class="text font-subheading3">Our Promise</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15L15 1M4 1h11v11" fill="none" stroke="currentColor"/></svg></a>
+            <a class="button-link buttonlist-directional" href="#story" data-i="3"><span class="text-wrapper"><span class="number font-caption1">04</span><span class="text font-subheading3">Core Values</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15L15 1M4 1h11v11" fill="none" stroke="currentColor"/></svg></a>
+            <a class="button-link buttonlist-directional" href="#nature" data-i="4"><span class="text-wrapper"><span class="number font-caption1">05</span><span class="text font-subheading3">Forest Stewardship</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 15L15 1M4 1h11v11" fill="none" stroke="currentColor"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- membership form: nothing is sent anywhere -->
+    <section class="form-section" id="join">
+      <div class="col form-image"><div class="form-image-img" data-reveal-img><div class="img-in"><img src="./img/photos/a-form.jpg" alt="Friends talking outdoors"></div></div></div>
+      <div class="col form-content">
+        <h2 class="font-subheading1">Begin Your Journey</h2>
+        <p class="desc font-body2">Join the Arboria Circle for early news on new retreats, seasonal programmes and gatherings, shared with members first.</p>
+        <form class="form" data-study-form novalidate>
+          <div class="form-input"><label class="label font-caption1" for="f-name">Full Name</label><input class="input font-body3" id="f-name" name="name" type="text" autocomplete="off"></div>
+          <div class="form-input"><label class="label font-caption1" for="f-mail">Email Address</label><input class="input font-body3" id="f-mail" name="email" type="email" autocomplete="off"></div>
+          <div class="form-select">
+            <label class="label font-caption1" for="f-phone">Phone Number</label>
+            <div class="input-wrapper">
+              <div class="select-wrapper"><select class="phone font-body3" aria-label="Country code"><option>+1</option><option>+44</option><option>+61</option><option>+62</option><option>+65</option></select><span class="code">+1</span><span class="arrow"><svg viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor"/></svg></span></div>
+              <input class="input font-body3" id="f-phone" name="phone" type="tel" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-select">
+            <label class="label font-caption1" for="f-country">Country</label>
+            <div class="input-wrapper"><select class="input font-body3" id="f-country" name="country"><option value="">Select</option><option>Australia</option><option>Indonesia</option><option>Singapore</option><option>United Kingdom</option><option>United States</option></select><span class="arrow"><svg viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor"/></svg></span></div>
+          </div>
+          <div class="category">
+            <p class="category-title">Tell me more about the following, when available:</p>
+            <div class="category-group">
+              <div class="form-checkbox"><span class="checkbox-wrapper"><input class="checkbox" type="checkbox" id="c1"></span><label class="label font-caption1" for="c1">Retreats and Residences</label></div>
+              <div class="form-checkbox"><span class="checkbox-wrapper"><input class="checkbox" type="checkbox" id="c2"></span><label class="label font-caption1" for="c2">Journeys</label></div>
+              <div class="form-checkbox"><span class="checkbox-wrapper"><input class="checkbox" type="checkbox" id="c3"></span><label class="label font-caption1" for="c3">Wellness</label></div>
+              <div class="form-checkbox"><span class="checkbox-wrapper"><input class="checkbox" type="checkbox" id="c4"></span><label class="label font-caption1" for="c4">Forest Programmes</label></div>
+              <div class="form-checkbox"><span class="checkbox-wrapper"><input class="checkbox" type="checkbox" id="c5"></span><label class="label font-caption1" for="c5">Member Gatherings</label></div>
+            </div>
+          </div>
+          <div class="agree"><div class="form-checkbox"><span class="checkbox-wrapper"><input class="checkbox" type="checkbox" id="c6"></span><label class="label font-caption1" for="c6">I agree to the <a class="link" href="#join">Privacy and Terms</a></label></div></div>
+          <button class="form-button font-button2" type="submit"><span>Join Now</span><span class="icon-wrapper"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6h11M6 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></button>
+          <p class="form-note font-caption1" role="status" hidden>This is a design study, so nothing was sent.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/home.js"></script>
+</body>
+</html>

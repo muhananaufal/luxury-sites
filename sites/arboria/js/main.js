@@ -1,0 +1,214 @@
+// Arboria (design study): behaviour every page shares, written from timings observed on the reference.
+import Lenis from 'lenis';
+import { header, footer, extras } from './chrome.js';
+
+document.getElementById('chrome-slot').outerHTML = header();
+document.getElementById('footer-slot').outerHTML = footer();
+document.body.insertAdjacentHTML('beforeend', extras());
+
+const root = document.documentElement;
+const mobile = () => innerWidth < 768;
+export const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+// the layout switches system at 768, so crossing it rebuilds the page like the reference does
+let wasMobile = mobile();
+addEventListener('resize', () => { if (mobile() !== wasMobile) location.reload(); });
+
+export const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+window.lenis = lenis;
+const ticks = new Set();
+export const onTick = (fn) => ticks.add(fn);
+const raf = (t) => { lenis.raf(t); ticks.forEach((fn) => fn(t)); requestAnimationFrame(raf); };
+requestAnimationFrame(raf);
+
+/* ---------- stripes: thirty bands, each filled from its own bottom ---------- */
+// fill of band i (0 = lowest) for progress p in 0..1; bands start 0.0197 apart and take 0.33 each
+const BANDS = 30;
+export const stripes = (p, invert = false) => {
+  const h = 100 / BANDS;
+  const on = invert ? 'transparent' : '#000';
+  const off = invert ? '#000' : 'transparent';
+  const stops = [];
+  for (let i = 0; i < BANDS; i++) {
+    const f = clamp01((p * (1 + (BANDS - 1) * 0.0197 + 0.33 - 1) - i * 0.0197) / 0.33);
+    const a = (i * h).toFixed(3), m = (i * h + f * h).toFixed(3), z = ((i + 1) * h).toFixed(3);
+    stops.push(`${on} ${a}%`, `${on} ${m}%`, `${off} ${m}%`, `${off} ${z}%`);
+  }
+  return `linear-gradient(0deg, ${stops.join(', ')})`;
+};
+export const setStripes = (el, p, invert) => { const g = stripes(p, invert); el.style.webkitMaskImage = g; el.style.maskImage = g; };
+export const tween = (ms, ease, fn) => new Promise((done) => {
+  const t0 = performance.now();
+  const step = (t) => { const k = clamp01((t - t0) / ms); fn(ease(k)); if (k < 1) requestAnimationFrame(step); else done(); };
+  requestAnimationFrame(step);
+});
+export const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+export const easeOut = (k) => 1 - (1 - k) ** 4;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ---------- split lines ---------- */
+// words are measured where they wrap, then regrouped so each line sits in its own mask
+const splitLines = (el) => {
+  if (!el.__src) el.__src = el.innerHTML;
+  el.innerHTML = el.__src;
+  const tokens = [];
+  [...el.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(' '); return; }
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); tokens.push(s);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) tokens.push(n);
+  });
+  el.classList.add('is-split');
+  const rows = [];
+  tokens.forEach((t) => {
+    const y = Math.round(t.getBoundingClientRect().top);
+    const row = rows.find((r) => Math.abs(r.y - y) < 4);
+    if (row) row.items.push(t); else rows.push({ y, items: [t] });
+  });
+  el.textContent = '';
+  rows.forEach((r, i) => {
+    const mask = document.createElement('span'); mask.className = 'masking-text';
+    const line = document.createElement('span'); line.className = 'line'; line.style.setProperty('--i', i);
+    r.items.forEach((t, k) => { if (k) line.append(' '); line.append(t); });
+    mask.append(line); el.append(mask);
+  });
+};
+const lineEls = [...document.querySelectorAll('[data-lines]')];
+export const splitAll = () => lineEls.forEach(splitLines);
+let fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+fontsReady.then(() => {
+  splitAll();
+  let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; splitAll(); });
+});
+
+// lines rise once the block's top passes 85% of the viewport; manual blocks are played by page code
+const revealObs = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('is-in');
+  revealObs.unobserve(e.target);
+}), { rootMargin: '0px 0px -15% 0px' });
+export const startReveals = () => {
+  lineEls.filter((el) => !el.closest('[data-manual]')).forEach((el) => revealObs.observe(el));
+  document.querySelectorAll('[data-reveal-img]').forEach((el) => revealObs.observe(el));
+};
+
+/* ---------- header: hides going down, returns going up; sage once past the first screen ---------- */
+const head = document.querySelector('.site-header');
+let lastY = 0;
+lenis.on('scroll', ({ scroll }) => {
+  const down = scroll > lastY;
+  if (Math.abs(scroll - lastY) > 2) head.classList.toggle('hide', down && scroll > 80 && !root.classList.contains('menu-open'));
+  head.classList.toggle('active', scroll > innerHeight * 0.85);
+  lastY = scroll;
+});
+
+/* ---------- menu popup ---------- */
+const popup = document.querySelector('.popup');
+const popImgs = [...popup.querySelectorAll('.images img')];
+const openMenu = (open) => {
+  popup.classList.toggle('open', open);
+  root.classList.toggle('menu-open', open);
+  popup.setAttribute('aria-hidden', String(!open));
+  if (open) { lenis.stop(); head.classList.remove('hide'); } else lenis.start();
+};
+document.querySelectorAll('[data-menu-open]').forEach((b) => {
+  b.addEventListener('click', () => openMenu(!popup.classList.contains('open')));
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMenu(!popup.classList.contains('open')); } });
+});
+popup.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => openMenu(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && popup.classList.contains('open')) openMenu(false); });
+popup.querySelectorAll('.menu__item .button-link').forEach((a) => a.addEventListener('mouseenter', () => {
+  popImgs.forEach((img) => img.classList.toggle('on', img.dataset.i === a.dataset.i));
+}));
+
+/* ---------- small things ---------- */
+document.querySelectorAll('[data-noop]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+document.querySelectorAll('[data-study-form]').forEach((f) => f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const note = f.querySelector('.form-note');
+  if (note) note.hidden = false;
+}));
+document.querySelectorAll('.select-wrapper select').forEach((s) => s.addEventListener('change', () => {
+  s.parentElement.querySelector('.code').textContent = s.value;
+}));
+// same-page anchors scroll with Lenis and close the menu
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const url = new URL(a.href, location.href);
+  if (url.pathname === location.pathname && url.hash) {
+    const t = document.querySelector(url.hash);
+    if (!t) return;
+    e.preventDefault(); openMenu(false);
+    lenis.scrollTo(t, { duration: 1.6 });
+  }
+});
+
+const cookies = document.querySelector('.popup-cookies');
+cookies.querySelector('.okay').addEventListener('click', () => cookies.classList.remove('show'));
+
+/* ---------- cursor: a soft disc with a word, over elements that ask for one ---------- */
+const cursor = document.querySelector('.base-cursor');
+const label = cursor.querySelector('.label');
+let cx = 0, cy = 0, tx = 0, ty = 0;
+addEventListener('pointermove', (e) => {
+  tx = e.clientX; ty = e.clientY;
+  const host = e.target.closest('[data-cursor]');
+  cursor.classList.toggle('on', !!host);
+  if (host) label.textContent = host.dataset.cursor;
+});
+onTick(() => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; });
+
+/* ---------- page transitions ---------- */
+const cover = document.querySelector('.base-page-transition');
+setStripes(cover, 0);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || a.target) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || url.pathname === location.pathname || !/\.html$|\/$/.test(url.pathname)) return;
+  e.preventDefault();
+  openMenu(false);
+  cover.style.pointerEvents = 'auto';
+  tween(1100, easeInOut, (p) => setStripes(cover, p)).then(() => { location.href = url.href; });
+});
+addEventListener('pageshow', (e) => { if (e.persisted) { setStripes(cover, 0); cover.style.pointerEvents = 'none'; } });
+
+/* ---------- opening: preloader on a fresh visit, the cover opening on arrival from another page ---------- */
+const pre = document.querySelector('.preloader');
+const letters = [...pre.querySelectorAll('.lt')];
+const intro = async () => {
+  await fontsReady;
+  if (root.classList.contains('arrived')) {
+    setStripes(cover, 1, true);
+    await wait(150);
+    await tween(1100, easeInOut, (p) => setStripes(cover, p, true));
+    setStripes(cover, 0);
+    return;
+  }
+  lenis.stop();
+  // letters slide in from scattered offsets, then the whole screen fades to the page colour
+  const offs = letters.map((_, i) => [((i * 37) % 9 - 4) * 20, (i % 2 ? 1 : -1) * (40 + (i * 53) % 60)]);
+  letters.forEach((l, i) => { l.style.opacity = 0; l.style.transform = `translate(${offs[i][0]}px, ${offs[i][1]}px)`; });
+  await wait(600);
+  await Promise.all(letters.map((l, i) => wait(i * 110 + (i % 3) * 90).then(() => tween(1500, easeOut, (k) => {
+    l.style.opacity = Math.min(1, k * 2);
+    l.style.transform = `translate(${offs[i][0] * (1 - k)}px, ${offs[i][1] * (1 - k)}px)`;
+  }))));
+  await wait(500);
+  pre.style.background = 'var(--ink)';
+  await tween(970, easeInOut, (k) => { pre.style.opacity = 1 - k; });
+  pre.classList.add('done');
+  lenis.start();
+};
+export const ready = intro().then(() => {
+  root.classList.add('is-ready');
+  startReveals();
+  setTimeout(() => cookies.classList.add('show'), 1200);
+});
