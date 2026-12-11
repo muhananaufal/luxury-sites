@@ -312,3 +312,5 @@ html.is-loading { overflow: hidden; }
   .popup .menu { margin-top: calc(27.9 * var(--u)); }
   .popup .menu__item .button-link { padding: calc(18.7 * var(--u)) 0; }
 }
+/* a split word never breaks inside itself (e.g. at a hyphen), so each measured row holds whole words */
+.is-split .w { white-space: nowrap; }
