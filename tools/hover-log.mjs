@@ -146,13 +146,13 @@ const summary = (row) => {
 };
 
 const openBrowser = () => chromium.launch({ channel: 'msedge' });
-const prepare = async (browser, url, pre) => {
+const prepare = async (browser, url, pre, keepCookie = false) => {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
   await page.waitForTimeout(6500); // past the intro on both sites
   await page.evaluate(PAGE_HELPERS);
   // the cookie note sits over the page corner on both; close it so it never catches the mouse
-  await page.evaluate(() => { for (const b of document.querySelectorAll('button, a')) if (/^(okay|ok|accept)$/i.test((b.textContent || '').trim()) && b.closest('[class*=cookie]')) b.click(); });
+  if (!keepCookie) await page.evaluate(() => { for (const b of document.querySelectorAll('button, a, [role=button], span')) if (/^(okay|ok|accept)$/i.test((b.textContent || '').trim()) && b.closest('[class*=cookie]') && !b.children.length) { b.click(); break; } });
   if (pre) { await page.locator(pre).first().click(); await page.waitForTimeout(2200); }
   await page.mouse.move(2, Math.round(height / 2));
   await page.waitForTimeout(400);
@@ -257,7 +257,7 @@ if (mode === 'discover') {
     console.log(`\n== ${p.name}`);
     const sides = mode === 'one' ? [['ref', p.url, p.orig, p.pre.orig]] : [['ref', args[2], p.orig, p.pre && p.pre.orig], ['cln', args[3], p.clone, p.pre && p.pre.clone]];
     for (const [label, url, sel, pre] of sides) {
-      const page = await prepare(browser, url, pre);
+      const page = await prepare(browser, url, pre, p.keepCookie);
       const loc = page.locator(sel).first();
       if (!(await loc.count())) { console.log(`  ${label}: ${sel} not found`); await page.close(); continue; }
       await bring(page, loc);
