@@ -50,7 +50,7 @@ const roll = (t) => `<span class="roll"><span>${t}</span><span aria-hidden="true
 
 export const header = () => `
 <header class="site-header">
-  <nav class="nav font-button3">
+  <nav class="nav font-button3" data-cursor="">
     <a class="logo" href="${home()}" aria-label="Arboria home">${wordmark()}</a>
     <ul class="menu">
       ${[pages[1], pages[2], pages[3], pages[4], pages2[0], pages2[1]].map(([t, h]) => `<li><a class="link underline-link${isActive(h) ? ' active' : ''}" href="${h}">${t}</a></li>`).join('')}

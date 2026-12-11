@@ -554,3 +554,5 @@ html.is-loading { overflow: hidden; }
   .popup .content-wrapper { overscroll-behavior: contain; }
   .popup .content { align-self: flex-start; height: auto; min-height: 100%; padding-bottom: calc(72 * var(--v) + 2.3px); }
 }
+/* the header bar is a solid band for the pointer, as on the reference: no page cursor (Explore, play) over it */
+.site-header .nav { pointer-events: auto; }
