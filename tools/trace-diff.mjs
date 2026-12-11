@@ -28,7 +28,9 @@ if (noise) {
 
 // one number per sample, whatever the property: opacity, clip insets, matrix parts, colours, px values
 const nums = (v) => (String(v).match(/-?[\d.]+(e-?\d+)?/g) || []).map(Number);
-const toNums = (v) => (v === 'none' ? [1, 0, 0, 1, 0, 0] : nums(v));
+// clip-path inset() shorthand has 1-4 values: always expand to top/right/bottom/left so values line up
+const insetFour = (v) => { const m = String(v).match(/^inset\(([^)]*)\)/); if (!m) return null; const n = (m[1].match(/-?[\d.]+/g) || []).map(Number); const [t, r = t, b = t, l = r] = n; return [t, r, b, l]; };
+const toNums = (v) => insetFour(v) || (v === 'none' ? [1, 0, 0, 1, 0, 0] : nums(v));
 
 const series = (ser, j) => ser.map((r) => [r[0], toNums(r[j])]);
 const crossing = (pts, p) => { const i = pts.findIndex(([, q]) => q >= p); if (i < 0) return NaN; if (i === 0) return pts[0][0]; const [ta, pa] = pts[i - 1]; const [tb, pb] = pts[i]; return ta + ((p - pa) * (tb - ta)) / (pb - pa || 1); };

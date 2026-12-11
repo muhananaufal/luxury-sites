@@ -18,7 +18,9 @@ if (!ser) throw new Error(`no series ${side} ${key}; have: ${Object.keys(d.serie
 const j = d.props.indexOf(prop) + 1;
 if (!j) throw new Error(`no prop ${prop}; have: ${d.props.join(', ')}`);
 
-const nums = (v) => (v === 'none' ? [1, 0, 0, 1, 0, 0] : (String(v).match(/-?[\d.]+(e-?\d+)?/g) || []).map(Number));
+// clip-path inset() shorthand has 1-4 values: always expand to top/right/bottom/left so values line up
+const insetFour = (v) => { const m = String(v).match(/^inset\(([^)]*)\)/); if (!m) return null; const n = (m[1].match(/-?[\d.]+/g) || []).map(Number); const [t, r = t, b = t, l = r] = n; return [t, r, b, l]; };
+const nums = (v) => insetFour(v) || (v === 'none' ? [1, 0, 0, 1, 0, 0] : (String(v).match(/-?[\d.]+(e-?\d+)?/g) || []).map(Number));
 const vals = ser.map((r) => [r[0], nums(r[j])]);
 // a value that is set instantly and then eased back (scale none -> 1.22 -> 1) starts from its first jump
 const jumped = JSON.stringify(vals[0][1]) === JSON.stringify(vals[vals.length - 1][1]) && vals.length > 2;
