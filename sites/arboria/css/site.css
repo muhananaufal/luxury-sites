@@ -536,3 +536,21 @@ html.is-loading { overflow: hidden; }
 /* footer page links: the underline sits 0.2em below the baseline (measured at 390, 430 and 1440) */
 .footer .menu-page .link::before, .footer .menu-page-2 .link::before { margin-top: -1px; }
 @media (max-width: 767.98px) { .footer .menu-page .link::before, .footer .menu-page-2 .link::before { margin-top: 0.165em; } }
+/* phone menu: 10-unit arrows (box 18 units tall), social icons min(20 units, 24 height units) 40 units apart */
+@media (max-width: 767.98px) {
+  .popup .menu__item .button-link .icon-wrapper { width: calc(10 * var(--u)); height: calc(18 * var(--u)); }
+  .popup .menu__item .button-link .icon-wrapper svg { height: calc(10 * var(--u)); }
+  .popup .menu .join svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+  .popup .contact .socials { gap: calc(40 * var(--u)); }
+  .popup .contact .socials svg { width: min(calc(20 * var(--u)), calc(24 * var(--v))); height: min(calc(20 * var(--u)), calc(24 * var(--v))); }
+}
+@media (max-width: 767.98px) {
+  .popup .contact { margin-top: calc(64 * var(--u) - 1.5px); }
+  /* Hanken sits its small caps-height 1px higher than the reference face */
+  .popup .contact .subtitle { position: relative; top: 1px; }
+}
+/* phone menu scrolls on its own (data-lenis-prevent) without dragging the page, and ends 72 height units under the icons */
+@media (max-width: 767.98px) {
+  .popup .content-wrapper { overscroll-behavior: contain; }
+  .popup .content { align-self: flex-start; height: auto; min-height: 100%; padding-bottom: calc(72 * var(--v) + 2.3px); }
+}

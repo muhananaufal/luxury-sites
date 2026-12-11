@@ -65,7 +65,7 @@ export const header = () => `
 </header>
 <div class="popup" aria-hidden="true">
   <div class="overlay-black" data-menu-close></div>
-  <div class="content-wrapper">
+  <div class="content-wrapper" data-lenis-prevent>
     <!-- one photo, the one of the page you are on, as on the reference -->
     <div class="images-wrapper"><div class="images"><img class="on" src="${photo((popupPages.find(([, h]) => isActive(h)) || popupPages[0])[2])}" alt=""></div></div>
     <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><span class="close-wrapper" aria-hidden="true"><span class="line-wrapper"><span class="line line-1"></span></span><span class="line-wrapper"><span class="line line-2"></span></span></span></button>
