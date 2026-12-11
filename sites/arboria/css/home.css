@@ -99,8 +99,8 @@
 .sustainability-page .image-wrapper .image.was-active { clip-path: inset(0); z-index: 1; transition: none; }
 .sustainability-page .image-wrapper .image-m { display: none; }
 .sustainability-page .buttons-section { grid-column: 5 / 13; grid-row: 2; display: flex; flex-direction: column; }
-.buttonlist-directional { display: flex; align-items: center; justify-content: space-between; height: calc(75 * var(--u)); padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) 0; border-top: 1px solid var(--sand); color: var(--sand); }
-.buttonlist-directional:last-child { height: calc(76 * var(--u)); border-bottom: 1px solid var(--sand); }
+.buttonlist-directional { display: flex; align-items: center; justify-content: space-between; height: calc(74 * var(--u) + 1px); padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) 0; border-top: 1px solid var(--sand); color: var(--sand); }
+.buttonlist-directional:last-child { height: calc(74 * var(--u) + 2px); border-bottom: 1px solid var(--sand); }
 .buttonlist-directional .text-wrapper { display: flex; align-items: flex-start; gap: calc(113 * var(--u)); transition: transform 0.8s var(--expo); }
 .buttonlist-directional .number { padding-top: calc(2 * var(--u)); }
 .buttonlist-directional svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); transition: transform 0.8s var(--expo); }
@@ -199,8 +199,8 @@
   .sustainability-page .image-wrapper .image { display: none; }
   .sustainability-page .image-wrapper .image-m { display: block; clip-path: none; }
   .sustainability-page .buttons-section { margin: calc(56 * var(--u)) calc(-33 * var(--u)) 0; }
-  .buttonlist-directional { height: calc(59 * var(--u)); padding: calc(20 * var(--u)); }
-  .buttonlist-directional:last-child { height: calc(60 * var(--u)); }
+  .buttonlist-directional { height: calc(58 * var(--u) + 1px); padding: calc(20 * var(--u)); }
+  .buttonlist-directional:last-child { height: calc(58 * var(--u) + 2px); }
   .buttonlist-directional .text-wrapper { gap: calc(24 * var(--u)); }
   .buttonlist-directional svg { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
 
@@ -262,7 +262,7 @@
 }
 .checkbox { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .checkbox:checked::after { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
-@media (max-width: 767.98px) { .checkbox { width: 14px; height: 14px; } .checkbox:checked::after { width: 8px; height: 8px; } }
+
 
 /* the reference keeps the pinned section at least 800px tall; the run after it stays 4 viewports */
 .innovation { min-height: 800px; }
@@ -332,3 +332,22 @@
 .hero .icon-wrapper svg { transform: translateY(170%); transition: transform 1.61s var(--ease-expo-out) 0.99s; }
 .hero.is-in .icon-wrapper svg { transform: none; }
 .hero .text-bottom .line { transition: transform 1.6s var(--ease-expo-out); }
+/* phone form: the plain select is 1px taller than the phone row, options sit 20u under their title, boxes scale */
+@media (max-width: 767.98px) {
+  .form .input-wrapper:has(> select.input) { height: calc(41.3 * var(--u)); }
+  .category-group { margin-top: calc(20 * var(--u)); }
+}
+@media (max-width: 767.98px) { .select-wrapper .code { font-size: calc(13 * var(--u)); line-height: calc(13 * var(--u)); } }
+/* the numbered rows' line is the label's own 18u (their anchors carry the label size on the reference) */
+@media (max-width: 767.98px) { .sustainability-page .button-link { font-size: calc(18 * var(--u)); line-height: calc(18 * var(--u)); } }
+/* phone formulas fitted with tools/sweep-fit.mjs --split 768 over eight phone sizes (360..700 wide):
+   fields are 12u padding x2 + a 16.25u line (+1px rule); the phone row holds the select's own ~15u box instead;
+   the hero title and bottom row are placed from the bottom with mixed units; the play disc is 44u */
+@media (max-width: 767.98px) {
+  .form .input { height: calc(40.25 * var(--u) + 1px); }
+  .form .input-wrapper { height: calc(39 * var(--u) + 1px); }
+  .form .input-wrapper:has(> select.input) { height: calc(40.25 * var(--u) + 1px); }
+  .hero .text-title { top: calc(100vh - 96 * var(--u) - 100px); }
+  .hero .text-bottom { top: calc(100vh - 79.7 * var(--u) - 1px); }
+  .hero .play { width: calc(44 * var(--u)); height: calc(44 * var(--u)); margin: calc(-22 * var(--u)) 0 0 calc(-22 * var(--u)); }
+}
