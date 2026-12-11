@@ -374,3 +374,5 @@
   .select-wrapper .arrow { margin-left: auto; margin-right: calc(24 * var(--u)); }
   .form-content .form-select .input-wrapper select.input { color: var(--ink); }
 }
+/* ink bands that close over the film as the hero scrolls away (drawn by home.js); under the header shade and the type */
+.hero .hero-mask { position: absolute; inset: 0; z-index: 1; background: var(--ink); -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); pointer-events: none; }
