@@ -244,3 +244,21 @@ html.is-ready .hero-mask:not([style]) { display: none; }
 .hero .play .ic-play { display: none; }
 .hero .play.paused .ic-play { display: block; }
 .hero .play.paused .ic-pause { display: none; }
+
+/* nature list hover as recorded: the row fills with sand from the bottom and the text turns ink */
+.buttonlist-directional { position: relative; isolation: isolate; transition: color 0.5s var(--ease); }
+.buttonlist-directional::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--sand); transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--ease-io); }
+.buttonlist-directional:hover { color: var(--ink); }
+.buttonlist-directional:hover::before { transform: none; }
+.buttonlist-directional:hover .text-wrapper { transform: translateX(calc(16 * var(--u))); }
+.buttonlist-directional:hover svg { transform: none; }
+.form-checkbox .label { font-size: calc(16 * var(--u)); line-height: calc(16 * var(--u)); }
+.select-wrapper .code { color: var(--ink); font-size: calc(16 * var(--u)); line-height: calc(16 * var(--u)); }
+@media (max-width: 767.98px) { .buttonlist-directional:hover .text-wrapper { transform: none; } }
+@media (max-width: 767.98px) {
+  .intro .wellness-details { margin-bottom: calc(64 * var(--u)); }
+  /* the phone poster grows with the viewport height: 70% of it, text box about a quarter */
+  .innovation .poster { height: 70vh; margin-top: -35vh; }
+  .innovation .desc-wrapper { height: 24.5vh; }
+  .innovation .title { line-height: calc(22 * var(--u)); }
+}

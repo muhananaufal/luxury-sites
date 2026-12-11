@@ -25,19 +25,20 @@ requestAnimationFrame(raf);
 /* ---------- stripes: thirty bands, each filled from its own bottom ---------- */
 // fill of band i (0 = lowest) for progress p in 0..1; bands start 0.0197 apart and take 0.33 each
 const BANDS = 30;
-export const stripes = (p, invert = false) => {
+// gap: delay between bands, len: time one band takes, both as parts of the whole run
+export const stripes = (p, invert = false, gap = 0.0197, len = 0.33) => {
   const h = 100 / BANDS;
   const on = invert ? 'transparent' : '#000';
   const off = invert ? '#000' : 'transparent';
   const stops = [];
   for (let i = 0; i < BANDS; i++) {
-    const f = clamp01((p * (1 + (BANDS - 1) * 0.0197 + 0.33 - 1) - i * 0.0197) / 0.33);
+    const f = clamp01((p * ((BANDS - 1) * gap + len) - i * gap) / len);
     const a = (i * h).toFixed(3), m = (i * h + f * h).toFixed(3), z = ((i + 1) * h).toFixed(3);
     stops.push(`${on} ${a}%`, `${on} ${m}%`, `${off} ${m}%`, `${off} ${z}%`);
   }
   return `linear-gradient(0deg, ${stops.join(', ')})`;
 };
-export const setStripes = (el, p, invert) => { const g = stripes(p, invert); el.style.webkitMaskImage = g; el.style.maskImage = g; };
+export const setStripes = (el, p, invert, gap, len) => { const g = stripes(p, invert, gap, len); el.style.webkitMaskImage = g; el.style.maskImage = g; };
 export const tween = (ms, ease, fn) => new Promise((done) => {
   const t0 = performance.now();
   const step = (t) => { const k = clamp01((t - t0) / ms); fn(ease(k)); if (k < 1) requestAnimationFrame(step); else done(); };
@@ -53,16 +54,18 @@ const splitLines = (el) => {
   if (!el.__src) el.__src = el.innerHTML;
   el.innerHTML = el.__src;
   const tokens = [];
+  // remember whether a space came before each token, so rebuilt lines keep the original spacing
+  let gap = false;
   [...el.childNodes].forEach((n) => {
     if (n.nodeType === 3) {
       const frag = document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach((part) => {
         if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(' '); return; }
-        const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); tokens.push(s);
+        if (/^\s+$/.test(part)) { frag.append(' '); gap = true; return; }
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = part; s.__gap = gap; gap = false; frag.append(s); tokens.push(s);
       });
       n.replaceWith(frag);
-    } else if (n.nodeType === 1) tokens.push(n);
+    } else if (n.nodeType === 1) { n.__gap = gap; gap = false; tokens.push(n); }
   });
   el.classList.add('is-split');
   const rows = [];
@@ -77,7 +80,7 @@ const splitLines = (el) => {
   rows.forEach((r, i) => {
     const mask = document.createElement('span'); mask.className = 'masking-text';
     const line = document.createElement('span'); line.className = 'line'; line.style.setProperty('--i', i);
-    r.items.forEach((t, k) => { if (k) line.append(' '); line.append(t); });
+    r.items.forEach((t, k) => { if (k && t.__gap) line.append(' '); line.append(t); });
     mask.append(line); el.append(mask);
   });
 };
@@ -179,7 +182,8 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   openMenu(false);
   cover.style.pointerEvents = 'auto';
-  tween(1100, easeInOut, (p) => setStripes(cover, p)).then(() => { location.href = url.href; });
+  // the cover closes in about 0.3s with the bands almost together, as recorded on the reference
+  tween(300, easeInOut, (p) => setStripes(cover, p, false, 0.004, 0.884)).then(() => { location.href = url.href; });
 });
 addEventListener('pageshow', (e) => { if (e.persisted) { setStripes(cover, 0); cover.style.pointerEvents = 'none'; } });
 
@@ -189,13 +193,16 @@ const letters = [...pre.querySelectorAll('.lt')];
 const intro = async () => {
   await fontsReady;
   if (root.classList.contains('arrived')) {
-    setStripes(cover, 1, true);
-    await wait(150);
-    await tween(1100, easeInOut, (p) => setStripes(cover, p, true));
+    // held closed for a moment, then each band drains back down to its floor
+    setStripes(cover, 1);
+    root.classList.add('cover-on');
+    await wait(450);
+    await tween(300, easeInOut, (p) => setStripes(cover, 1 - p, false, 0.004, 0.884));
     setStripes(cover, 0);
     return;
   }
   lenis.stop();
+  root.classList.add('is-loading');
   // letters slide in from scattered offsets, then the whole screen fades to the page colour
   const offs = letters.map((_, i) => [((i * 37) % 9 - 4) * 20, (i % 2 ? 1 : -1) * (40 + (i * 53) % 60)]);
   letters.forEach((l, i) => { l.style.opacity = 0; l.style.transform = `translate(${offs[i][0]}px, ${offs[i][1]}px)`; });
@@ -209,6 +216,7 @@ const intro = async () => {
   await at(3774);
   await tween(970, easeInOut, (k) => { pre.style.opacity = 1 - k; });
   pre.classList.add('done');
+  root.classList.remove('is-loading');
   lenis.start();
 };
 export const ready = intro().then(() => {
