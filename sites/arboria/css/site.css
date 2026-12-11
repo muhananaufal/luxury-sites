@@ -371,8 +371,6 @@ html.is-loading { overflow: hidden; }
 .base-cursor[data-mode='explore'] .dot { width: calc(92 * var(--u)); height: calc(92 * var(--u)); margin: calc(-46 * var(--u)) 0 0 calc(-46 * var(--u)); }
 .base-cursor .ic-explore { width: auto; height: auto; font-size: calc(16 * var(--u)); line-height: calc(23.7 * var(--u)); }
 .base-cursor[data-mode='explore'] .ic-explore { display: block; }
-/* the page you are on is not underlined in the header and does not react */
-.nav .menu .link.active::before, .nav .menu .link.active:hover::before { transform: scaleX(0); }
 .join-btn .join-arrow { display: flex; width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
 .join-btn .join-arrow svg { width: 100%; height: 100%; }
 
