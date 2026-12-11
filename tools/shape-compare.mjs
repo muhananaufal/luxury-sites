@@ -40,8 +40,24 @@ function collect(within) {
   const covered = (e, r) => {
     const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)); const y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
     const top = document.elementFromPoint(x, y);
-    if (!top || e.contains(top) || top.contains(e) || top.closest('.base-cursor, .cursor')) return false;
-    return getComputedStyle(top).backgroundColor !== 'rgba(0, 0, 0, 0)' || /^(IMG|VIDEO|CANVAS)$/.test(top.tagName);
+    if (!top || e.contains(top) || top.closest('.base-cursor, .cursor')) return false;
+    // any painted box between the topmost element and the first ancestor shared with this shape covers it
+    for (let x = top; x && !x.contains(e); x = x.parentElement) if ((getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)' || /^(IMG|VIDEO|CANVAS)$/.test(x.tagName)) && +getComputedStyle(x).opacity > 0.02 && getComputedStyle(x).visibility !== 'hidden') return true;
+    return false;
+  };
+  // getBBox leaves out stroke width: union each shape's box grown by half its stroke, in the svg's user units
+  const inkBox = (svg) => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of svg.querySelectorAll('path, rect, circle, ellipse, line, polyline, polygon')) {
+      const st = getComputedStyle(p); if (st.display === 'none' || st.visibility === 'hidden') continue;
+      const b = p.getBBox(); const half = st.stroke !== 'none' ? parseFloat(st.strokeWidth) / 2 : 0;
+      // the shape's own transform attribute is not in getBBox: map the corners through it
+      const m = p.transform.baseVal.consolidate()?.matrix;
+      const corners = [[b.x - half, b.y - half], [b.x + b.width + half, b.y - half], [b.x - half, b.y + b.height + half], [b.x + b.width + half, b.y + b.height + half]]
+        .map(([x, y]) => (m ? [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f] : [x, y]));
+      for (const [x, y] of corners) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    }
+    return x0 === Infinity ? svg.getBBox() : { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
   };
   const onScreen = (r) => r.width >= 1 && r.height >= 1 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   const paints = (s) => {
@@ -66,7 +82,10 @@ function collect(within) {
         const b = base();
         if (b.alpha > 0.02) {
           const sw = kind === 'svg' ? [...e.querySelectorAll('path,line,rect,circle,polyline')].map((p) => getComputedStyle(p).strokeWidth + '/' + getComputedStyle(p).stroke + '/' + getComputedStyle(p).fill).slice(0, 1).join('') : '';
-          out.push({ kind, x: r.left, y: r.top, w: r.width, h: r.height, a: b.alpha, path: b.path, style: { stroke: sw, color: s.color } });
+          // for icons the drawn ink matters, not only the box: where the glyph sits inside it, in % of the box
+          let ink = '';
+          if (kind === 'svg') { try { const bb = inkBox(e); const vb = e.viewBox.baseVal; const vw = vb && vb.width ? vb.width : r.width; const vh = vb && vb.height ? vb.height : r.height; const p = (v, t) => Math.round((v / t) * 20) * 5; ink = `x${p(bb.x - (vb?.x || 0), vw)} y${p(bb.y - (vb?.y || 0), vh)} w${p(bb.width, vw)} h${p(bb.height, vh)}`; } catch { ink = '?'; } }
+          out.push({ kind, x: r.left, y: r.top, w: r.width, h: r.height, a: b.alpha, path: b.path, style: { ink, color: s.color } });
         }
       } else if (!kind && e.tagName !== 'BODY' && e.tagName !== 'HTML' && paints(s) && onScreen(r) && !clippedOut(e, r) && !covered(e, r) && r.width < innerWidth * 0.98) {
         const b = base();
@@ -125,7 +144,9 @@ const rows = [];
 for (const o of ref.sort((a, b) => a.y - b.y || a.x - b.x)) {
   let best = null; let score = 0;
   clone.forEach((c, i) => {
-    if (used.has(i) || (c.kind === 'media') !== (o.kind === 'media')) return;
+    // pair like with like: an icon with an icon, a photo with a photo, a painted box or pseudo with the same
+    const sort = (k) => (k === 'svg' || k === 'media' ? k : 'box');
+    if (used.has(i) || sort(c.kind) !== sort(o.kind)) return;
     const s = overlap(o, c) || (near(o, c) < 30 ? 0.01 / (1 + near(o, c)) : 0);
     if (s > score) { score = s; best = i; }
   });

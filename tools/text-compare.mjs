@@ -58,11 +58,14 @@ function collect([menuOnly, inView]) {
     const cy = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
     if (r.top < innerHeight && r.bottom > 0) {
       const top = document.elementFromPoint(cx, cy);
-      if (top && !el.contains(top) && !top.contains(el) && !top.closest('.base-cursor, .cursor')) {
-        const ts = getComputedStyle(top);
-        const opaque = ts.backgroundColor !== 'rgba(0, 0, 0, 0)' || /^(IMG|VIDEO|CANVAS)$/.test(top.tagName);
-        if (opaque) continue;
+      // walk up from the topmost element: any painted box on the way that is not an ancestor of this text covers it
+      let opaque = false;
+      if (top && !el.contains(top) && !top.closest('.base-cursor, .cursor')) {
+        for (let x = top; x && !x.contains(el); x = x.parentElement) {
+          if ((getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)' || /^(IMG|VIDEO|CANVAS)$/.test(x.tagName)) && +getComputedStyle(x).opacity > 0.02 && getComputedStyle(x).visibility !== 'hidden') { opaque = true; break; }
+        }
       }
+      if (opaque) continue;
     }
     const fixed = (() => { for (let a = el; a; a = a.parentElement) if (getComputedStyle(a).position === 'fixed') return true; return false; })();
     if (fixed !== menuOnly) continue;
