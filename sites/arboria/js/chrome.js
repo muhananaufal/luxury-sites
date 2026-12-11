@@ -42,6 +42,8 @@ const pages2 = [
   ['New Developments', './index.html#innovation', 'a-inn-2'],
   ['Press Room', './index.html#introduction', 'a-innc-1'],
 ];
+// the popup lists both columns row by row, as the reference does
+const popupPages = pages.flatMap((p, i) => (pages2[i] ? [p, pages2[i]] : [p]));
 const isActive = (href) => (isDest() ? href === './destinations.html' : href === './index.html');
 const roll = (t) => `<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
 
@@ -63,12 +65,12 @@ export const header = () => `
 <div class="popup" aria-hidden="true">
   <div class="overlay-black" data-menu-close></div>
   <div class="content-wrapper">
-    <div class="images-wrapper"><div class="images">${[...pages, ...pages2].map(([, , img], i) => `<img src="${photo(img)}" alt="" data-i="${i}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div></div>
+    <div class="images-wrapper"><div class="images">${popupPages.map(([, , img], i) => `<img src="${photo(img)}" alt="" data-i="${i}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div></div>
     <div class="content">
       <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor"/></svg></button>
       <p class="subtitle">Discover Pages</p>
       <ul class="menu">
-        ${[...pages, ...pages2].map(([t, h], i) => `<li class="menu__item" style="--i:${i}"><a class="button-link" href="${h}" data-i="${i}"><span class="icon-wrapper">${arrowUpRight}</span><span class="text">${t}</span><span class="border"><span class="border-fill"></span></span></a></li>`).join('')}
+        ${popupPages.map(([t, h], i) => `<li class="menu__item" style="--i:${i}"><a class="button-link" href="${h}" data-i="${i}"><span class="icon-wrapper">${arrowUpRight}</span><span class="text">${t}</span><span class="border"><span class="border-fill"></span></span></a></li>`).join('')}
         <li class="join"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
       </ul>
       <div class="contact">

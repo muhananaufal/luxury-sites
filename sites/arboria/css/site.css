@@ -301,3 +301,14 @@ html.arrived:not(.cover-on)::before { content: ''; position: fixed; inset: 0; z-
 html.is-loading { overflow: hidden; }
 .footer .menu-page .link, .footer .menu-page-2 .link { line-height: calc(24 * var(--u)); }
 @media (max-width: 767.98px) { .footer .menu-page .link, .footer .menu-page-2 .link { line-height: calc(16 * var(--u)); } }
+.popup .menu { grid-auto-flow: row; grid-template-rows: none; }
+@media (max-width: 767.98px) {
+  .popup .menu__item .button-link .icon-wrapper { order: 2; }
+  html.menu-open .site-header .nav { color: #fff; }
+  html.menu-open .hamburger .line-h { background: #fff; }
+}
+.popup .policies { margin-top: calc(74 * var(--v)); }
+@media (max-width: 767.98px) {
+  .popup .menu { margin-top: calc(27.9 * var(--u)); }
+  .popup .menu__item .button-link { padding: calc(18.7 * var(--u)) 0; }
+}
