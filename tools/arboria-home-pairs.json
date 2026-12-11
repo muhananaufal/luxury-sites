@@ -1,0 +1,429 @@
+[
+ {
+  "name": "header nav",
+  "orig": "header .nav",
+  "clone": ".site-header .nav"
+ },
+ {
+  "name": "logo",
+  "orig": "header .logo",
+  "clone": ".site-header .logo"
+ },
+ {
+  "name": "top menu",
+  "orig": "header .menu",
+  "clone": ".site-header .nav .menu"
+ },
+ {
+  "name": "menu link",
+  "orig": "header .menu li:first-child a",
+  "clone": ".site-header .nav .menu li:first-child a",
+  "text": true
+ },
+ {
+  "name": "hamburger",
+  "orig": "header .hamburger",
+  "clone": ".site-header .hamburger"
+ },
+ {
+  "name": "hero",
+  "orig": ".hero",
+  "clone": ".hero"
+ },
+ {
+  "name": "hero title",
+  "orig": ".hero .text-title",
+  "clone": ".hero .text-title"
+ },
+ {
+  "name": "hero bottom",
+  "orig": ".hero .text-bottom",
+  "clone": ".hero .text-bottom"
+ },
+ {
+  "name": "hero center text",
+  "orig": ".hero .text-center",
+  "clone": ".hero .text-center",
+  "text": true
+ },
+ {
+  "name": "hero scroll text",
+  "orig": ".hero .text-scroll",
+  "clone": ".hero .text-scroll",
+  "text": true
+ },
+ {
+  "name": "intro",
+  "orig": "section.story-page",
+  "clone": ".intro"
+ },
+ {
+  "name": "intro image",
+  "orig": ".big-image",
+  "clone": ".big-image"
+ },
+ {
+  "name": "intro label",
+  "orig": "section.story-page .section-title .title",
+  "clone": ".intro .section-title .title",
+  "text": true
+ },
+ {
+  "name": "intro h3 box",
+  "orig": ".wellness-description",
+  "clone": ".wellness-description"
+ },
+ {
+  "name": "intro h3",
+  "orig": ".wellness-description h3",
+  "clone": ".wellness-description h3",
+  "text": true
+ },
+ {
+  "name": "intro details",
+  "orig": ".wellness-details",
+  "clone": ".wellness-details"
+ },
+ {
+  "name": "intro p",
+  "orig": ".wellness-details p",
+  "clone": ".wellness-details p",
+  "text": true
+ },
+ {
+  "name": "half",
+  "orig": ".half-grid",
+  "clone": ".half-grid"
+ },
+ {
+  "name": "half image",
+  "orig": ".half-grid .image",
+  "clone": ".half-grid .image"
+ },
+ {
+  "name": "half content",
+  "orig": ".half-grid .content",
+  "clone": ".half-grid .content"
+ },
+ {
+  "name": "half title",
+  "orig": ".half-grid .title-wrapper",
+  "clone": ".half-grid .title-wrapper"
+ },
+ {
+  "name": "half h3",
+  "orig": ".half-grid h3",
+  "clone": ".half-grid h3",
+  "text": true
+ },
+ {
+  "name": "half desc",
+  "orig": ".half-grid .description-wrapper",
+  "clone": ".half-grid .description-wrapper"
+ },
+ {
+  "name": "half p",
+  "orig": ".half-grid .description",
+  "clone": ".half-grid .description",
+  "text": true
+ },
+ {
+  "name": "half btn",
+  "orig": ".half-grid .btn",
+  "clone": ".half-grid .btn"
+ },
+ {
+  "name": "half btn text",
+  "orig": ".half-grid .button-link .text",
+  "clone": ".half-grid .button-link .text",
+  "text": true
+ },
+ {
+  "name": "pin",
+  "orig": ".pin-spacer",
+  "clone": ".pin-spacer"
+ },
+ {
+  "name": "poster",
+  "orig": ".innovation .poster",
+  "clone": ".innovation .poster"
+ },
+ {
+  "name": "poster number",
+  "orig": ".innovation .number",
+  "clone": ".innovation .number"
+ },
+ {
+  "name": "poster title",
+  "orig": ".innovation .title-wrapper",
+  "clone": ".innovation .title-wrapper"
+ },
+ {
+  "name": "poster title0",
+  "orig": ".innovation .title-0",
+  "clone": ".innovation .title-0",
+  "text": true
+ },
+ {
+  "name": "poster img",
+  "orig": ".innovation .image-wrapper",
+  "clone": ".innovation .image-wrapper"
+ },
+ {
+  "name": "poster desc",
+  "orig": ".innovation .desc-wrapper",
+  "clone": ".innovation .desc-wrapper"
+ },
+ {
+  "name": "poster desc0",
+  "orig": ".innovation .desc-0",
+  "clone": ".innovation .desc-0",
+  "text": true
+ },
+ {
+  "name": "floating",
+  "orig": ".innovation .text-floating",
+  "clone": ".innovation .text-floating"
+ },
+ {
+  "name": "floating scroll",
+  "orig": ".innovation .scroll",
+  "clone": ".innovation .scroll",
+  "text": true
+ },
+ {
+  "name": "story",
+  "orig": ".pin-spacer + section",
+  "clone": ".story"
+ },
+ {
+  "name": "story label",
+  "orig": ".pin-spacer + section .section-title",
+  "clone": ".story .section-title"
+ },
+ {
+  "name": "story text",
+  "orig": ".story-text",
+  "clone": ".story-text"
+ },
+ {
+  "name": "story h3",
+  "orig": ".story-text h3",
+  "clone": ".story-text h3",
+  "text": true
+ },
+ {
+  "name": "story buttons",
+  "orig": ".pin-spacer + section .buttons-section",
+  "clone": ".story .buttons-section"
+ },
+ {
+  "name": "story btn1",
+  "orig": ".pin-spacer + section .buttons-section a",
+  "clone": ".story .buttons-section a"
+ },
+ {
+  "name": "slider",
+  "orig": ".pin-spacer + section .slider",
+  "clone": ".story .slider"
+ },
+ {
+  "name": "slide1",
+  "orig": ".slide-1",
+  "clone": ".slide-1"
+ },
+ {
+  "name": "slide1 img",
+  "orig": ".slide-1-img",
+  "clone": ".slide-1-img"
+ },
+ {
+  "name": "slide2",
+  "orig": ".slide-2",
+  "clone": ".slide-2"
+ },
+ {
+  "name": "slide2 img",
+  "orig": ".slide-2-img",
+  "clone": ".slide-2-img"
+ },
+ {
+  "name": "nature",
+  "orig": ".sustainability-page",
+  "clone": ".sustainability-page"
+ },
+ {
+  "name": "nature marquee",
+  "orig": ".sustainability-page .textmarquee",
+  "clone": ".sustainability-page .textmarquee"
+ },
+ {
+  "name": "nature descs",
+  "orig": ".sustainability-descriptions",
+  "clone": ".sustainability-descriptions"
+ },
+ {
+  "name": "nature d1",
+  "orig": ".sustainability-description-1",
+  "clone": ".sustainability-description-1"
+ },
+ {
+  "name": "nature d1 p",
+  "orig": ".sustainability-description-1 p",
+  "clone": ".sustainability-description-1 p",
+  "text": true
+ },
+ {
+  "name": "nature d2",
+  "orig": ".sustainability-description-2",
+  "clone": ".sustainability-description-2"
+ },
+ {
+  "name": "nature img",
+  "orig": ".sustainability-page .image-wrapper",
+  "clone": ".sustainability-page .image-wrapper"
+ },
+ {
+  "name": "nature list",
+  "orig": ".sustainability-page .buttons-section",
+  "clone": ".sustainability-page .buttons-section"
+ },
+ {
+  "name": "nature row1",
+  "orig": ".buttonlist-directional",
+  "clone": ".buttonlist-directional"
+ },
+ {
+  "name": "nature row text",
+  "orig": ".buttonlist-directional .text-wrapper > :last-child",
+  "clone": ".buttonlist-directional .text-wrapper > :last-child",
+  "text": true
+ },
+ {
+  "name": "form section",
+  "orig": ".form-section",
+  "clone": ".form-section"
+ },
+ {
+  "name": "form image",
+  "orig": ".form-image",
+  "clone": ".form-image"
+ },
+ {
+  "name": "form content",
+  "orig": ".form-content",
+  "clone": ".form-content"
+ },
+ {
+  "name": "form h2",
+  "orig": ".form-content h2",
+  "clone": ".form-content h2",
+  "text": true
+ },
+ {
+  "name": "form desc",
+  "orig": ".form-content .desc",
+  "clone": ".form-content .desc",
+  "text": true
+ },
+ {
+  "name": "form",
+  "orig": "form.form",
+  "clone": ".form"
+ },
+ {
+  "name": "form input1",
+  "orig": ".form-input",
+  "clone": ".form-input"
+ },
+ {
+  "name": "form input",
+  "orig": ".form-input .input",
+  "clone": ".form-input .input",
+  "text": true
+ },
+ {
+  "name": "form label",
+  "orig": ".form-input .label",
+  "clone": ".form-input .label",
+  "text": true
+ },
+ {
+  "name": "phone",
+  "orig": ".form-select .input-wrapper",
+  "clone": ".form-select .input-wrapper"
+ },
+ {
+  "name": "category",
+  "orig": ".category-title",
+  "clone": ".category-title",
+  "text": true
+ },
+ {
+  "name": "category group",
+  "orig": ".category-group",
+  "clone": ".category-group"
+ },
+ {
+  "name": "checkbox",
+  "orig": ".form-checkbox",
+  "clone": ".form-checkbox"
+ },
+ {
+  "name": "button",
+  "orig": ".form-button",
+  "clone": ".form-button"
+ },
+ {
+  "name": "footer",
+  "orig": "footer",
+  "clone": "footer"
+ },
+ {
+  "name": "footer container",
+  "orig": "footer .container",
+  "clone": "footer .container"
+ },
+ {
+  "name": "footer logo",
+  "orig": "footer .logo svg",
+  "clone": ".footer .logo svg"
+ },
+ {
+  "name": "footer menu",
+  "orig": "footer .menu-page",
+  "clone": "footer .menu-page"
+ },
+ {
+  "name": "footer menu link",
+  "orig": "footer .menu-page a",
+  "clone": "footer .menu-page a",
+  "text": true
+ },
+ {
+  "name": "footer menu2",
+  "orig": "footer .menu-page-2",
+  "clone": "footer .menu-page-2"
+ },
+ {
+  "name": "footer social",
+  "orig": "footer .social",
+  "clone": "footer .social"
+ },
+ {
+  "name": "footer icons",
+  "orig": "footer .socmed-list",
+  "clone": "footer .socmed-list"
+ },
+ {
+  "name": "footer bottom",
+  "orig": "footer .bottom",
+  "clone": "footer .bottom"
+ },
+ {
+  "name": "footer copyright",
+  "orig": "footer .bottom p",
+  "clone": "footer .bottom p",
+  "text": true
+ }
+]
