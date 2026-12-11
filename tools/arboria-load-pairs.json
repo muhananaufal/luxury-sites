@@ -1,0 +1,52 @@
+[
+  {
+    "name": "home intro",
+    "anchor": {
+      "orig": ".preloader",
+      "clone": ".preloader",
+      "prop": "opacity"
+    },
+    "watch": [
+      {
+        "key": "preloader",
+        "orig": ".preloader",
+        "clone": ".preloader"
+      },
+      {
+        "key": "video",
+        "orig": ".hero video",
+        "clone": ".hero video"
+      },
+      {
+        "key": "mask",
+        "orig": ".hero .mask",
+        "clone": ".hero .hero-mask"
+      },
+      {
+        "key": "title",
+        "orig": ".hero .text-title-inner",
+        "clone": ".hero .text-title-inner"
+      },
+      {
+        "key": "border",
+        "orig": ".hero .text-bottom .border",
+        "clone": ".hero .text-bottom .border"
+      },
+      {
+        "key": "arrow",
+        "orig": ".hero .icon-wrapper svg",
+        "clone": ".hero .icon-wrapper svg"
+      },
+      {
+        "key": "center line",
+        "orig": ".hero .text-center .line",
+        "clone": ".hero .center-slot .line"
+      },
+      {
+        "key": "scroll line",
+        "orig": ".hero .text-scroll .line",
+        "clone": ".hero .text-scroll .line"
+      }
+    ]
+  }
+]
