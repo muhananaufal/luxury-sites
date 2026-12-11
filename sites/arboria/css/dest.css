@@ -122,3 +122,10 @@ html, body.is-dest { height: 100%; overflow: hidden; }
   .wellness-slideshow .content { padding-top: calc(140 * var(--v)); }
   .wellness-slideshow .footer { bottom: calc(300 * var(--v)); }
 }
+.wellness-slideshow { cursor: pointer; }
+.wellness-slideshow .explore .text, .wellness-slideshow .explore:hover .text { background: none; }
+/* the slide's own footer row is not the site footer: no band behind it */
+.wellness-slideshow .footer { background: none; }
+/* location sits at a height-driven distance from the right edge: fitted on 5 viewports (1100-2133 wide, 700-1080 high), all within 1px */
+@media (min-width: 768px) { .wellness-slideshow .location-wrapper { left: calc(100vw - 556.2 * var(--v) - 62.5 * var(--u)); } }
+@media (min-width: 768px) { .wellness-slideshow .location-wrapper { top: calc(-7.3 * var(--v)); } }

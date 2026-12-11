@@ -55,7 +55,7 @@ export const header = () => `
       ${[pages[1], pages[2], pages[3], pages[4], pages2[0], pages2[1]].map(([t, h]) => `<li><a class="link underline-link${isActive(h) ? ' active' : ''}" href="${h}">${t}</a></li>`).join('')}
     </ul>
     <div class="hamburger-wrapper">
-      <a class="join-btn" href="./index.html#join"><svg class="frame" preserveAspectRatio="none" aria-hidden="true"><rect class="frame-rect" x="0" y="0" width="100%" height="100%" pathLength="100"/><rect class="frame-draw" x="0" y="0" width="100%" height="100%" pathLength="1"/></svg><span>Join Us</span>${arrowRight}</a>
+      <a class="join-btn" href="./index.html#join"><svg class="frame" preserveAspectRatio="none" aria-hidden="true"><rect class="frame-rect" x="0" y="0" width="100%" height="100%" pathLength="100"/><rect class="frame-draw" x="0" y="0" width="100%" height="100%" pathLength="1"/></svg><span>Join Us</span><span class="join-arrow">${arrowUpRight}</span></a>
       <div class="hamburger-spacing" role="button" tabindex="0" aria-label="Open menu" data-menu-open>
         <div class="hamburger"><div class="line-h"></div><div class="line-h"></div><div class="line-h"></div></div>
       </div>
@@ -66,15 +66,15 @@ export const header = () => `
   <div class="overlay-black" data-menu-close></div>
   <div class="content-wrapper">
     <div class="images-wrapper"><div class="images">${popupPages.map(([, , img], i) => `<img src="${photo(img)}" alt="" data-i="${i}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div></div>
+    <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><span class="close-wrapper" aria-hidden="true"><span class="line-wrapper"><span class="line line-1"></span></span><span class="line-wrapper"><span class="line line-2"></span></span></span></button>
     <div class="content">
-      <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor"/></svg></button>
       <p class="subtitle">Discover Pages</p>
       <ul class="menu">
         ${popupPages.map(([t, h], i) => `<li class="menu__item${isActive(h) ? ' is-current' : ''}" style="--i:${i}"><a class="button-link" href="${h}" data-i="${i}"><span class="icon-wrapper">${arrowUpRight}</span><span class="text">${t}</span><span class="border"><span class="border-fill"></span></span></a></li>`).join('')}
-        <li class="join"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
+        <li class="join" style="--i:9"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
       </ul>
       <div class="contact">
-        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span>|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
+        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span class="spacer">|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
         <div class="item"><p class="subtitle">Stay Connected</p>${socialList('socials')}</div>
       </div>
       <a class="policies underline-link" href="#" data-noop>Policies and Terms</a>
@@ -107,4 +107,4 @@ export const extras = () => `
 <div class="preloader" aria-hidden="true">${wordmark('pre-logo')}</div>
 <div class="popup-cookies" role="region" aria-label="Cookie note"><div class="content"><p>This website uses cookies.</p><span class="okay link" role="button" tabindex="0">Okay</span></div></div>
 <div class="base-page-transition" aria-hidden="true"></div>
-<div class="base-cursor" aria-hidden="true"><div class="dot"><svg class="ic ic-play" viewBox="0 0 15 16"><path d="M2.5 1.8v12.4L13 8 2.5 1.8Z" fill="currentColor"/></svg><svg class="ic ic-close" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.2"/></svg></div></div>`;
+<div class="base-cursor" aria-hidden="true"><div class="dot"><svg class="ic ic-play" viewBox="0 0 15 16"><path d="M2.5 1.8v12.4L13 8 2.5 1.8Z" fill="currentColor"/></svg><span class="ic ic-explore">Explore</span><svg class="ic ic-close" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.2"/></svg></div></div>`;

@@ -369,3 +369,86 @@ html.is-loading { overflow: hidden; }
 .join-btn .frame .frame-draw { fill: none; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s var(--hover-ease) 0.3s; }
 .join-btn:hover .frame .frame-draw { stroke-dashoffset: 0; }
 .site-header.active .join-btn .frame .frame-draw { stroke: var(--ink); }
+/* the Explore disc on destinations: 92 units, a word in it */
+.base-cursor[data-mode='explore'] .dot { width: calc(92 * var(--u)); height: calc(92 * var(--u)); margin: calc(-46 * var(--u)) 0 0 calc(-46 * var(--u)); }
+.base-cursor .ic-explore { width: auto; height: auto; font-size: calc(16 * var(--u)); line-height: calc(23.7 * var(--u)); }
+.base-cursor[data-mode='explore'] .ic-explore { display: block; }
+/* the page you are on is not underlined in the header and does not react */
+.nav .menu .link.active::before, .nav .menu .link.active:hover::before { transform: scaleX(0); }
+.join-btn .join-arrow { display: flex; width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+.join-btn .join-arrow svg { width: 100%; height: 100%; }
+
+/* ---------- desktop menu, re-measured with tools/click-trace.mjs (1440x900, 1440x700, 1100x900) ----------
+   The panel and the image column open with their own clip; the photo settles from 1.22; only the page links
+   rise 40px and fade in, ~50ms apart, starting ~0.55s in. Header, subtitles, contact and close do not move:
+   the panel simply covers the header. */
+@media (min-width: 768px) {
+  .popup { z-index: 70; }
+  html.menu-open .site-header .nav { opacity: 1; transition: none; pointer-events: auto; }
+  html.menu-open .hamburger .line-h { transform: none; }
+  html.menu-open .join-btn, html.menu-open .nav .menu { opacity: 1; }
+  .popup .overlay-black { display: block; opacity: 0; transition: opacity 0.8s var(--hover-ease); }
+  .popup.open .overlay-black { opacity: 0.35; }
+  .popup .content-wrapper { transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 1.117s cubic-bezier(0.78, 0, 0.2, 1.06); }
+  .popup.open .content-wrapper { transform: none; clip-path: inset(0); transition-delay: 0s; }
+  .popup .images-wrapper { clip-path: inset(100% 0 0 0); transition: clip-path 1.21s cubic-bezier(0.8, 0, 0.2, 1.08); }
+  .popup.open .images-wrapper { clip-path: inset(0); }
+  .popup .images { transform: scale(1.22); transition: transform 1.312s cubic-bezier(0.08, 0.44, 0.44, 0.98); }
+  .popup.open .images { transform: none; }
+  .popup .content > * { opacity: 1; transform: none; transition: none; }
+  .popup .menu__item, .popup .menu .join { opacity: 0; transform: translateY(40px); transition: transform 1.132s cubic-bezier(0.24, 1.12, 0.52, 0.98), opacity 0.999s cubic-bezier(0.26, 1.1, 0.62, 0.98); }
+  .popup .menu .join { transform: none; }
+  .popup.open .menu__item, .popup.open .menu .join { opacity: 1; transform: none; transition-delay: calc(0.545s + var(--i, 0) * 0.05s); }
+
+  /* the page you are on keeps a 1px line under its name */
+  .popup .menu__item.is-current .text { position: relative; }
+  .popup .menu__item.is-current .text::before { content: ''; position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 1px; background: currentColor; }
+
+  .popup .contact .row { gap: calc(20 * var(--u)); }
+  .popup .contact .socials { gap: calc(40 * var(--u)); }
+  .popup .contact .socials svg { width: calc(24 * var(--v)); height: calc(24 * var(--v)); }
+
+  /* close: two 28-unit lines crossed at ±135deg inside clipped squares; on hover each slides 170% out while its copy slides in */
+  .popup .close-desktop { position: absolute; left: calc(1343 * var(--u) - 20 * var(--v)); top: calc(30 * var(--u) - 20 * var(--v)); right: auto; width: auto; height: auto; padding: calc(20 * var(--v)); display: flex; z-index: 1; }
+  .popup .close-desktop .close-wrapper { position: relative; display: block; width: calc(28 * var(--u)); height: calc(28 * var(--u)); overflow: hidden; }
+  .popup .close-desktop .line-wrapper { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; overflow: hidden; transform: rotate(135deg); }
+  .popup .close-desktop .line-wrapper + .line-wrapper { transform: rotate(-135deg); }
+  .popup .close-desktop .line { position: absolute; left: 50%; top: 50%; display: block; width: calc(28 * var(--u)); height: 1px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 0.8s var(--hover-ease); }
+  .popup .close-desktop .line-1 { transition-delay: 0.15s; }
+  .popup .close-desktop .line::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: inherit; transform: translate(-170%, -50%); }
+  .popup .close-desktop .line-2::before { transform: translate(170%, -50%); }
+  .popup .close-desktop:hover .line-1 { transform: translate(120%, -50%); }
+  .popup .close-desktop:hover .line-2 { transform: translate(-220%, -50%); }
+}
+
+/* GSAP eases the reference animates its menu with, written out as CSS linear() curves (40 steps) so plain transitions play them exactly */
+:root {
+  --ease-p4-inout: linear(0 0%, 0 2.5%, 0 5%, 0 7.5%, 0.0002 10%, 0.0005 12.5%, 0.0012 15%, 0.0026 17.5%, 0.0051 20%, 0.0092 22.5%, 0.0156 25%, 0.0252 27.5%, 0.0389 30%, 0.058 32.5%, 0.084 35%, 0.1187 37.5%, 0.1638 40%, 0.2219 42.5%, 0.2952 45%, 0.3869 47.5%, 0.5 50%, 0.6131 52.5%, 0.7048 55%, 0.7781 57.5%, 0.8362 60%, 0.8813 62.5%, 0.916 65%, 0.942 67.5%, 0.9611 70%, 0.9748 72.5%, 0.9844 75%, 0.9908 77.5%, 0.9949 80%, 0.9974 82.5%, 0.9988 85%, 0.9995 87.5%, 0.9998 90%, 1 92.5%, 1 95%, 1 97.5%, 1 100%);
+  --ease-p4-out: linear(0 0%, 0.1189 2.5%, 0.2262 5%, 0.3228 7.5%, 0.4095 10%, 0.4871 12.5%, 0.5563 15%, 0.6178 17.5%, 0.6723 20%, 0.7204 22.5%, 0.7627 25%, 0.7997 27.5%, 0.8319 30%, 0.8599 32.5%, 0.884 35%, 0.9046 37.5%, 0.9222 40%, 0.9371 42.5%, 0.9497 45%, 0.9601 47.5%, 0.9688 50%, 0.9758 52.5%, 0.9815 55%, 0.9861 57.5%, 0.9898 60%, 0.9926 62.5%, 0.9947 65%, 0.9964 67.5%, 0.9976 70%, 0.9984 72.5%, 0.999 75%, 0.9994 77.5%, 0.9997 80%, 0.9998 82.5%, 0.9999 85%, 1 87.5%, 1 90%, 1 92.5%, 1 95%, 1 97.5%, 1 100%);
+  --ease-circ-out: linear(0 0%, 0.2222 2.5%, 0.3122 5%, 0.38 7.5%, 0.4359 10%, 0.4841 12.5%, 0.5268 15%, 0.5651 17.5%, 0.6 20%, 0.632 22.5%, 0.6614 25%, 0.6887 27.5%, 0.7141 30%, 0.7378 32.5%, 0.7599 35%, 0.7806 37.5%, 0.8 40%, 0.8182 42.5%, 0.8352 45%, 0.8511 47.5%, 0.866 50%, 0.88 52.5%, 0.893 55%, 0.9052 57.5%, 0.9165 60%, 0.927 62.5%, 0.9367 65%, 0.9457 67.5%, 0.9539 70%, 0.9614 72.5%, 0.9682 75%, 0.9744 77.5%, 0.9798 80%, 0.9846 82.5%, 0.9887 85%, 0.9922 87.5%, 0.995 90%, 0.9972 92.5%, 0.9987 95%, 0.9997 97.5%, 1 100%);
+}
+/* desktop menu, final: eases fitted with tools/fit-ease.mjs (rms <= 0.003 on two runs) */
+@media (min-width: 768px) {
+  .popup .content-wrapper { transition: clip-path 1.21s var(--ease-p4-inout); }
+  .popup .images-wrapper { transition: clip-path 1.31s var(--ease-p4-inout); }
+  .popup .images { transform: scale(1.3); transition: transform 1.4s var(--ease-circ-out); }
+  .popup .menu__item, .popup .menu .join { transition: transform 1.2s var(--ease-p4-out), opacity 1.2s var(--ease-p4-out); }
+  .popup.open .menu__item, .popup.open .menu .join { transition-delay: calc(0.6s + var(--i, 0) * 0.05s); }
+}
+/* timing offsets measured with tools/trace-diff.mjs: the reference's GSAP tweens count from the tick before the
+   click (~30ms earlier than a CSS transition starts); its overlay class lands ~40ms after the click */
+@media (min-width: 768px) {
+  .popup.open .content-wrapper { transition-delay: -0.03s; }
+  .popup.open .images-wrapper, .popup.open .images { transition-delay: -0.03s; }
+  .popup.open .menu__item, .popup.open .menu .join { transition-delay: calc(0.575s + var(--i, 0) * 0.05s); }
+  .popup.open .overlay-black { transition-delay: 0.04s; }
+  /* the panel covers the header; the header itself keeps its colours */
+  html.menu-open .site-header:not(.active) .nav { background: transparent; color: #fff; }
+  html.menu-open .site-header:not(.active) .hamburger .line-h { background: #fff; }
+  html.menu-open .site-header.active .nav { background: var(--sage); color: var(--ink); }
+}
+@media (min-width: 768px) {
+  .popup.open .content-wrapper, .popup.open .images-wrapper, .popup.open .images { transition-delay: -0.02s; }
+  .popup.open .menu__item, .popup.open .menu .join { transition-delay: calc(0.584s + var(--i, 0) * 0.05s); }
+  .popup.open .overlay-black { transition-delay: 0.05s; }
+}

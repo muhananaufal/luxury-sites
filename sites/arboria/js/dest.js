@@ -1,5 +1,5 @@
 // Arboria destinations: autoplaying slideshow (5.5s a slide), stripe image change, thumbnails, keys, swipe and the drawer.
-import { lenis, onTick, ready, setStripes, clamp01 } from './main.js';
+import { lenis, onTick, ready, setStripes, clamp01, holdCursor } from './main.js';
 
 const show = document.querySelector('[data-slideshow]');
 show.setAttribute('data-manual', '');
@@ -114,8 +114,13 @@ const openDrawer = (on) => {
   paused = on;
   if (!on) shownAt = performance.now();
   if (on) lenis.stop(); else lenis.start();
+  // no disc over the open drawer; the Explore disc returns once it closes
+  holdCursor(on ? '' : null);
 };
-show.querySelector('[data-drawer-open]').addEventListener('click', () => openDrawer(true));
+// as on the reference, a click anywhere on the slide opens the drawer (thumbnails keep their own job)
+show.dataset.cursor = 'explore';
+show.querySelector('.preview').dataset.cursor = '';
+show.addEventListener('click', (e) => { if (!e.target.closest('.preview, a')) openDrawer(true); });
 drawer.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => openDrawer(false)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) openDrawer(false); });
 
