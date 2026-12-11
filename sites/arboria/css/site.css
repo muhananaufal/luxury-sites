@@ -494,3 +494,5 @@ html.is-loading { overflow: hidden; }
 /* section labels: on the reference the label text is a masked line pulled up 0.2em, so its box is 0.8em tall and
    that short box is what centres against the icon */
 .text-label .text { display: flex; flex-direction: column; justify-content: flex-end; height: 0.8em; }
+.popup-cookies .content { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.innovation .poster .title, .innovation .poster .desc, .innovation .poster .image-wrapper, .wellness-slideshow .title, .wellness-slideshow .desc { backface-visibility: hidden; }
