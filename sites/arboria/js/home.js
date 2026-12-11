@@ -4,16 +4,15 @@ import { lenis, onTick, ready, setStripes, tween, easeInOut, clamp01 } from './m
 const mobile = () => innerWidth < 768;
 const pageTop = (el) => el.getBoundingClientRect().top + lenis.scroll;
 
-/* ---------- hero: the ink cover opens in stripes, then the title slides up ---------- */
+/* ---------- hero: the ink cover fades a quarter second after the preloader, then the title slides up ---------- */
 const hero = document.querySelector('.hero');
 const heroMask = hero.querySelector('.hero-mask');
-setStripes(heroMask, 0, true);
 ready.then(async () => {
-  hero.querySelector('.text-center').classList.add('is-in');
-  await tween(1300, easeInOut, (p) => setStripes(heroMask, p, true));
+  await new Promise((r) => setTimeout(r, 250));
+  await tween(350, easeInOut, (p) => { heroMask.style.opacity = String(1 - p); });
   heroMask.style.display = 'none';
-  hero.classList.add('is-in');
-  hero.querySelectorAll('[data-lines]').forEach((el, i) => { el.style.setProperty('--d', `${0.2 + i * 0.1}s`); el.classList.add('is-in'); });
+  setTimeout(() => hero.classList.add('is-in'), 250);
+  hero.querySelectorAll('[data-lines]').forEach((el, i) => { el.style.setProperty('--d', `${0.6 + i * 0.1}s`); el.classList.add('is-in'); });
 });
 hero.querySelectorAll('[data-lines]').forEach((el) => el.setAttribute('data-manual', ''));
 const video = hero.querySelector('video');
@@ -100,20 +99,11 @@ onTick(() => {
     const par = k === 4 && rel > innerHeight * 4 ? (rel - innerHeight * 4) * 0.3 : 0;
     b.style.transform = `translate3d(0, ${par}px, 0) scale(${1.1 - 0.1 * q})`;
   });
-  // text: the current card leaves near its middle, the next arrives as its image completes
-  const active = Math.max(0, Math.min(4, Math.floor((rel + 50) / STEP())));
-  for (let k = 0; k < 5; k++) {
-    const enter = k === 0 ? -Infinity : k * STEP() - 50;
-    const leave = k === 4 ? Infinity : k * STEP() + 0.486 * STEP();
-    showCard(k, rel >= enter && rel < leave);
-  }
+  // text: halfway through each card's reveal the old title and text rise out while the new ones rise in
+  const active = Math.max(0, Math.min(4, Math.floor(rel / STEP() + 0.5)));
+  for (let k = 0; k < 5; k++) showCard(k, k === active);
   counter.style.transform = `translateY(${-14 * unit() * active}px)`;
 });
-if (mobile()) counter.style.transition = 'transform 0.8s cubic-bezier(0.19, 1, 0.22, 1)';
-// the first card's text arrives with the poster
-const firstObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { showCard(0, true); firstObs.disconnect(); } }, { threshold: 0.3 });
-firstObs.observe(poster);
-textState[0] = false;
 
 /* ---------- story slider on phones: drag sideways between the two images ---------- */
 const slider = document.querySelector('[data-story-slider] .slider-wrapper');

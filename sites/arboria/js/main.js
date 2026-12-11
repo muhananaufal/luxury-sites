@@ -66,7 +66,9 @@ const splitLines = (el) => {
   el.classList.add('is-split');
   const rows = [];
   tokens.forEach((t) => {
-    const y = Math.round(t.getBoundingClientRect().top);
+    // an empty indent block sits on the baseline, so it is placed with the word after it
+    const ref = t.classList?.contains('spacer') ? (t.nextElementSibling || t) : t;
+    const y = Math.round(ref.getBoundingClientRect().top);
     const row = rows.find((r) => Math.abs(r.y - y) < 4);
     if (row) row.items.push(t); else rows.push({ y, items: [t] });
   });
@@ -196,13 +198,14 @@ const intro = async () => {
   // letters slide in from scattered offsets, then the whole screen fades to the page colour
   const offs = letters.map((_, i) => [((i * 37) % 9 - 4) * 20, (i % 2 ? 1 : -1) * (40 + (i * 53) % 60)]);
   letters.forEach((l, i) => { l.style.opacity = 0; l.style.transform = `translate(${offs[i][0]}px, ${offs[i][1]}px)`; });
-  await wait(600);
-  await Promise.all(letters.map((l, i) => wait(i * 110 + (i % 3) * 90).then(() => tween(1500, easeOut, (k) => {
+  // timed from navigation start, like the reference: letters from 2.0s, fade at 3.8s for 0.97s
+  const at = (ms) => wait(Math.max(0, ms - performance.now()));
+  await at(2000);
+  await Promise.all(letters.map((l, i) => wait(i * 75 + (i % 3) * 60).then(() => tween(1000, easeOut, (k) => {
     l.style.opacity = Math.min(1, k * 2);
     l.style.transform = `translate(${offs[i][0] * (1 - k)}px, ${offs[i][1] * (1 - k)}px)`;
   }))));
-  await wait(500);
-  pre.style.background = 'var(--ink)';
+  await at(3774);
   await tween(970, easeInOut, (k) => { pre.style.opacity = 1 - k; });
   pre.classList.add('done');
   lenis.start();

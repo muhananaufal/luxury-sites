@@ -2,6 +2,9 @@
 // The brand, wordmark, icons and copy are invented for this study.
 
 const isDest = () => document.documentElement.dataset.page === 'dest';
+// photos used only from script go through Vite so the build copies them
+const photoUrls = import.meta.glob('../img/photos/*.jpg', { eager: true, query: '?url', import: 'default' });
+const photo = (name) => photoUrls[`../img/photos/${name}.jpg`];
 const home = () => (isDest() ? './index.html' : './index.html');
 
 // wordmark: each letter is its own <text> so the preloader can bring them in one by one
@@ -60,7 +63,7 @@ export const header = () => `
 <div class="popup" aria-hidden="true">
   <div class="overlay-black" data-menu-close></div>
   <div class="content-wrapper">
-    <div class="images-wrapper"><div class="images">${[...pages, ...pages2].map(([, , img], i) => `<img src="./img/photos/${img}.jpg" alt="" data-i="${i}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div></div>
+    <div class="images-wrapper"><div class="images">${[...pages, ...pages2].map(([, , img], i) => `<img src="${photo(img)}" alt="" data-i="${i}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div></div>
     <div class="content">
       <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor"/></svg></button>
       <p class="subtitle">Discover Pages</p>

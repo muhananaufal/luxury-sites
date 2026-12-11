@@ -237,3 +237,6 @@ html.is-ready .hero-mask:not([style]) { display: none; }
   .category-title { font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); padding-right: calc(35 * var(--u)); }
   .form-button { height: calc(61.3 * var(--u)); }
 }
+.innovation .poster .line { transform: translate3d(0, 130%, 0); transition-duration: 0.9s; transition-delay: calc(var(--i, 0) * 0.04s); }
+.innovation .poster .is-in .line { transform: none; }
+.innovation .poster .is-out .line { transform: translate3d(0, -130%, 0); }
