@@ -496,3 +496,18 @@ html.is-loading { overflow: hidden; }
 .text-label .text { display: flex; flex-direction: column; justify-content: flex-end; height: 0.8em; }
 .popup-cookies .content { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .innovation .poster .title, .innovation .poster .desc, .innovation .poster .image-wrapper, .wellness-slideshow .title, .wellness-slideshow .desc { backface-visibility: hidden; }
+/* phone menu: type follows the width, the spacing follows the height (fitted on six phone sizes, 640-932 high) */
+@media (max-width: 767.98px) {
+  .popup .content { padding-top: calc(121 * var(--v)); }
+  .popup .menu { margin-top: calc(32 * var(--v)); }
+  /* the rule hangs 1px below the link, then a gap to the next item; the current page's rule is drawn in full */
+  .popup .menu__item { margin-bottom: calc(7.5 * var(--v) + 1px); }
+  .popup .menu__item .button-link { padding: calc(15 * var(--v)) 0 calc(15 * var(--v) - 1px); }
+  .popup .menu__item .button-link .border { bottom: -1px; }
+  .popup .menu__item.is-current .button-link .border-fill { transform: none; }
+  .popup .menu .join { margin-top: calc(37.8 * var(--u) + 6.4 * var(--v) - 1px); }
+  .popup .contact .subtitle + .row { margin-top: calc(0.9 * var(--u) + 24.1 * var(--v)); }
+  .popup .contact .item + .item { margin-top: calc(48.15 * var(--v) - 1.15 * var(--u)); }
+}
+/* the menu's page links and its Join Us are the light cut */
+.popup .menu__item .button-link, .popup .menu .join a { font-weight: 300; }

@@ -1,0 +1,16 @@
+[
+  { "name": "subtitle top", "sel": ".popup .content .subtitle|.popup .content .subtitle", "prop": "text-top" },
+  { "name": "item1 top", "sel": ".popup .menu__item:nth-child(1) .text|.popup .menu__item:nth-child(1) .text", "prop": "text-top" },
+  { "name": "item2 top", "sel": ".popup .menu__item:nth-child(2) .text|.popup .menu__item:nth-child(2) .text", "prop": "text-top" },
+  { "name": "item9 top", "sel": ".popup .menu__item:nth-child(9) .text|.popup .menu__item:nth-child(9) .text", "prop": "text-top" },
+  { "name": "item1 border", "sel": ".popup .menu__item:nth-child(1) .border|.popup .menu__item:nth-child(1) .border", "prop": "top" },
+  { "name": "join top", "sel": ".popup .btn-joinus .text|.popup .menu .join a", "prop": "text-top" },
+  { "name": "join box top", "sel": ".popup .btn-joinus|.popup .menu .join", "prop": "top" },
+  { "name": "join box h", "sel": ".popup .btn-joinus|.popup .menu .join", "prop": "height" },
+  { "name": "contact sub top", "sel": ".popup .contact .subtitle|.popup .contact .subtitle", "prop": "text-top" },
+  { "name": "contact row top", "sel": ".popup .contact .subtitle + *|.popup .contact .subtitle + .row", "prop": "text-top" },
+  { "name": "contact 2 sub", "sel": ".popup .contact .item:nth-child(2) .subtitle, .popup .contact > *:nth-child(2) .subtitle|.popup .contact .item:nth-child(2) .subtitle", "prop": "text-top" },
+  { "name": "socials icon top", "sel": ".popup .contact svg|.popup .contact .socials svg", "prop": "top" },
+  { "name": "socials icon left", "sel": ".popup .contact svg|.popup .contact .socials svg", "prop": "left" },
+  { "name": "socials icon h", "sel": ".popup .contact svg|.popup .contact .socials svg", "prop": "height" }
+]
