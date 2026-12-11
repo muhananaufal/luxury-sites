@@ -1,0 +1,10 @@
+[
+  { "name": "footer top", "sel": ".footer|.footer", "prop": "top" },
+  { "name": "footer h", "sel": ".footer|.footer", "prop": "height" },
+  { "name": "logo top", "sel": ".footer .logo svg, .footer svg|.footer .logo svg, .footer svg", "prop": "top", "rel": ".footer|.footer" },
+  { "name": "menu li1 text", "sel": ".footer .menu-page li:nth-child(1) a|.footer .menu-page li:nth-child(1) a", "prop": "text-top", "rel": ".footer|.footer" },
+  { "name": "contact p", "sel": ".footer .left p|.footer .left p", "prop": "text-top", "rel": ".footer|.footer" },
+  { "name": "social top", "sel": ".footer .socmed-list, .footer .social|.footer .socmed-list, .footer .social", "prop": "top", "rel": ".footer|.footer" },
+  { "name": "copyright", "sel": ".footer .copyright|.footer .copyright", "prop": "text-top", "rel": ".footer|.footer" },
+  { "name": "terms", "sel": ".footer .terms|.footer .terms", "prop": "text-top", "rel": ".footer|.footer" }
+]

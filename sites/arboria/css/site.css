@@ -526,3 +526,10 @@ html.is-loading { overflow: hidden; }
 .base-cursor .dot { top: calc(30 * var(--u)); }
 /* the rule hangs just below the link box, as on the reference */
 .button-link .border { bottom: -1px; }
+@media (min-width: 768px) { .footer .menu-page li, .footer .menu-page-2 li { height: calc(24 * var(--u)); line-height: calc(24 * var(--u)); } }
+/* footer social icons: the box stays 28px, the drawing is min(28 units, 28px + 2.5 units) (fitted on six widths, 1100-2560) */
+@media (min-width: 768px) {
+  .footer .socmed-list li { width: min(calc(28 * var(--u)), 28px); height: min(calc(30 * var(--u)), calc(28px + 2.5 * var(--u))); }
+  .footer .socmed-list svg { width: min(calc(28 * var(--u)), calc(28px + 2.5 * var(--u))); height: min(calc(28 * var(--u)), calc(28px + 2.5 * var(--u))); max-width: none; }
+}
+@media (min-width: 768px) { .footer .socmed-list li:nth-child(2), .footer .socmed-list li:nth-child(3) { width: min(calc(28 * var(--u)), 24px); } }
