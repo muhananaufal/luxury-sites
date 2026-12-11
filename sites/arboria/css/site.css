@@ -314,3 +314,25 @@ html.is-loading { overflow: hidden; }
 }
 /* a split word never breaks inside itself (e.g. at a hyphen), so each measured row holds whole words */
 .is-split .w { white-space: nowrap; }
+
+/* ---------- hovers measured on the reference (CSS transitions, read from computed styles) ---------- */
+:root { --hover-ease: cubic-bezier(0.24, 0.43, 0.15, 0.97); }
+@media (min-width: 768px) {
+  /* popup links: the text slides 40 units right while the arrow slides in diagonally inside a clipped 18-unit box */
+  .popup .menu__item .button-link .icon-wrapper { left: 0; top: 50%; width: calc(18 * var(--u)); height: calc(18 * var(--u)); transform: translateY(-50%); opacity: 1; transition: none; }
+  .popup .menu__item .button-link .icon-wrapper svg { flex: none; width: calc(16 * var(--u)); height: calc(16 * var(--u)); transform: translate(-120%, 120%); transition: transform 0.5s var(--hover-ease); }
+  .popup .menu__item .button-link:hover .icon-wrapper { transform: translateY(-50%); opacity: 1; }
+  .popup .menu__item .button-link:hover .icon-wrapper svg { transform: none; animation: none; }
+  .popup .menu__item .button-link .text { transition: transform 0.5s var(--hover-ease); }
+  /* the page you are on does not react */
+  .popup .menu__item.is-current .button-link:hover .text { transform: none; }
+  .popup .menu__item.is-current .button-link:hover .icon-wrapper svg { transform: translate(-120%, 120%); }
+}
+
+/* cursor disc as measured: 64 units, white at 25 %, blurred backdrop, opacity 0.5s and transform 0.3s */
+.base-cursor { z-index: 99999; }
+.base-cursor .dot { transform: scale(0); opacity: 0; transition: opacity 0.5s, transform 0.3s; }
+.base-cursor.on .dot { transform: none; opacity: 1; }
+.base-cursor .ic { display: none; width: calc(14 * var(--u)); height: calc(15 * var(--u)); }
+.base-cursor .ic-close { height: calc(14 * var(--u)); }
+.base-cursor[data-mode='play'] .ic-play, .base-cursor[data-mode='close'] .ic-close { display: block; }

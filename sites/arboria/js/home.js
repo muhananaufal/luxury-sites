@@ -1,5 +1,5 @@
 // Arboria home: hero reveal, marquees, the pinned innovation cards, story slider and the nature list.
-import { lenis, onTick, ready, setStripes, tween, easeInOut, clamp01 } from './main.js';
+import { lenis, onTick, ready, setStripes, tween, easeInOut, clamp01, holdCursor, refreshCursor } from './main.js';
 
 const mobile = () => innerWidth < 768;
 const pageTop = (el) => el.getBoundingClientRect().top + lenis.scroll;
@@ -131,9 +131,76 @@ document.querySelectorAll('.buttonlist-directional').forEach((a) => a.addEventLi
   next.classList.add('is-active');
 }));
 
-/* ---------- phones: the round button pauses and resumes the film ---------- */
-const playBtn = hero.querySelector('[data-play]');
-playBtn.addEventListener('click', () => {
-  if (video.paused) { video.play().catch(() => {}); playBtn.classList.remove('paused'); playBtn.setAttribute('aria-label', 'Pause the film'); }
-  else { video.pause(); playBtn.classList.add('paused'); playBtn.setAttribute('aria-label', 'Play the film'); }
+/* ---------- the film in a lightbox: opened from the hero (desktop click, phone play button) ---------- */
+// measured: the dark layer is revealed upward by its clip in about 1.2s while the film settles from 1.184x,
+// and it closes by collapsing upward; a click anywhere on it or Escape closes it
+const player = document.createElement('div');
+player.className = 'video-player';
+player.setAttribute('role', 'dialog');
+player.setAttribute('aria-modal', 'true');
+player.setAttribute('aria-label', 'Film');
+player.dataset.cursor = 'close';
+player.innerHTML = `<div class="bg"></div>
+  <div class="media">
+    <div class="video-wrapper"><video src="${video.currentSrc || video.getAttribute('src')}" loop playsinline preload="none"></video></div>
+    <div class="controls" data-cursor="">
+      <div class="progress-wrapper"><div class="progress-space" role="slider" aria-label="Film position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div><div class="progress"></div></div>
+      <button class="fullscreen" type="button" aria-label="Full screen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.5V1h3.5M7.5 1H11v3.5M11 7.5V11H7.5M4.5 11H1V7.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </div>`;
+const shade = document.createElement('div');
+shade.className = 'overlay-video';
+document.body.append(shade, player);
+const film = player.querySelector('video');
+const bar = player.querySelector('.progress');
+const space = player.querySelector('.progress-space');
+let filmOpen = false;
+const openFilm = () => {
+  if (filmOpen) return;
+  filmOpen = true;
+  lenis.stop();
+  player.classList.remove('closing');
+  player.classList.add('open');
+  shade.classList.add('on');
+  film.currentTime = 0;
+  film.play().catch(() => {});
+  // the clip still hides the layer on the first frames, so the disc swaps to the close sign a moment later (about 0.18s measured)
+  setTimeout(() => { if (filmOpen) holdCursor('close'); }, 180);
+};
+const closeFilm = () => {
+  if (!filmOpen) return;
+  filmOpen = false;
+  player.classList.add('closing');
+  shade.classList.remove('on');
+  lenis.start();
+  // the disc shrinks away at once and the play disc returns about 0.98s later, as recorded
+  holdCursor('');
+  setTimeout(() => { if (!filmOpen) holdCursor(null); }, 980);
+  setTimeout(() => { if (filmOpen) return; player.classList.remove('open', 'closing'); film.pause(); refreshCursor(); }, 1250);
+};
+hero.dataset.cursor = 'play';
+// phones open it only from the round play button, as the reference does
+hero.addEventListener('click', (e) => {
+  if (e.target.closest('a, button:not([data-play])')) return;
+  if (innerWidth < 768 && !e.target.closest('[data-play]')) return;
+  openFilm();
+});
+player.addEventListener('click', (e) => { if (!e.target.closest('.controls')) closeFilm(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFilm(); });
+player.querySelector('.fullscreen').addEventListener('click', () => { (film.requestFullscreen || film.webkitRequestFullscreen || (() => {})).call(film); });
+const seek = (clientX) => {
+  const r = space.getBoundingClientRect();
+  if (film.duration) film.currentTime = clamp01((clientX - r.left) / r.width) * film.duration;
+};
+space.addEventListener('click', (e) => seek(e.clientX));
+space.addEventListener('keydown', (e) => {
+  if (!film.duration) return;
+  if (e.key === 'ArrowRight') film.currentTime = Math.min(film.duration, film.currentTime + 1);
+  if (e.key === 'ArrowLeft') film.currentTime = Math.max(0, film.currentTime - 1);
+});
+onTick(() => {
+  if (!filmOpen || !film.duration) return;
+  const p = film.currentTime / film.duration;
+  bar.style.transform = `scaleX(${p})`;
+  space.setAttribute('aria-valuenow', String(Math.round(p * 100)));
 });

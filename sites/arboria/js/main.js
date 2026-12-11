@@ -116,7 +116,6 @@ lenis.on('scroll', ({ scroll }) => {
 
 /* ---------- menu popup ---------- */
 const popup = document.querySelector('.popup');
-const popImgs = [...popup.querySelectorAll('.images img')];
 const openMenu = (open) => {
   popup.classList.toggle('open', open);
   root.classList.toggle('menu-open', open);
@@ -129,9 +128,6 @@ document.querySelectorAll('[data-menu-open]').forEach((b) => {
 });
 popup.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => openMenu(false)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && popup.classList.contains('open')) openMenu(false); });
-popup.querySelectorAll('.menu__item .button-link').forEach((a) => a.addEventListener('mouseenter', () => {
-  popImgs.forEach((img) => img.classList.toggle('on', img.dataset.i === a.dataset.i));
-}));
 
 /* ---------- small things ---------- */
 document.querySelectorAll('[data-noop]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
@@ -159,17 +155,42 @@ document.addEventListener('click', (e) => {
 const cookies = document.querySelector('.popup-cookies');
 cookies.querySelector('.okay').addEventListener('click', () => cookies.classList.remove('show'));
 
-/* ---------- cursor: a soft disc with a word, over elements that ask for one ---------- */
+/* ---------- cursor: a soft disc that trails the mouse over hosts that ask for one (data-cursor="play" or "close") ---------- */
 const cursor = document.querySelector('.base-cursor');
-const label = cursor.querySelector('.label');
-let cx = 0, cy = 0, tx = 0, ty = 0;
+let cx = -100, cy = -100, tx = -100, ty = -100, lastTick = performance.now();
+// a layer that covers the page can hold the disc in one mode while it is open (its clip may still hide it from hit testing)
+let held = null;
+const setMode = (target) => {
+  const host = target && target.closest ? target.closest('[data-cursor]') : null;
+  let mode = host ? host.dataset.cursor : '';
+  if (held !== null && !(host && host.dataset.cursor === '' && host.closest('.video-player'))) mode = held;
+  cursor.dataset.mode = mode;
+  cursor.classList.toggle('on', !!mode);
+};
+// the host under a still mouse changes when a layer opens or the page scrolls, so it can be asked again
+export const refreshCursor = () => { if (tx >= 0) setMode(document.elementFromPoint(tx, ty)); };
+export const holdCursor = (mode) => { held = mode; refreshCursor(); };
 addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  if (cx < -50) { cx = e.clientX; cy = e.clientY; }
   tx = e.clientX; ty = e.clientY;
-  const host = e.target.closest('[data-cursor]');
-  cursor.classList.toggle('on', !!host);
-  if (host) label.textContent = host.dataset.cursor;
+  setMode(e.target);
 });
-onTick(() => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; });
+document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('on'));
+addEventListener('scroll', refreshCursor, { passive: true });
+onTick(() => {
+  const now = performance.now();
+  const frames = Math.min(4, (now - lastTick) / 16.67);
+  lastTick = now;
+  // measured on the reference: about 7.5 % of the gap is closed per 60 fps frame
+  const k = 1 - (1 - 0.075) ** frames;
+  const dx = (tx - cx) * k, dy = (ty - cy) * k;
+  cx += dx; cy += dy;
+  // it squeezes a little while travelling fast (down to about 0.94)
+  const speed = Math.hypot(dx, dy) / Math.max(frames, 0.01);
+  const s = 1 - Math.min(speed / 500, 0.06);
+  cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(${s})`;
+});
 
 /* ---------- page transitions ---------- */
 const cover = document.querySelector('.base-page-transition');

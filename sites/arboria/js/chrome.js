@@ -70,7 +70,7 @@ export const header = () => `
       <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor"/></svg></button>
       <p class="subtitle">Discover Pages</p>
       <ul class="menu">
-        ${popupPages.map(([t, h], i) => `<li class="menu__item" style="--i:${i}"><a class="button-link" href="${h}" data-i="${i}"><span class="icon-wrapper">${arrowUpRight}</span><span class="text">${t}</span><span class="border"><span class="border-fill"></span></span></a></li>`).join('')}
+        ${popupPages.map(([t, h], i) => `<li class="menu__item${isActive(h) ? ' is-current' : ''}" style="--i:${i}"><a class="button-link" href="${h}" data-i="${i}"><span class="icon-wrapper">${arrowUpRight}</span><span class="text">${t}</span><span class="border"><span class="border-fill"></span></span></a></li>`).join('')}
         <li class="join"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
       </ul>
       <div class="contact">
@@ -107,4 +107,4 @@ export const extras = () => `
 <div class="preloader" aria-hidden="true">${wordmark('pre-logo')}</div>
 <div class="popup-cookies" role="region" aria-label="Cookie note"><div class="content"><p>This website uses cookies.</p><span class="okay link" role="button" tabindex="0">Okay</span></div></div>
 <div class="base-page-transition" aria-hidden="true"></div>
-<div class="base-cursor" aria-hidden="true"><div class="dot"><span class="label"></span></div></div>`;
+<div class="base-cursor" aria-hidden="true"><div class="dot"><svg class="ic ic-play" viewBox="0 0 15 16"><path d="M2.5 1.8v12.4L13 8 2.5 1.8Z" fill="currentColor"/></svg><svg class="ic ic-close" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.2"/></svg></div></div>`;
