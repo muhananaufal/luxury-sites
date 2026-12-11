@@ -16,6 +16,20 @@ const COUNT = images.length;
 const SLIDE_MS = 5500;
 const FILL_MS = 5000;
 const CHANGE_MS = 800;
+// progress bar, measured on the reference: once the fill is full the bar stretches toward the next slot
+// (cubic in-out, the last 500ms of a slide), then its far side follows (quart out, 850ms). A thumbnail
+// click only slides it over, and the slide timer keeps running.
+const MOVE_MS = 850;
+const inOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const outQuart = (t) => 1 - Math.pow(1 - t, 4);
+const phone = matchMedia('(max-width: 767.98px)');
+// the bar spans from slot a's left edge to slot b's right edge
+let edges = { a: 0, b: 0 };
+let barMove = null;
+const drawBar = ({ a, b }) => {
+  const w = bar.offsetWidth; const step = w * (phone.matches ? 86 / 76 : 166 / 156);
+  bar.style.transform = `translateX(${a * step}px) scaleX(${((b - a) * step + w) / w})`;
+};
 
 // titles rise as a whole line; letters are wrapped so the word keeps its kerning in one mask
 titles.forEach((t) => {
@@ -38,12 +52,13 @@ const setText = (list, k, on) => list.forEach((el, i) => {
   else if (el.classList.contains('is-in')) { el.classList.remove('is-in'); el.classList.add('is-out'); }
 });
 
-const go = (n) => {
+const go = (n, auto = false) => {
   n = ((n % COUNT) + COUNT) % COUNT;
   if (n === current || changing) return;
   const from = current;
   current = n;
-  shownAt = performance.now();
+  if (auto) shownAt = performance.now();
+  barMove = { from: { ...edges }, to: n, t0: performance.now() };
   zoomStart[n] = performance.now();
   const next = images[n];
   next.classList.add('is-next');
@@ -51,7 +66,6 @@ const go = (n) => {
   changing = { next, from, t0: performance.now() };
   [titles, descs, locs].forEach((list) => setText(list, n, true));
   items.forEach((it, i) => it.classList.toggle('active', i === n));
-  bar.style.setProperty('--at', n);
   counter.style.transform = `translateY(${-100 * n / COUNT}%)`;
 };
 
@@ -74,10 +88,21 @@ onTick((t) => {
       changing = null;
     }
   }
+  const run = paused ? 0 : t - shownAt;
+  if (barMove) {
+    const k = outQuart(clamp01((t - barMove.t0) / MOVE_MS));
+    const { from, to } = barMove;
+    edges = { a: from.a + (to - from.a) * k, b: from.b + (to - from.b) * k };
+    if (k >= 1) barMove = null;
+  } else {
+    const next = (current + 1) % COUNT;
+    const k = inOutCubic(clamp01((run - FILL_MS) / (SLIDE_MS - FILL_MS)));
+    edges = next > current ? { a: current, b: current + (next - current) * k } : { a: current + (next - current) * k, b: current };
+  }
+  drawBar(edges);
   if (paused) { fill.style.transform = 'scaleX(0)'; return; }
-  const run = t - shownAt;
   fill.style.transform = `scaleX(${clamp01(run / FILL_MS)})`;
-  if (run >= SLIDE_MS) go(current + 1);
+  if (run >= SLIDE_MS) go(current + 1, true);
 });
 
 items.forEach((it) => it.addEventListener('click', () => go(+it.dataset.go)));
@@ -125,9 +150,12 @@ drawer.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) openDrawer(false); });
 
 /* ---------- start once the opening has finished ---------- */
-ready.then(() => {
-  [titles, descs, locs].forEach((list) => list[0].classList.add('is-in'));
+// the reference starts its slide timer about 0.7s after the document is parsed, while the opening still covers it
+setTimeout(() => {
   shownAt = performance.now();
   zoomStart[0] = performance.now();
-  paused = false;
+  if (!drawer.classList.contains('open')) paused = false;
+}, 700);
+ready.then(() => {
+  [titles, descs, locs].forEach((list) => list[0].classList.add('is-in'));
 });
