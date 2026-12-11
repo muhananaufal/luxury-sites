@@ -116,7 +116,20 @@ lenis.on('scroll', ({ scroll }) => {
 
 /* ---------- menu popup ---------- */
 const popup = document.querySelector('.popup');
+// closing is its own state: the panel folds up while the links and photo stay put, then everything resets
+let closeTimer = 0;
 const openMenu = (open) => {
+  clearTimeout(closeTimer);
+  const wasOpen = popup.classList.contains('open');
+  popup.classList.remove('closing');
+  if (!open && wasOpen) {
+    popup.classList.add('closing');
+    closeTimer = setTimeout(() => popup.classList.remove('closing'), 1250);
+    // Chromium re-checks :hover only after a layout change or a mouse move; a pointer-events change alone waits.
+    // One throwaway layout change lets whatever is under a still mouse (the menu button) react at once, as on the reference.
+    popup.style.minHeight = '1px';
+    requestAnimationFrame(() => { popup.style.minHeight = ''; });
+  }
   popup.classList.toggle('open', open);
   root.classList.toggle('menu-open', open);
   popup.setAttribute('aria-hidden', String(!open));

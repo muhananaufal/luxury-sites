@@ -452,3 +452,12 @@ html.is-loading { overflow: hidden; }
   .popup.open .menu__item, .popup.open .menu .join { transition-delay: calc(0.584s + var(--i, 0) * 0.05s); }
   .popup.open .overlay-black { transition-delay: 0.05s; }
 }
+/* desktop menu closing (tools/fit-ease.mjs: power4.inOut, panel 1.2s, photo column 1.1s, both fold upwards);
+   links and photo do not move while it closes, and snap back once it is gone */
+@media (min-width: 768px) {
+  .popup.closing .content-wrapper { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease-p4-inout) -0.02s; }
+  .popup.closing .images-wrapper { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--ease-p4-inout) -0.02s; }
+  .popup.closing .images, .popup.closing .menu__item, .popup.closing .menu .join { transform: none; opacity: 1; transition: none; }
+  .popup:not(.open):not(.closing) .content-wrapper, .popup:not(.open):not(.closing) .images-wrapper,
+  .popup:not(.open):not(.closing) .images, .popup:not(.open):not(.closing) .menu__item, .popup:not(.open):not(.closing) .menu .join { transition: none; }
+}
