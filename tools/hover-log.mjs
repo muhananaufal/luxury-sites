@@ -221,7 +221,17 @@ if (mode === 'discover') {
   const browser = await openBrowser();
   const page = await prepare(browser, url, opt('--pre', null));
   // every part of a comma list gets each candidate kind, so '.popup, header' means links inside either
-  const cands = page.locator(within.split(',').map((w) => w.trim()).flatMap((w) => ['a', 'button', '[role=button]', 'label'].map((k) => `${w} ${k}`)).join(', '));
+  // links and buttons, plus anything else the page marks as clickable with a pointer cursor (a div.btn is easy to miss)
+  await page.evaluate((within) => {
+    const roots = within.split(',').map((w) => w.trim()).flatMap((w) => [...document.querySelectorAll(w)]);
+    for (const r of roots) for (const e of r.querySelectorAll('*')) {
+      if (e.closest('a, button, [role=button], label') ) continue;
+      const s = getComputedStyle(e);
+      if (s.cursor !== 'pointer' || (e.parentElement && getComputedStyle(e.parentElement).cursor === 'pointer')) continue;
+      e.setAttribute('data-hover-cand', '');
+    }
+  }, within);
+  const cands = page.locator(within.split(',').map((w) => w.trim()).flatMap((w) => ['a', 'button', '[role=button]', 'label', '[data-hover-cand]'].map((k) => `${w} ${k}`)).join(', '));
   const n = Math.min(await cands.count(), max);
   console.log(`hover discovery on ${url} at ${width}px: ${n} candidates inside ${within}`);
   for (let i = 0; i < n; i++) {
