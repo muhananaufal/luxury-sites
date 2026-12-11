@@ -82,8 +82,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bar-links { position: relative; flex: 1 1 0; display: flex; align-items: center; gap: 24px; padding-left: 116px; height: 40px; }
 .bar-line { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.25); }
 .bar-links .roll-link, .bar-lang { display: flex; align-items: center; height: 40px; }
-.bar-logo { position: relative; display: flex; align-items: center; justify-content: center; width: 129px; height: 40px; color: #fff; }
-.logo-svg { width: 129px; height: 20px; overflow: visible; }
+.bar-logo { position: absolute; left: calc(50% - 64.5px); top: 16px; display: flex; align-items: center; justify-content: center; width: 129px; height: 40px; color: #fff; }
+.logo-svg { flex: none; width: 129px; height: 20px; overflow: visible; }
 .bar-right { position: relative; flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .bar-lang { padding: 0 12px; }
 .btn-glass {

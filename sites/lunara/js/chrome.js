@@ -2,11 +2,8 @@
 // Every mark here (logo, badges) is drawn for this study.
 
 export const logo = `<svg class="logo-svg" viewBox="0 0 129 20" aria-label="Lunara">
-  <g fill="none" stroke="currentColor" stroke-width="1">
-    <path d="M10.5 2.2a8 8 0 1 0 6.6 12.4 6.4 6.4 0 1 1-6.6-12.4z"/>
-    <path d="M2.6 12.6c2.2-1.2 4.2-1.2 6.2 0s4 1.2 6.2 0" stroke-linecap="round"/>
-  </g>
-  <text x="26" y="16" fill="currentColor" font-family="Newsreader, Georgia, serif" font-weight="200" font-size="19" letter-spacing="3.4">LUNARA</text>
+  <path fill="currentColor" transform="translate(0 1) scale(0.9)" d="M13.2 0.3a10 10 0 1 0 9.6 13.2 8.2 8.2 0 1 1-9.6-13.2z"/>
+  <text x="28" y="19.4" fill="currentColor" font-family="Jost, Futura, sans-serif" font-weight="200" font-size="27" textLength="101" lengthAdjust="spacing">LUNARA</text>
 </svg>`;
 
 const roll = (label, tag = 'span', cls = '') => `<span class="roll${cls ? ' ' + cls : ''}"><${tag}>${label}</${tag}><${tag}>${label}</${tag}></span>`;
