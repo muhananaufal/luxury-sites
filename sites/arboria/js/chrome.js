@@ -19,13 +19,14 @@ export const wordmark = (cls = '') => {
 const arrowUpRight = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M3 1h8v8" fill="none" stroke="currentColor"/></svg>';
 const arrowRight = '<svg class="arr" viewBox="0 0 10 13" aria-hidden="true"><path d="M0 6.4h9M5 2l4 4.4L5 10.8" fill="none" stroke="currentColor"/></svg>';
 
-// simple geometric marks standing in for social icons
+// our own simple marks for the social links; drawn to fill the same share of their box as the reference's
+// (tools/shape-compare.mjs compares the ink extents): camera, round badge, chat bubble and note fill it, play pill 70 % high
 const socials = [
-  ['Photos', '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19.6" cy="8.4" r="1.1" fill="currentColor"/></svg>'],
-  ['Community', '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="currentColor"/><path d="M15.2 22v-6.4h2.4l.4-2.6h-2.8v-1.6c0-.8.3-1.3 1.4-1.3H18V7.8a16 16 0 0 0-2-.1c-2.1 0-3.4 1.2-3.4 3.4V13h-2.3v2.6h2.3V22" fill="var(--bg, #2b3530)"/></svg>'],
-  ['Chat', '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4.5a9.5 9.5 0 0 0-8.2 14.3L4.5 23.5l4.8-1.3A9.5 9.5 0 1 0 14 4.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.2c.4-.6 1.2-.5 1.4 0l.7 1.6c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.6.7c.5.2.6 1 0 1.4-1 .8-2.4.9-3.6.2a9.3 9.3 0 0 1-3.8-3.8c-.7-1.2-.6-2.6.2-3.6Z" fill="currentColor"/></svg>'],
-  ['Clips', '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M15.5 4.5v13.2a3.7 3.7 0 1 1-3.2-3.7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 4.5c.4 2.8 2.4 4.6 5.2 4.8" fill="none" stroke="currentColor" stroke-width="2"/></svg>'],
-  ['Films', '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.5" y="7" width="21" height="14" rx="4.5" fill="currentColor"/><path d="M12 11v6l5-3Z" fill="var(--bg, #2b3530)"/></svg>'],
+  ['Photos', '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1.25" y="1.25" width="25.5" height="25.5" rx="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="14" cy="14" r="5.9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="21.4" cy="6.6" r="1.7" fill="currentColor"/></svg>'],
+  ['Community', '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M15.7 28v-9.8h3.3l.5-3.7h-3.8v-2.4c0-1.1.3-1.8 1.9-1.8h2V7a27 27 0 0 0-2.9-.1c-2.9 0-4.8 1.7-4.8 4.9v2.7H8.6v3.7h3.3V28" fill="var(--bg, #2b3530)"/></svg>'],
+  ['Chat', '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1.25A12.75 12.75 0 0 0 3.05 20.5L1.25 26.75l6.45-1.7A12.75 12.75 0 1 0 14 1.25Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M9.4 8.1c.5-.7 1.4-.7 1.8 0l1.1 2.3c.2.4.1.9-.2 1.2l-.8.8c.9 1.8 2.3 3.2 4.1 4.1l.8-.8c.3-.3.8-.4 1.2-.2l2.3 1.1c.7.4.7 1.3 0 1.8-1 .8-2.3 1.2-3.6.8-3.5-1.1-6.4-4-7.5-7.5-.4-1.3 0-2.6.8-3.6Z" fill="currentColor"/></svg>'],
+  ['Clips', '<svg viewBox="0 0 28 28" aria-hidden="true"><path transform="matrix(0.9068 0 0 1 2.19 0)" d="M15.3 0h4.5c.3 3.3 2.5 5.7 6.8 6v4.6c-2.6 0-4.9-.8-6.8-2.2v9.8a9.8 9.8 0 1 1-9.8-9.8h.4v4.7h-.4a5.1 5.1 0 1 0 5.3 5.1Z" fill="currentColor"/></svg>'],
+  ['Films', '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="0" y="4.2" width="28" height="19.6" rx="6" fill="currentColor"/><path d="M11.2 9.8v8.4l7.2-4.2Z" fill="var(--bg, #2b3530)"/></svg>'],
 ];
 const socialList = (cls) => `<ul class="${cls}">${socials.map(([n, s]) => `<li><a href="#" aria-label="${n} (study placeholder)" data-noop>${s}</a></li>`).join('')}</ul>`;
 
@@ -65,7 +66,8 @@ export const header = () => `
 <div class="popup" aria-hidden="true">
   <div class="overlay-black" data-menu-close></div>
   <div class="content-wrapper">
-    <div class="images-wrapper"><div class="images">${popupPages.map(([, , img], i) => `<img src="${photo(img)}" alt="" data-i="${i}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div></div>
+    <!-- one photo, the one of the page you are on, as on the reference -->
+    <div class="images-wrapper"><div class="images"><img class="on" src="${photo((popupPages.find(([, h]) => isActive(h)) || popupPages[0])[2])}" alt=""></div></div>
     <button class="close-desktop" type="button" aria-label="Close menu" data-menu-close><span class="close-wrapper" aria-hidden="true"><span class="line-wrapper"><span class="line line-1"></span></span><span class="line-wrapper"><span class="line line-2"></span></span></span></button>
     <div class="content">
       <p class="subtitle">Discover Pages</p>
@@ -74,7 +76,7 @@ export const header = () => `
         <li class="join" style="--i:9"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
       </ul>
       <div class="contact">
-        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span class="spacer">|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
+        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span class="sep">|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
         <div class="item"><p class="subtitle">Stay Connected</p>${socialList('socials')}</div>
       </div>
       <a class="policies underline-link" href="#" data-noop>Policies and Terms</a>

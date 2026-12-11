@@ -461,3 +461,27 @@ html.is-loading { overflow: hidden; }
   .popup:not(.open):not(.closing) .content-wrapper, .popup:not(.open):not(.closing) .images-wrapper,
   .popup:not(.open):not(.closing) .images, .popup:not(.open):not(.closing) .menu__item, .popup:not(.open):not(.closing) .menu .join { transition: none; }
 }
+@media (min-width: 768px) {
+  /* vertical rhythm of the menu column, from text-compare at 1440x900 and 1440x700 (units follow the height) */
+  .popup .contact .item + .item { margin-top: calc(56.5 * var(--v)); }
+  .popup .policies { margin-top: calc(58.7 * var(--v)); }
+}
+/* desktop menu column, fitted with tools/sweep-fit.mjs over 9 viewports (1024x768 .. 2133x1001): the reference
+   stacks the column from a top padding that mixes width and height units; links never wrap */
+@media (min-width: 768px) {
+  .popup .content { justify-content: flex-start; padding: calc(140.5 * var(--v) - 38.3 * var(--u) - 1.5px) 0 0; }
+  .popup .content > .subtitle { margin: 0; }
+  .popup .menu { margin-top: calc(1 * var(--u) + 62.6 * var(--v)); }
+  .popup .menu__item .button-link { padding: calc(7.35 * var(--u) + 0.1 * var(--v)) 0; }
+  .popup .menu__item .text { white-space: nowrap; }
+  .popup .contact { margin-top: calc(1.4 * var(--u) + 79.8 * var(--v)); }
+}
+@media (min-width: 768px) {
+  .popup .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .popup .contact .subtitle + .row { margin-top: calc(24.6 * var(--v)); }
+  .popup .contact .item + .item { margin-top: calc(54.9 * var(--v)); }
+  .popup .contact .socials { margin-top: calc(23 * var(--v)); }
+  .popup .policies { margin-top: calc(57.4 * var(--v) + 1.9 * var(--u) + 2.5px); }
+}
+@media (min-width: 768px) { .popup .contact .socials { margin-top: calc(23 * var(--v) + 1.2px); } }
+@media (min-width: 768px) { .popup .policies { margin-top: calc(57.4 * var(--v) + 1.9 * var(--u) + 1.3px); } }
