@@ -83,8 +83,8 @@ for (const [w, h] of sizes) {
     // positions are page coordinates, or relative to the `rel` element's box when the spec names one
     const base = (() => {
       if (!rel) return { top: -scrollY, left: -scrollX };
-      const r = document.querySelectorAll(rel)[relNth]; if (!r) return null;
-      const t = r.style.transform; r.style.transform = 'none'; const b = r.getBoundingClientRect(); r.style.transform = t; return b;
+      // read as drawn: the element sits inside rel, so a transform on rel moves both alike and cancels out
+      const r = document.querySelectorAll(rel)[relNth]; return r ? r.getBoundingClientRect() : null;
     })();
     if (!base) return null;
     if (prop.startsWith('text-')) {
@@ -92,7 +92,8 @@ for (const [w, h] of sizes) {
       return { top: r.top - base.top, left: r.left - base.left, width: r.width, height: r.height }[prop.slice(5)];
     }
     if (['top', 'left', 'width', 'height', 'bottom', 'right'].includes(prop)) {
-      // unrounded layout box; a transform would move or scale the rect, so undo it for the read
+      // unrounded layout box; the element's own transform would move or scale the rect, so undo it for the read
+      // (an ancestor's is kept: with rel it cancels out)
       const t = e.style.transform; e.style.transform = 'none';
       const rr = e.getBoundingClientRect(); e.style.transform = t;
       return { width: rr.width, height: rr.height, top: rr.top - base.top, left: rr.left - base.left, bottom: rr.bottom - base.top, right: rr.right - base.left }[prop];
