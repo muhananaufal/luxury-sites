@@ -127,12 +127,26 @@ const drawer = document.querySelector('.drawer');
 const drawerFill = drawer.querySelector('.drawer-fill');
 const drawerName = drawer.querySelector('[data-drawer-name]');
 const scroller = drawer.querySelector('.drawer-content');
+// the slide behind steps aside while the drawer is open; on closing its texts rise back from below their masks
+const root = document.documentElement;
+let backTimer = 0;
+const stepAside = (on) => {
+  clearTimeout(backTimer);
+  if (on) { root.classList.remove('is-drawer-snap', 'is-drawer-back'); root.classList.add('is-drawer-open'); return; }
+  root.classList.add('is-drawer-snap');
+  root.classList.remove('is-drawer-open');
+  void root.offsetWidth;
+  root.classList.replace('is-drawer-snap', 'is-drawer-back');
+  backTimer = setTimeout(() => root.classList.remove('is-drawer-back'), 1700);
+};
 const openDrawer = (on) => {
+  stepAside(on);
   if (on) {
     const tpl = drawer.querySelector(`[data-drawer-item="${current}"]`);
     drawerFill.replaceChildren(tpl.content.cloneNode(true));
     drawerName.textContent = drawerFill.querySelector('h3').textContent;
     scroller.scrollTop = 0;
+    void drawerFill.offsetWidth; // the new photo starts at its zoomed size, so the zoom-out runs
   }
   drawer.classList.toggle('open', on);
   drawer.setAttribute('aria-hidden', String(!on));
