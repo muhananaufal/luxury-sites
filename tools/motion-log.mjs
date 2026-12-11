@@ -5,6 +5,8 @@
 // Usage: node tools/motion-log.mjs <url> [--click <selector>] [--scroll <y>] [--width 1440] [--ms 2500]
 //   no --click: records the arrival of <url> itself (from first paint)
 //   --click:    loads <url>, then clicks and records what follows (same document or the next page)
+//   --click @x,y clicks a point on screen
+//   --pre:      clicks this first and waits (for example open a menu, then record its closing with --click)
 import { chromium } from 'playwright-core';
 
 const args = process.argv.slice(2);
@@ -15,6 +17,7 @@ const width = Number(opt('--width', 1440));
 const ms = Number(opt('--ms', 2500));
 const click = opt('--click', null);
 const scroll = Number(opt('--scroll', 0));
+const pre = opt('--pre', null);
 
 // installed in every document: samples on-screen elements each frame into sessionless window.__motion
 const recorder = (limit) => {
@@ -62,9 +65,11 @@ if (click) {
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
   await page.waitForTimeout(3500);
   if (scroll) { await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll); await page.waitForTimeout(1500); }
+  if (pre) { await page.locator(pre).first().click(); await page.waitForTimeout(2000); }
   await page.addInitScript(recorder, ms);
   await page.evaluate(recorder, ms);
-  await page.locator(click).first().click({ noWaitAfter: true });
+  // '@x,y' clicks a point on screen instead of a selector
+  if (click.startsWith('@')) { const [x, y] = click.slice(1).split(',').map(Number); await page.mouse.click(x, y); } else await page.locator(click).first().click({ noWaitAfter: true });
 } else {
   await page.addInitScript(recorder, ms);
   await page.goto(url, { waitUntil: 'commit', timeout: 90000 });
@@ -88,6 +93,12 @@ for (const r of rows) {
     const t2 = moving.at(-1).t;
     const at = (q) => { const tq = t1 + (t2 - t1) * q; let s = r.samples[0]; for (const smp of r.samples) if (smp.t <= tq) s = smp; return ((val(s) - a) / (b - a)).toFixed(2); };
     out.push({ t1, line: `${String(t1).padStart(5)}→${String(t2).padEnd(5)} ${track.padEnd(2)} ${(+a.toFixed(3))}→${+b.toFixed(3)}  p25/50/75=${at(0.25)}/${at(0.5)}/${at(0.75)}  ${r.k} y${r.y} "${r.text}"` });
+  }
+  // clip-path changes are reported as their first and last value
+  const clips = r.samples.map((smp) => smp.clip);
+  if (new Set(clips).size > 1) {
+    const ch = r.samples.filter((smp, i) => i > 0 && smp.clip !== r.samples[i - 1].clip);
+    out.push({ t1: ch[0].t, line: `${String(ch[0].t - 17).padStart(5)}→${String(ch.at(-1).t).padEnd(5)} clip ${clips[0]} → ${clips.at(-1)}  mid@${ch[Math.floor(ch.length / 2)].t}=${ch[Math.floor(ch.length / 2)].clip}  ${r.k} y${r.y}` });
   }
 }
 out.sort((p, q) => p.t1 - q.t1).forEach((o) => console.log(o.line));

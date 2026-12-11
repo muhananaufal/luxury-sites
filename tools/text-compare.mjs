@@ -90,7 +90,10 @@ async function snapshot(browser, url, width, menu) {
   // the clone's menu button carries aria-expanded; the reference's is found by its MENU label
   const spot = await page.evaluate(() => {
     const btn = document.querySelector('[aria-expanded]');
-    const el = btn || [...document.querySelectorAll('body *')].find((e) => !e.children.length && /^menu$/i.test(e.textContent.trim()) && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().top >= 0);
+    const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < 120; };
+    // the reference's button: its MENU label, or on phones (icon only) the first clickable thing in the top-left corner
+    const el = btn || [...document.querySelectorAll('body *')].find((e) => !e.children.length && /^menu$/i.test(e.textContent.trim()) && visible(e))
+      || [...document.querySelectorAll('body *')].find((e) => getComputedStyle(e).cursor === 'pointer' && visible(e) && e.getBoundingClientRect().left < 100);
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   });
