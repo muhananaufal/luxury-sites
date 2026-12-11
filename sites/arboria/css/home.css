@@ -357,3 +357,10 @@
 /* the counter's dash, drawn at the reference font's measure (glyph-ink: 0.72em rule, 0.79em advance, 1px, its
    bottom 0.24em above the baseline); the stand-in font's em dash is half as long again */
 .innovation .number .dash { display: inline-block; width: 0.72em; height: 1px; margin: 0 0.035em; vertical-align: 0.24em; background: currentColor; }
+/* card blocks from the poster's top, fitted over eight sizes (sweep-fit, rel to the poster) */
+.innovation .image-wrapper { top: calc(192.7 * var(--u)); }
+.innovation .desc-wrapper { top: calc(497.1 * var(--u)); }
+@media (max-width: 767.98px) {
+  .innovation .image-wrapper { top: calc(143 * var(--u)); }
+  .innovation .desc-wrapper { top: calc(345 * var(--u)); }
+}
