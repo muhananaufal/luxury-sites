@@ -44,12 +44,18 @@ const goTo = async (p, y) => {
   await p.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), y);
 };
 
+// box-average downscale: a nearest-pixel pick drops 1px rules (borders, underlines) from the picture
 const shrink = (png) => {
   const W = Math.round(png.width * scale); const H = Math.round(png.height * scale);
   const o = new PNG({ width: W, height: H });
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const si = (Math.floor(y / scale) * png.width + Math.floor(x / scale)) * 4; const di = (y * W + x) * 4;
-    for (let c = 0; c < 4; c++) o.data[di + c] = png.data[si + c];
+    const y0 = Math.floor(y / scale); const y1 = Math.max(y0 + 1, Math.floor((y + 1) / scale));
+    const x0 = Math.floor(x / scale); const x1 = Math.max(x0 + 1, Math.floor((x + 1) / scale));
+    const acc = [0, 0, 0, 0]; let n = 0;
+    for (let yy = y0; yy < Math.min(y1, png.height); yy++) for (let xx = x0; xx < Math.min(x1, png.width); xx++) {
+      const si = (yy * png.width + xx) * 4; for (let c = 0; c < 4; c++) acc[c] += png.data[si + c]; n++;
+    }
+    const di = (y * W + x) * 4; for (let c = 0; c < 4; c++) o.data[di + c] = Math.round(acc[c] / Math.max(1, n));
   }
   return o;
 };
