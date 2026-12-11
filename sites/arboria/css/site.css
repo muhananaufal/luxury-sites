@@ -511,3 +511,8 @@ html.is-loading { overflow: hidden; }
 }
 /* the menu's page links and its Join Us are the light cut */
 .popup .menu__item .button-link, .popup .menu .join a { font-weight: 300; }
+/* desktop label: a 1em block whose line is pulled up 0.05em, centred on the 1em icon (read from the reference at three sizes) */
+@media (min-width: 768px) {
+  .text-label .text { display: block; height: auto; line-height: 1em; }
+  .text-label .text > * { display: block; line-height: 1em; margin-top: -0.05em; }
+}

@@ -364,3 +364,5 @@
   .innovation .image-wrapper { top: calc(143 * var(--u)); }
   .innovation .desc-wrapper { top: calc(345 * var(--u)); }
 }
+/* the floating section label shares the .title name with the card titles but sits in the flow */
+.innovation .text-floating .title { position: static; }

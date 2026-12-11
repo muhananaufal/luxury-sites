@@ -128,6 +128,5 @@ html, body.is-dest { height: 100%; overflow: hidden; }
 .wellness-slideshow .footer { background: none; }
 /* location sits at a height-driven distance from the right edge: fitted on 5 viewports (1100-2133 wide, 700-1080 high), all within 1px */
 @media (min-width: 768px) { .wellness-slideshow .location-wrapper { left: calc(100vw - 556.2 * var(--v) - 62.5 * var(--u)); } }
-/* Explore Destinations sits 0.12em lower than a flex-centred line: baseline measured against the reference at 1440 */
-@media (min-width: 768px) { .wellness-slideshow .explore .text { position: relative; top: 0.122em; } }
 @media (min-width: 768px) { .wellness-slideshow .number { position: relative; top: 1px; } }
+@media (min-width: 768px) { .wellness-slideshow .explore .text { position: relative; top: 0.06em; } }
