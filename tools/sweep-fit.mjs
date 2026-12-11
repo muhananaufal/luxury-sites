@@ -9,6 +9,7 @@
 //           text-top | text-left | text-width | text-height (the box of the element's text, as drawn)
 //           any computed style in px, e.g. fontSize, lineHeight, marginTop, gap
 //     sel may hold two selectors as "a|b" (reference|clone) to share one spec between both sides; --side picks
+//     rel (optional, also "a|b", with relNth): measure positions from this element's top/left instead of the page
 //   --side ref|clone (default ref): which half of "a|b" selectors to use
 //   --diff a.json b.json: compare two saved results (--save out.json) instead of measuring
 //   --split 768: fit sizes below and from this width separately (rules change at a breakpoint; a joint fit is junk)
@@ -75,27 +76,29 @@ for (const [w, h] of sizes) {
   if (open) { await page.locator(open).first().click(); await page.waitForTimeout(2800); }
   await page.mouse.move(w / 2, h - 2);
   await page.waitForTimeout(600);
-  const vals = await page.evaluate((spec) => spec.map(({ sel, nth = 0, prop }) => {
+  const pickSide = (s) => (s && s.includes('|') ? s.split('|')[side === 'ref' ? 0 : 1] : s);
+  const vals = await page.evaluate((spec) => spec.map(({ sel, nth = 0, prop, rel, relNth = 0 }) => {
     const e = document.querySelectorAll(sel)[nth];
     if (!e) return null;
+    // positions are page coordinates, or relative to the `rel` element's box when the spec names one
+    const base = (() => {
+      if (!rel) return { top: -scrollY, left: -scrollX };
+      const r = document.querySelectorAll(rel)[relNth]; if (!r) return null;
+      const t = r.style.transform; r.style.transform = 'none'; const b = r.getBoundingClientRect(); r.style.transform = t; return b;
+    })();
+    if (!base) return null;
     if (prop.startsWith('text-')) {
       const rg = document.createRange(); rg.selectNodeContents(e); const r = rg.getBoundingClientRect();
-      return { top: r.top, left: r.left, width: r.width, height: r.height }[prop.slice(5)];
+      return { top: r.top - base.top, left: r.left - base.left, width: r.width, height: r.height }[prop.slice(5)];
     }
     if (['top', 'left', 'width', 'height', 'bottom', 'right'].includes(prop)) {
-      // layout box without transforms: offset chain for position, offset size for size
-      // unrounded size; a transform would scale the rect, so undo it for the read
+      // unrounded layout box; a transform would move or scale the rect, so undo it for the read
       const t = e.style.transform; e.style.transform = 'none';
       const rr = e.getBoundingClientRect(); e.style.transform = t;
-      if (prop === 'width') return rr.width;
-      if (prop === 'height') return rr.height;
-      let x = 0; let y = 0;
-      for (let a = e; a; a = a.offsetParent) { x += a.offsetLeft; y += a.offsetTop; }
-      if (prop === 'top') return y; if (prop === 'left') return x;
-      if (prop === 'bottom') return y + e.offsetHeight; return x + e.offsetWidth;
+      return { width: rr.width, height: rr.height, top: rr.top - base.top, left: rr.left - base.left, bottom: rr.bottom - base.top, right: rr.right - base.left }[prop];
     }
     return parseFloat(getComputedStyle(e)[prop]);
-  }), spec.map((s) => ({ ...s, sel: s.sel.includes('|') ? s.sel.split('|')[0] : s.sel })).map((s, i) => ({ ...s, sel: (spec[i].sel.includes('|') ? spec[i].sel.split('|')[side === 'ref' ? 0 : 1] : spec[i].sel) })));
+  }), spec.map((s) => ({ ...s, sel: pickSide(s.sel), rel: pickSide(s.rel) })));
   spec.forEach((s, i) => { if (vals[i] !== null && !Number.isNaN(vals[i])) results[s.name].push({ w, h, u: w / 1440, v: h / 812, val: vals[i] }); });
   await page.close();
 }
