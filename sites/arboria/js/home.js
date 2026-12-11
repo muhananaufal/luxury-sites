@@ -120,15 +120,23 @@ if (slider && mobile()) {
   });
 }
 
-/* ---------- nature list: hovering a row wipes its image up over the previous one ---------- */
+/* ---------- nature list: the hovered row's image wipes up over the others and settles from 1.2x ---------- */
+// measured: the clip opens in about 0.7s and the scale settles in about 1.3s, both easing out sharply;
+// nothing is undone on leaving, and each new image simply stacks above the last
 const susImgs = [...document.querySelectorAll('.sustainability-page .image-wrapper .image:not(.image-m)')];
+const quartOut = (k) => 1 - (1 - k) ** 4;
+let susTop = 1;
+let susLast = 0;
+susImgs.forEach((im, i) => { im.style.zIndex = i === 0 ? '1' : '0'; });
 document.querySelectorAll('.buttonlist-directional').forEach((a) => a.addEventListener('mouseenter', () => {
-  const next = susImgs[+a.dataset.i];
-  if (next.classList.contains('is-active')) return;
-  susImgs.forEach((im) => im.classList.remove('was-active'));
-  const cur = susImgs.find((im) => im.classList.contains('is-active'));
-  if (cur) { cur.classList.remove('is-active'); cur.classList.add('was-active'); }
-  next.classList.add('is-active');
+  const i = +a.dataset.i;
+  if (i === susLast || !susImgs[i]) return;
+  susLast = i;
+  const im = susImgs[i];
+  const run = (im.__run = (im.__run || 0) + 1);
+  im.style.zIndex = String(++susTop);
+  tween(700, quartOut, (p) => { if (im.__run === run) im.style.clipPath = `inset(${(1 - p) * 100}% 0 0 0)`; });
+  tween(1300, quartOut, (p) => { if (im.__run === run) im.style.transform = `scale(${1.2 - 0.2 * p})`; });
 }));
 
 /* ---------- the film in a lightbox: opened from the hero (desktop click, phone play button) ---------- */

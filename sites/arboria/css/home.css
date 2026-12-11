@@ -300,3 +300,15 @@ html.is-ready .hero-mask:not([style]) { display: none; }
 .video-player.open { transition: clip-path 1.13s cubic-bezier(0.28, 0.16, 0.38, 0.92); }
 .video-player.open video { transition: transform 1.13s cubic-bezier(0.28, 0.16, 0.38, 0.92); }
 .video-player .controls { margin-right: calc(-16 * var(--u)); }
+/* nature list, read from the reference's computed styles */
+.sustainability-page .image-wrapper .image:not(.image-m) { clip-path: none; transition: none; }
+.buttonlist-directional { transition: color 0.6s var(--hover-ease); }
+.buttonlist-directional::before { transform-origin: top; transition: transform 0.4s var(--hover-ease); }
+.buttonlist-directional .text-wrapper, .buttonlist-directional:hover .text-wrapper { transform: none; transition: none; }
+.buttonlist-directional .number { transition: transform 0.6s var(--hover-ease); }
+.buttonlist-directional:hover .number { transform: translateX(calc(16 * var(--u))); }
+.buttonlist-directional svg, .buttonlist-directional:hover svg { transform: none; transition: none; }
+@media (max-width: 767.98px) { .buttonlist-directional:hover .number { transform: none; } }
+.form-button { transition: background-color 0.3s; }
+.form-button:hover { background-color: rgb(48, 73, 61); }
+.form-button:hover .icon-wrapper svg { transform: none; }

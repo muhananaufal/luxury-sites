@@ -336,3 +336,25 @@ html.is-loading { overflow: hidden; }
 .base-cursor .ic { display: none; width: calc(14 * var(--u)); height: calc(15 * var(--u)); }
 .base-cursor .ic-close { height: calc(14 * var(--u)); }
 .base-cursor[data-mode='play'] .ic-play, .base-cursor[data-mode='close'] .ic-close { display: block; }
+
+/* underlined links as measured: a 1px line under the text grows from the left in 0.8s and leaves to the right */
+.underline-link { position: relative; background: none; }
+.underline-link::before { content: ''; position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.8s var(--hover-ease); pointer-events: none; }
+.underline-link:hover::before { transform: none; transform-origin: left; }
+.underline-link.active::before { transform: none; }
+.underline-link.active:hover::before { transform-origin: left; }
+/* small fades and fills */
+.socmed-list li, .popup .socials li { transition: opacity 0.3s; }
+.socmed-list li:hover, .popup .socials li:hover { opacity: 0.7; }
+.popup-cookies .content { transition: background-color 0.3s; }
+.popup-cookies .content:hover { background-color: rgba(255, 255, 255, 0.4); }
+.popup-cookies .content { transition: transform 1s var(--expo), background-color 0.3s; }
+/* the Okay link keeps its line until the note is hovered, then the line runs out to the left */
+.popup-cookies .okay { position: relative; text-decoration: none; }
+.popup-cookies .okay::before { content: ''; position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 1px; background: currentColor; transform-origin: left; transition: transform 0.8s var(--hover-ease); }
+.popup-cookies .content:hover .okay::before { transform: scaleX(0); }
+/* text buttons: only the line under them fills, the arrow stays still */
+.button-link:hover .icon-wrapper svg { animation: none; }
+.button-link .border-fill { transform-origin: right; transition: transform 0.8s var(--hover-ease); }
+.button-link:hover .border-fill { transform: none; transform-origin: left; }
+.underline-link { transition: none; }

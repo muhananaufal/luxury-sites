@@ -52,10 +52,9 @@ export const header = () => `
   <nav class="nav font-button3">
     <a class="logo" href="${home()}" aria-label="Arboria home">${wordmark()}</a>
     <ul class="menu">
-      ${[pages[1], pages[2], pages[3], pages[4], pages2[0], pages2[1]].map(([t, h]) => `<li><a class="link${isActive(h) ? ' active' : ''}" href="${h}">${roll(t)}</a></li>`).join('')}
+      ${[pages[1], pages[2], pages[3], pages[4], pages2[0], pages2[1]].map(([t, h]) => `<li><a class="link underline-link${isActive(h) ? ' active' : ''}" href="${h}">${t}</a></li>`).join('')}
     </ul>
     <div class="hamburger-wrapper">
-      <a class="join-btn roll-host" href="./index.html#join"><svg class="frame" preserveAspectRatio="none" aria-hidden="true"><rect class="frame-rect" x="0" y="0" width="100%" height="100%" pathLength="100"/></svg>${roll('Join Us')}${arrowRight}</a>
       <div class="hamburger-spacing" role="button" tabindex="0" aria-label="Open menu" data-menu-open>
         <div class="hamburger"><div class="line-h"></div><div class="line-h"></div><div class="line-h"></div></div>
       </div>
@@ -74,10 +73,10 @@ export const header = () => `
         <li class="join"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
       </ul>
       <div class="contact">
-        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a href="mailto:hello@arboria.example">hello@arboria.example</a><span>|</span><a href="tel:+10000000000">+1 000 000 0000</a></div></div>
+        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span>|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
         <div class="item"><p class="subtitle">Stay Connected</p>${socialList('socials')}</div>
       </div>
-      <a class="policies" href="#" data-noop>Policies and Terms</a>
+      <a class="policies underline-link" href="#" data-noop>Policies and Terms</a>
     </div>
   </div>
 </div>`;
