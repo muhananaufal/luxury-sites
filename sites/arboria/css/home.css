@@ -262,3 +262,6 @@ html.is-ready .hero-mask:not([style]) { display: none; }
   .innovation .desc-wrapper { height: 24.5vh; }
   .innovation .title { line-height: calc(22 * var(--u)); }
 }
+.checkbox { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+.checkbox:checked::after { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
+@media (max-width: 767.98px) { .checkbox { width: 14px; height: 14px; } .checkbox:checked::after { width: 8px; height: 8px; } }

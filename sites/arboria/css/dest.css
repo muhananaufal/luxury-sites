@@ -116,3 +116,9 @@ html, body.is-dest { height: 100%; overflow: hidden; }
   .wellness-slideshow .desc-wrapper { height: calc(64 * var(--v)); }
   .wellness-slideshow .center { height: calc(51.3 * var(--v)); }
 }
+
+/* narrower screens (seen from 800 to 1025 wide, not at 1100): the block moves up and the text sits 372 units above the bottom */
+@media (min-width: 768px) and (max-width: 1079.98px) {
+  .wellness-slideshow .content { padding-top: calc(140 * var(--v)); }
+  .wellness-slideshow .footer { bottom: calc(300 * var(--v)); }
+}
