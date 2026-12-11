@@ -11,8 +11,6 @@
 .hero .image { position: absolute; inset: 0; overflow: hidden; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
 .hero .overlay-gradient { position: absolute; left: 0; right: 0; top: 0; height: calc(243 * var(--u)); background: linear-gradient(0deg, transparent, #000); opacity: 0.5; z-index: 2; }
-.hero-mask { position: absolute; inset: 0; background: var(--ink); z-index: 3; }
-html.is-ready .hero-mask:not([style]) { display: none; }
 .hero .text-title { position: absolute; left: 0; right: 0; top: calc(100vh - 270 * var(--u)); height: calc(144 * var(--u)); overflow: hidden; z-index: 4; }
 .hero .text-title-inner { transform: translateY(100%); transition: transform 1.6s var(--expo); }
 .hero.is-in .text-title-inner { transform: none; }
@@ -319,3 +317,18 @@ html.is-ready .hero-mask:not([style]) { display: none; }
 .bullet::before { content: ''; position: absolute; left: 0.0465em; bottom: 0.194em; width: 0.163em; height: 0.163em; border-radius: 50%; background: currentColor; }
 /* the stand-in font's space is 2.3px narrower at 144px (glyph-ink: 34.6 vs 36.9) */
 .textmarquee .text { word-spacing: 0.016em; }
+/* the plain select is drawn by the select itself on the reference (12px padding + 1px border): 45 tall, 2 more than
+   the phone row */
+@media (min-width: 768px) { .form .input-wrapper:has(> select.input) { height: calc(45 * var(--u)); } }
+
+/* hero opening, measured with tools/load-trace.mjs from the start of the preloader's fade (hero.is-in is set then):
+   film 1.15 -> 1 circ.out 4s; title power4.out 1s at 0.79s; rule power4.out 1s at 0.99s; arrow up from 170% expo.out
+   1.61s at 0.99s; bottom lines expo.out 1.6s from 1.13s every 0.15s (delays set in home.js) */
+:root { --ease-expo-out: linear(0, 0.1591 2.5%, 0.2929 5%, 0.4054 7.5%, 0.5 10%, 0.5796 12.5%, 0.6464 15%, 0.7027 17.5%, 0.75 20%, 0.7898 22.5%, 0.8232 25%, 0.8513 27.5%, 0.875 30%, 0.8949 32.5%, 0.9116 35%, 0.9257 37.5%, 0.9375 40%, 0.9474 42.5%, 0.9558 45%, 0.9628 47.5%, 0.9688 50%, 0.9737 52.5%, 0.9779 55%, 0.9814 57.5%, 0.9844 60%, 0.9869 62.5%, 0.989 65%, 0.9907 67.5%, 0.9922 70%, 0.9934 72.5%, 0.9945 75%, 0.9954 77.5%, 0.9961 80%, 0.9967 82.5%, 0.9972 85%, 0.9977 87.5%, 0.998 90%, 0.9984 92.5%, 0.9986 95%, 0.9988 97.5%, 1); }
+.hero-video { transform: scale(1.15); }
+.hero.is-in .hero-video { transform: none; transition: transform 4s var(--ease-circ-out); }
+.hero .text-title-inner { transition: transform 1s var(--ease-p4-out) 0.79s; }
+.hero .text-bottom .border { transition: transform 1s var(--ease-p4-out) 0.99s; }
+.hero .icon-wrapper svg { transform: translateY(170%); transition: transform 1.61s var(--ease-expo-out) 0.99s; }
+.hero.is-in .icon-wrapper svg { transform: none; }
+.hero .text-bottom .line { transition: transform 1.6s var(--ease-expo-out); }

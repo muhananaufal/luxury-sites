@@ -156,8 +156,6 @@ a:hover > .roll > span, .roll-host:hover .roll > span { transform: translateY(-1
 .footer .terms { grid-column: 6 / 10; margin-top: calc(28 * var(--u)); }
 .footer .credit { grid-column: 10 / 13; margin-top: calc(28 * var(--u)); justify-self: end; }
 .footer .border-mobile { display: none; }
-.underline-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--expo); }
-.underline-link:hover, .underline-link.active { background-size: 100% 1px; }
 
 /* ---------- cookie note, preloader, page cover, cursor ---------- */
 .popup-cookies { position: fixed; right: calc(64 * var(--u)); bottom: calc(25.3 * var(--u)); z-index: 30; overflow: hidden; }
@@ -485,3 +483,6 @@ html.is-loading { overflow: hidden; }
 }
 @media (min-width: 768px) { .popup .contact .socials { margin-top: calc(23 * var(--v) + 1.2px); } }
 @media (min-width: 768px) { .popup .policies { margin-top: calc(57.4 * var(--v) + 1.9 * var(--u) + 1.3px); } }
+/* footer page links never wrap: "New Developments" fills its column exactly on the reference at 390px and the
+   stand-in font is a hair wider */
+.footer .menu-page a, .footer .menu-page-2 a { white-space: nowrap; }

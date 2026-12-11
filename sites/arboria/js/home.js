@@ -1,18 +1,16 @@
 // Arboria home: hero reveal, marquees, the pinned innovation cards, story slider and the nature list.
-import { lenis, onTick, ready, setStripes, tween, easeInOut, clamp01, holdCursor, refreshCursor } from './main.js';
+import { lenis, onTick, revealStart, setStripes, tween, clamp01, holdCursor, refreshCursor } from './main.js';
 
 const mobile = () => innerWidth < 768;
 const pageTop = (el) => el.getBoundingClientRect().top + lenis.scroll;
 
-/* ---------- hero: the ink cover fades a quarter second after the preloader, then the title slides up ---------- */
+/* ---------- hero: everything starts with the preloader's fade; delays and eases are in home.css ---------- */
 const hero = document.querySelector('.hero');
-const heroMask = hero.querySelector('.hero-mask');
-ready.then(async () => {
-  await new Promise((r) => setTimeout(r, 250));
-  await tween(350, easeInOut, (p) => { heroMask.style.opacity = String(1 - p); });
-  heroMask.style.display = 'none';
-  setTimeout(() => hero.classList.add('is-in'), 250);
-  hero.querySelectorAll('[data-lines]').forEach((el, i) => { el.style.setProperty('--d', `${0.6 + i * 0.1}s`); el.classList.add('is-in'); });
+revealStart.then(() => {
+  // the bottom lines rise one after another across both blocks: 1.138s, then every 0.15s
+  hero.querySelectorAll('.text-bottom .line').forEach((l, k) => { l.style.transitionDelay = `${1.138 + k * 0.15}s`; });
+  hero.classList.add('is-in');
+  hero.querySelectorAll('[data-lines]').forEach((el) => el.classList.add('is-in'));
 });
 hero.querySelectorAll('[data-lines]').forEach((el) => el.setAttribute('data-manual', ''));
 const video = hero.querySelector('video');

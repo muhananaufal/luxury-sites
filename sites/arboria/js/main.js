@@ -224,6 +224,9 @@ addEventListener('pageshow', (e) => { if (e.persisted) { setStripes(cover, 0); c
 /* ---------- opening: preloader on a fresh visit, the cover opening on arrival from another page ---------- */
 const pre = document.querySelector('.preloader');
 const letters = [...pre.querySelectorAll('.lt')];
+// the hero starts with the preloader's fade (or, arriving from another page, once the cover has opened)
+let markReveal;
+export const revealStart = new Promise((r) => { markReveal = r; });
 const intro = async () => {
   await fontsReady;
   if (root.classList.contains('arrived')) {
@@ -233,6 +236,7 @@ const intro = async () => {
     await wait(450);
     await tween(300, easeInOut, (p) => setStripes(cover, 1 - p, false, 0.004, 0.884));
     setStripes(cover, 0);
+    markReveal();
     return;
   }
   lenis.stop();
@@ -248,7 +252,9 @@ const intro = async () => {
     l.style.transform = `translate(${offs[i][0] * (1 - k)}px, ${offs[i][1] * (1 - k)}px)`;
   }))));
   await at(3774);
-  await tween(970, easeInOut, (k) => { pre.style.opacity = 1 - k; });
+  // the reference fades it with power1.out over 0.98s (tools/load-trace.mjs + fit)
+  markReveal();
+  await tween(980, (k) => 1 - (1 - k) ** 2, (k) => { pre.style.opacity = 1 - k; });
   pre.classList.add('done');
   root.classList.remove('is-loading');
   lenis.start();
