@@ -76,8 +76,8 @@ export const header = () => `
         <li class="join" style="--i:9"><a href="./index.html#join" data-menu-close>Join Us</a>${arrowUpRight}</li>
       </ul>
       <div class="contact">
-        <div class="item"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span class="sep">|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
-        <div class="item"><p class="subtitle">Stay Connected</p>${socialList('socials')}</div>
+        <div class="item" style="--i:10"><p class="subtitle">Contact Us</p><div class="row"><a class="link underline-link" href="mailto:hello@arboria.example">hello@arboria.example</a><span class="sep">|</span><a class="link underline-link" href="tel:+10000000000">+1 000 000 0000</a></div></div>
+        <div class="item" style="--i:11"><p class="subtitle">Stay Connected</p>${socialList('socials')}</div>
       </div>
       <a class="policies underline-link" href="#" data-noop>Policies and Terms</a>
     </div>

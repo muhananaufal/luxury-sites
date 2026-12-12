@@ -662,3 +662,26 @@ html.is-loading { overflow: hidden; }
     height: min(calc(var(--fs) + max(0px, var(--ico) - var(--off))), calc(27px + 0.736vw));
   }
 }
+/* phone menu as the reference moves it (traced at 390 and 600 wide): the sage panel slides in from 105% to the right
+   over 0.8s on the header curve (fit 0.24, 0.42, 0.14, 0.96) and back out the same way, the shade rises to 0.35 with
+   it; the rows, the join button and the two contact blocks start 40px down and clear and rise for 1s (GSAP power3.out,
+   1-(1-t)^4; fitted on two rows to 0.01)
+   from 0.57s, 0.05s apart; closing moves only the panel and the shade; the header keeps its look throughout and its
+   button has no hover there (the reference's hover rules are desktop only) */
+:root { --ease-p3-out: linear(0 0%, 0.0963 2.5%, 0.1855 5%, 0.2679 7.5%, 0.3439 10%, 0.4138 12.5%, 0.478 15%, 0.5367 17.5%, 0.5904 20%, 0.6392 22.5%, 0.6836 25%, 0.7237 27.5%, 0.7599 30%, 0.7924 32.5%, 0.8215 35%, 0.8474 37.5%, 0.8704 40%, 0.8907 42.5%, 0.9085 45%, 0.924 47.5%, 0.9375 50%, 0.9491 52.5%, 0.959 55%, 0.9674 57.5%, 0.9744 60%, 0.9802 62.5%, 0.985 65%, 0.9888 67.5%, 0.9919 70%, 0.9943 72.5%, 0.9961 75%, 0.9974 77.5%, 0.9984 80%, 0.9991 82.5%, 0.9995 85%, 0.9998 87.5%, 0.9999 90%, 1 92.5%, 1 95%, 1 97.5%, 1 100%); }
+@media (max-width: 767.98px) {
+  .hamburger-spacing:hover .line-h { transform: none; }
+  .popup .overlay-black { display: block; opacity: 0; transition: opacity 0.8s var(--hover-ease); }
+  .popup.open .overlay-black { opacity: 0.35; }
+  .popup .content-wrapper { clip-path: none; transform: translateX(105%); transition: transform 0.8s var(--hover-ease); }
+  .popup.open .content-wrapper { transform: none; transition-delay: 0s; }
+  .popup .content > * { opacity: 1; transform: none; transition: none; }
+  .popup .menu__item, .popup .menu .join, .popup .contact .item { opacity: 0; transform: translateY(40px); transition: transform 1s var(--ease-p3-out), opacity 1s var(--ease-p3-out); }
+  .popup.open .menu__item, .popup.open .menu .join, .popup.open .contact .item { opacity: 1; transform: none; transition-delay: calc(0.57s + var(--i, 0) * 0.05s); }
+  .popup.closing .menu__item, .popup.closing .menu .join, .popup.closing .contact .item { opacity: 1; transform: none; transition: none; }
+  .popup:not(.open):not(.closing) .menu__item, .popup:not(.open):not(.closing) .menu .join, .popup:not(.open):not(.closing) .contact .item { transition: none; }
+  html.menu-open .site-header:not(.active) .nav { background: transparent; color: #fff; }
+  html.menu-open .site-header.active .nav { background: var(--sage); color: var(--ink); }
+  html.menu-open .site-header:not(.active) .hamburger .line-h { transform: none; background: #fff; }
+  html.menu-open .site-header.active .hamburger .line-h { transform: none; background: var(--ink); }
+}
