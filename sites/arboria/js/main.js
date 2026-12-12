@@ -313,5 +313,6 @@ const intro = async () => {
 export const ready = intro().then(() => {
   root.classList.add('is-ready');
   startReveals();
-  setTimeout(() => cookies.classList.add('show'), 1200);
+  // the reference starts the note 1.3s after the preloader begins to fade, i.e. 0.3s after the fade ends (load-trace)
+  setTimeout(() => cookies.classList.add('show'), 300);
 });

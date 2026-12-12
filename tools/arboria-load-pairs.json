@@ -48,5 +48,25 @@
         "clone": ".hero .text-scroll .line"
       }
     ]
+  },
+  {
+    "name": "cookie note",
+    "anchor": {
+      "orig": ".preloader",
+      "clone": ".preloader",
+      "prop": "opacity"
+    },
+    "watch": [
+      {
+        "key": "preloader",
+        "orig": ".preloader",
+        "clone": ".preloader"
+      },
+      {
+        "key": "cookie",
+        "orig": ".popup-cookies > *",
+        "clone": ".popup-cookies .content"
+      }
+    ]
   }
 ]

@@ -123,7 +123,7 @@ html, body.is-dest { height: 100%; overflow: hidden; }
   .drawer-header { height: calc(56 * var(--u) + 1.3px); padding: 0 calc(20 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); }
   .drawer-header .destinations { display: none; }
   .drawer-header .name { position: static; transform: none; }
-  .close-button { gap: calc(8 * var(--u)); padding: calc(7 * var(--u)) calc(8 * var(--u)); margin-right: calc(-8 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); }
+  .close-button { gap: calc(8 * var(--u)); padding: calc(6 * var(--u)) calc(14 * var(--u)); margin-right: calc(-14 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); }
   .close-button svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
   .drawer-body { width: auto; padding: calc(96 * var(--u)) calc(48 * var(--u)) calc(76 * var(--u)); }
   .drawer-description { gap: calc(16 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(64 / 3 * var(--u)); }
