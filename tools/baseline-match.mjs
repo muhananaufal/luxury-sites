@@ -43,7 +43,8 @@ const probe = ([sel, text, within]) => {
   if (!el) return null;
   const m = document.createElement('span');
   m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-  el.appendChild(m);
+  // at the start of the text: appended after a line that fills its box, the marker wraps and reads the next row
+  el.insertBefore(m, el.firstChild);
   const baseline = m.getBoundingClientRect().top;
   // "within": measure against that ancestor instead (inside a scrolled overlay the page position is not stable)
   const box = (within && el.closest(within)) || el.closest('section, footer, header, form, .popup') || document.body;
