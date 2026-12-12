@@ -378,3 +378,14 @@
 .hero .hero-mask { position: absolute; inset: 0; z-index: 1; background: var(--ink); -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); pointer-events: none; }
 /* card titles are a fixed 44-unit box on the reference, whatever their line count */
 .innovation .poster .title { height: calc(44 * var(--u)); }
+/* field heights as the reference draws them: 12u padding twice + the content + a 1px rule. Plain fields and the
+   country select hold a 1.25 line (20u desktop); the phone row holds the select's own box, whose height is the
+   font's ascent and descent rounded apart (fitted over nine widths: ceil(0.918 fs) + round(0.2175 fs)) */
+@media (min-width: 768px) {
+  .form .input, .form .input-wrapper:has(> select.input) { height: calc(44 * var(--u) + 1px); }
+}
+.form .input-wrapper:not(:has(> select.input)) {
+  --fs: calc(16 * var(--u));
+  height: calc(24 * var(--u) + 1px + round(up, 0.918 * var(--fs), 1px) + round(0.2175 * var(--fs), 1px));
+}
+@media (max-width: 767.98px) { .form .input-wrapper:not(:has(> select.input)) { --fs: calc(13 * var(--u)); } }
