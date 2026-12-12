@@ -127,6 +127,21 @@ document.querySelectorAll('.buttonlist-directional').forEach((a) => a.addEventLi
   tween(1300, quartOut, (p) => { if (im.__run === run) im.style.transform = `scale(${1.2 - 0.2 * p})`; });
 }));
 
+/* ---------- nature images settle from 1.2x while the list scrolls in ---------- */
+// measured on the reference (1440 and 390): the pictures' scale runs 1.2 -> 1 linearly from the list's top at the
+// viewport bottom to the list's bottom at the viewport bottom (at 1440 the list sits beside the image, on phones below it)
+const susList = document.querySelector('.sustainability-page .buttons-section');
+const susPics = [...document.querySelectorAll('.sustainability-page .image-wrapper img')];
+let susP = -1;
+onTick(() => {
+  const r = susList.getBoundingClientRect();
+  const p = clamp01((innerHeight - r.top) / r.height);
+  if (p === susP) return;
+  susP = p;
+  const sc = `scale(${(1.2 - 0.2 * p).toFixed(4)})`;
+  susPics.forEach((im) => { im.style.transform = sc; });
+});
+
 /* ---------- the film in a lightbox: opened from the hero (desktop click, phone play button) ---------- */
 // measured: the dark layer is revealed upward by its clip in about 1.2s while the film settles from 1.184x,
 // and it closes by collapsing upward; a click anywhere on it or Escape closes it
