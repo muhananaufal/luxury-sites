@@ -153,12 +153,13 @@ onTick(() => plx.forEach((q) => {
 }));
 
 /* ---------- header: hides going down, returns going up; sage once past the first screen ---------- */
+// measured on the reference (1px steps, six viewports): hidden on any step down past 130px, back on any step up,
+// sage once the scroll passes the viewport height less 300px (no band either way)
 const head = document.querySelector('.site-header');
 let lastY = 0;
 lenis.on('scroll', ({ scroll }) => {
-  const down = scroll > lastY;
-  if (Math.abs(scroll - lastY) > 2) head.classList.toggle('hide', down && scroll > 80 && !root.classList.contains('menu-open'));
-  head.classList.toggle('active', scroll > innerHeight * 0.85);
+  if (scroll !== lastY) head.classList.toggle('hide', scroll > lastY && scroll > 130 && !root.classList.contains('menu-open'));
+  head.classList.toggle('active', scroll > innerHeight - 300);
   lastY = scroll;
 });
 

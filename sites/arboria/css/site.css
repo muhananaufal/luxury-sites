@@ -260,7 +260,11 @@ html.arrived .preloader, .preloader.done { display: none; }
 }
 
 /* header after the first screen: sage bar with ink text */
-.site-header .nav { transition: transform 0.8s var(--expo), background-color 0.6s var(--ease), color 0.6s var(--ease); }
+/* measured on the reference: the bar slides on 0.8s, and once it turns sage it also tightens (its height is auto) (padding 33u -> 8u,
+   40u -> 18u on phones) together with its colours, 0.6s after a 0.1s pause, all on the site's hover curve */
+.site-header .nav { transition: transform 0.8s var(--hover-ease), background-color 0.6s var(--hover-ease) 0.1s, color 0.6s var(--hover-ease) 0.1s, padding 0.6s var(--hover-ease) 0.1s; }
+.site-header.active .nav { padding-top: calc(8 * var(--u)); padding-bottom: calc(8 * var(--u)); }
+@media (max-width: 767.98px) { .site-header.active .nav { padding-top: calc(18 * var(--u)); padding-bottom: calc(18 * var(--u)); } }
 .site-header.hide .nav { transform: translateY(-120%); }
 .site-header.active .nav { background: var(--sage); color: var(--ink); }
 .site-header.active .join-btn { color: var(--ink); }
@@ -569,7 +573,8 @@ html.is-loading { overflow: hidden; }
   .footer .socmed-list li:nth-child(2), .footer .socmed-list li:nth-child(3) { width: min(var(--ico), 24px); }
 }
 /* desktop header bar: as tall as its padding and tallest item (the logo on small screens, Join Us on wide ones) */
-@media (min-width: 768px) { .nav { height: auto; } }
+/* the bar takes its height from its padding, so the sage state can tighten it (desktop and phones) */
+.nav { height: auto; }
 /* header links: the reference centres a 1em line box and Chrome rounds each font's ascent and descent to whole
    pixels before placing the baseline (Basis 0.96/0.218 em, our Hanken 1.0/0.303 em, read from canvas). The same
    rounding, done here, puts our baseline exactly on the reference's, so both snap to the same pixel row */
