@@ -65,6 +65,7 @@
 .innovation .title-wrapper { position: absolute; left: 50%; top: calc(107 * var(--u)); width: calc(272 * var(--u)); height: calc(44 * var(--u)); transform: translateX(-50%); text-align: center; }
 .innovation .title, .innovation .desc { position: absolute; left: 0; right: 0; top: 0; }
 .innovation .image-wrapper { position: absolute; left: calc(32 * var(--u)); top: calc(192 * var(--u)); width: calc(408 * var(--u)); height: calc(263 * var(--u)); overflow: hidden; }
+.innovation .image-inner { position: absolute; inset: 0; }
 .innovation .image-center { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); }
 .innovation .image-center-0 { clip-path: inset(0); }
 .innovation .desc-wrapper { position: absolute; left: 50%; top: calc(496 * var(--u)); width: calc(346 * var(--u)); height: calc(120 * var(--u)); transform: translateX(-50%); text-align: center; overflow: hidden; }

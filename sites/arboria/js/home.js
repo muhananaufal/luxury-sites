@@ -37,23 +37,29 @@ onTick((t) => {
   });
 });
 
-/* ---------- innovation: pinned for 3600px, one card every 864px ---------- */
+/* ---------- innovation: pinned for four viewport heights ---------- */
+// every range below was fitted on the reference at 1440x900, 1920x1080 and 390x844 (tools/scrub-map.mjs and a fine
+// sweep of the pin), in viewport heights from the pin's start; all of it is linear in the scroll
 const spacer = document.querySelector('.pin-spacer');
 const sec = spacer.querySelector('.innovation');
 const bgs = [...sec.querySelectorAll('.bg .image')];
 const centers = [...sec.querySelectorAll('.image-center')];
+const inner = sec.querySelector('.image-inner');
 const titles = [...sec.querySelectorAll('.poster .title')];
 const descs = [...sec.querySelectorAll('.poster .desc')];
 const counter = sec.querySelector('.current__inner');
 const poster = sec.querySelector('.poster');
 [...titles, ...descs].forEach((el) => el.setAttribute('data-manual', ''));
-const STEP = () => innerHeight * 0.96;
+const CARD = { start: 0.0165, step: 0.961 }; // each later card is uncovered over one step
+const BG = { start: 0.407, step: 0.7665, len: 1.316 }; // each later background settles 1.1 -> 1
+const TEXT = { step: 0.96, band: 0.03 }; // the text swaps half a card in, 0.03 later going down and earlier going up
 const posterIn = (on) => {
   poster.style.transition = 'transform 1.4s cubic-bezier(0.19, 1, 0.22, 1)';
   poster.style.transform = on ? 'none' : `translateY(${innerHeight * 1.91}px)`;
 };
 poster.style.transform = `translateY(${innerHeight * 1.91}px)`;
 let posterShown = false;
+let active = 0;
 const textState = [];
 const showCard = (k, on) => {
   if (textState[k] === on) return;
@@ -63,31 +69,40 @@ const showCard = (k, on) => {
     else if (el.classList.contains('is-in')) { el.classList.add('is-out'); el.classList.remove('is-in'); }
   });
 };
+// the first card's text is in place from the start (on the reference it never rises); its lines do not exist yet
+// (they are split once the fonts load), so it simply starts shown
+showCard(0, true);
 onTick(() => {
   const top = pageTop(spacer);
   const s = lenis.scroll;
-  const rel = s - top;
-  const secTop = top - s;
-  const want = secTop < innerHeight * 0.5;
+  const H = innerHeight;
+  const x = (s - top) / H; // viewport heights past the pin's start
+  const want = top - s < H * 0.5;
   if (want !== posterShown) { posterShown = want; posterIn(want); }
-  if (secTop > innerHeight || rel > spacer.offsetHeight) return;
+  if (x < -1.05 || x > 5.05) return;
 
-  // cards: each later image is uncovered by thirty bands filling from their own bottom
+  // cards: each later image is uncovered by thirty bands filling from their own bottom, the small one by a clip
   for (let k = 1; k < 5; k++) {
-    const p = clamp01((rel - (k - 1) * STEP()) / STEP());
+    const p = clamp01((x - CARD.start - (k - 1) * CARD.step) / CARD.step);
     if (mobile()) bgs[k].style.clipPath = `inset(${(100 * (1 - p)).toFixed(2)}% 0 0 0)`;
     else setStripes(bgs[k], p);
     centers[k].style.clipPath = `inset(${(100 * (1 - p)).toFixed(2)}% 0 0 0)`;
   }
-  // background settles from 1.1 to 1 starting just before the middle of its card
+  // the first background rises into place over the screen before the pin and keeps its 1.1; the others settle
+  // to 1 one after another; the last drifts down over the screen after the pin
   bgs.forEach((b, k) => {
-    const p0 = (k - 1 + 0.43) * STEP();
-    const q = k === 0 ? clamp01(rel / (STEP() * 0.6)) : clamp01((rel - p0) / (STEP() * 1.35));
-    const par = k === 4 && rel > innerHeight * 4 ? (rel - innerHeight * 4) * 0.3 : 0;
-    b.style.transform = `translate3d(0, ${par}px, 0) scale(${1.1 - 0.1 * q})`;
+    const q = k === 0 ? 0 : clamp01((x - BG.start - (k - 1) * BG.step) / BG.len);
+    let y = 0;
+    if (k === 0) y = -0.3 * H * clamp01(-x);
+    if (k === 4) y = 0.3 * H * clamp01(x - 4);
+    b.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${(1.1 - 0.1 * q).toFixed(4)})`;
   });
-  // text: halfway through each card's reveal the old title and text rise out while the new ones rise in
-  const active = Math.max(0, Math.min(4, Math.floor(rel / STEP() + 0.5)));
+  // the small picture grows 1 -> 1.1 over the whole pin
+  inner.style.transform = `scale(${(1 + 0.1 * clamp01((x - 0.022) / 4.002)).toFixed(4)})`;
+  // text and counter: the card in view, with a small band either side so a pause on the edge does not flicker
+  const mid = (k) => (k - 0.5) * TEXT.step;
+  while (active < 4 && x > mid(active + 1) + TEXT.band) active++;
+  while (active > 0 && x < mid(active) - TEXT.band) active--;
   for (let k = 0; k < 5; k++) showCard(k, k === active);
   // one step is one digit row; the rows are 14u tall on desktop and 12u on phones, so step by the share of the column
   counter.style.transform = `translateY(${(-100 / counter.children.length) * active}%)`;
