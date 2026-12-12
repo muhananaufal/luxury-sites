@@ -185,10 +185,9 @@ const closeFilm = () => {
   setTimeout(() => { if (filmOpen) return; player.classList.remove('open', 'closing'); film.pause(); refreshCursor(); }, 1250);
 };
 hero.dataset.cursor = 'play';
-// phones open it only from the round play button, as the reference does
+// a click or tap anywhere on the hero opens it, on phones too (tap-mapped on the reference: film, title, bottom row)
 hero.addEventListener('click', (e) => {
   if (e.target.closest('a, button:not([data-play])')) return;
-  if (innerWidth < 768 && !e.target.closest('[data-play]')) return;
   openFilm();
 });
 player.addEventListener('click', (e) => { if (!e.target.closest('.controls')) closeFilm(); });
