@@ -564,3 +564,29 @@ html.is-loading { overflow: hidden; }
   .footer .socmed-list li { width: min(var(--ico), 28px); height: min(calc(24 * var(--u) + 2px), calc(27px + 0.736vw)); line-height: 1; }
   .footer .socmed-list li:nth-child(2), .footer .socmed-list li:nth-child(3) { width: min(var(--ico), 24px); }
 }
+/* desktop header bar: as tall as its padding and tallest item (the logo on small screens, Join Us on wide ones) */
+@media (min-width: 768px) { .nav { height: auto; } }
+/* header links: the reference centres a 1em line box and Chrome rounds each font's ascent and descent to whole
+   pixels before placing the baseline (Basis 0.96/0.218 em, our Hanken 1.0/0.303 em, read from canvas). The same
+   rounding, done here, puts our baseline exactly on the reference's, so both snap to the same pixel row */
+@media (min-width: 768px) {
+  .nav .menu {
+    --fs: calc(16 * var(--u));
+    --aB: round(0.96 * var(--fs), 1px); --dB: round(0.218 * var(--fs), 1px);
+    --aH: round(1 * var(--fs), 1px); --dH: round(0.303 * var(--fs), 1px);
+    top: calc(50% - var(--fs) / 2 - 1px
+      + round(down, (var(--fs) - var(--aB) - var(--dB)) / 2, 1px) + var(--aB)
+      - round(down, (var(--fs) - var(--aH) - var(--dH)) / 2, 1px) - var(--aH));
+  }
+}
+/* Join Us: the same whole-pixel ascent/descent rounding, on its 0.8em line, sets the label on the reference baseline */
+@media (min-width: 768px) {
+  .join-btn > span {
+    --fs: calc(16 * var(--u)); --lh: calc(0.8 * var(--fs));
+    --aB: round(0.96 * var(--fs), 1px); --dB: round(0.218 * var(--fs), 1px);
+    --aH: round(1 * var(--fs), 1px); --dH: round(0.303 * var(--fs), 1px);
+    position: relative;
+    top: calc(round(down, (var(--lh) - var(--aB) - var(--dB)) / 2, 1px) + var(--aB)
+      - round(down, (var(--lh) - var(--aH) - var(--dH)) / 2, 1px) - var(--aH));
+  }
+}
