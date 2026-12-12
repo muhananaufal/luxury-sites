@@ -609,3 +609,12 @@ html.is-loading { overflow: hidden; }
 }
 .text-label .icon svg { position: absolute; left: 0; top: max(0px, var(--off) - var(--svg)); height: var(--svg); }
 @media (max-width: 767.98px) { .text-label .icon { --fs: calc(16 * var(--u)); height: calc(var(--fs) + max(0px, var(--svg) - var(--off))); } }
+/* phone footer logo block: on the reference the logo is an inline svg with 80u under it, on the baseline of a 13u
+   line (1.25 tall), so the block ends at that line's rounded descent: 36.67u + 80u + (lh - baseline offset) */
+@media (max-width: 767.98px) {
+  .footer .left {
+    --fs: calc(13 * var(--u)); --lh: calc(1.25 * var(--fs));
+    height: calc(116.67 * var(--u) + var(--lh)
+      - round(down, (var(--lh) - round(0.96 * var(--fs), 1px) - round(0.218 * var(--fs), 1px)) / 2, 1px) - round(0.96 * var(--fs), 1px));
+  }
+}
