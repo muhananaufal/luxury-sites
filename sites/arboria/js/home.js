@@ -15,6 +15,12 @@ revealStart.then(() => {
 hero.querySelectorAll('[data-lines]').forEach((el) => el.setAttribute('data-manual', ''));
 const video = hero.querySelector('video');
 video.play?.().catch(() => {});
+// the film sinks at 0.55 of the scroll while the hero leaves (reference: 0 -> 0.55 of the hero's height, then held);
+// on the separate translate property so the arrival's transform transition does not drag it
+onTick(() => {
+  const y = 0.55 * Math.min(Math.max(lenis.scroll, 0), hero.offsetHeight);
+  video.style.translate = `0 ${y.toFixed(2)}px`;
+});
 
 /* ---------- marquees: a steady drift to the left, nudged by scroll speed ---------- */
 const marquees = [...document.querySelectorAll('[data-marquee]')].map((m) => {
