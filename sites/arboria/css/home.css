@@ -258,7 +258,7 @@
   /* the phone poster grows with the viewport height: 70% of it, text box about a quarter */
   .innovation .poster { height: 70vh; margin-top: -35vh; }
   .innovation .desc-wrapper { height: 24.5vh; }
-  .innovation .title { line-height: calc(22 * var(--u)); }
+  .innovation .title { line-height: calc(18 * 24 / 28 * var(--u)); }
 }
 .checkbox { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .checkbox:checked::after { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
@@ -376,3 +376,5 @@
 }
 /* ink bands that close over the film as the hero scrolls away (drawn by home.js); under the header shade and the type */
 .hero .hero-mask { position: absolute; inset: 0; z-index: 1; background: var(--ink); -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); pointer-events: none; }
+/* card titles are a fixed 44-unit box on the reference, whatever their line count */
+.innovation .poster .title { height: calc(44 * var(--u)); }
