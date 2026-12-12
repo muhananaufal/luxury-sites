@@ -82,10 +82,13 @@ onTick(() => {
   const top = pageTop(spacer);
   const s = lenis.scroll;
   const H = innerHeight;
-  const x = (s - top) / H; // viewport heights past the pin's start
+  // under 800px tall the section is taller than the screen and pins with its middle on the screen's middle, d later
+  const secH = sec.offsetHeight;
+  const d = Math.max(0, (secH - H) / 2);
+  const x = (s - top - d) / H; // viewport heights past the pin's start
   const want = top - s < H * 0.5;
   if (want !== posterShown) { posterShown = want; posterIn(want); }
-  if (x < -1.05 || x > 5.05) return;
+  if (x < -1.1 - d / H || x > 5.1 + d / H) return;
 
   // cards: each later image is uncovered by thirty bands filling from their own bottom, the small one by a clip
   for (let k = 1; k < 5; k++) {
@@ -94,13 +97,13 @@ onTick(() => {
     else setStripes(bgs[k], p);
     centers[k].style.clipPath = `inset(${(100 * (1 - p)).toFixed(2)}% 0 0 0)`;
   }
-  // the first background rises into place over the screen before the pin and keeps its 1.1; the others settle
-  // to 1 one after another; the last drifts down over the screen after the pin
+  // the first background rises 0.3 of the section into place while the section comes up the screen, keeping its
+  // 1.1; the others settle to 1 one after another; the last drifts down once the section moves on
   bgs.forEach((b, k) => {
     const q = k === 0 ? 0 : clamp01((x - BG.start - (k - 1) * BG.step) / BG.len);
     let y = 0;
-    if (k === 0) y = -0.3 * H * clamp01(-x);
-    if (k === 4) y = 0.3 * H * clamp01(x - 4);
+    if (k === 0) y = -0.3 * secH * clamp01((-x * H) / (H + d));
+    if (k === 4) y = 0.3 * secH * clamp01(x - 4 - d / H);
     b.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${(1.1 - 0.1 * q).toFixed(4)})`;
   });
   // the small picture grows 1 -> 1.1 over the whole pin

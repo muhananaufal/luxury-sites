@@ -258,7 +258,7 @@
 @media (max-width: 767.98px) {
   .intro .wellness-details { margin-bottom: calc(64 * var(--u)); }
   /* the phone poster grows with the viewport height: 70% of it, text box about a quarter */
-  .innovation .poster { height: 70vh; margin-top: -35vh; }
+  .innovation .poster { height: max(70vh, 560px); margin-top: min(-35vh, -280px); }
   .innovation .desc-wrapper { height: 24.5vh; }
   .innovation .title { line-height: calc(18 * 0.857141 * var(--u)); }
 }
@@ -268,6 +268,9 @@
 
 /* the reference keeps the pinned section at least 800px tall; the run after it stays 4 viewports */
 .innovation { min-height: 800px; }
+/* on screens under 800px tall the 800px section is pinned with its middle on the screen's middle (reference: top -50
+   at 700 high, -40 at 720, -100 at 600) */
+.innovation { top: min(0px, calc((100vh - 800px) / 2)); }
 .pin-spacer { height: calc(max(100vh, 800px) + 400vh); }
 
 /* ---------- film lightbox, sizes measured at 1440x900 and 390x844 ---------- */
