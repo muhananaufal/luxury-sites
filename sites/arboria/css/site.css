@@ -638,3 +638,20 @@ html.is-loading { overflow: hidden; }
   }
 }
 .story-page .font-body2, .half-grid .font-body2, .form-content .desc, .form-button > span:first-child { position: relative; top: var(--bl); }
+/* desktop footer icon rows: the svg sits on the baseline of a 1em line (16u, Basis rounding), so the row is 1em plus
+   the svg's overhang above the baseline offset, capped at 28px + 2.5u like the icon (matches 1024 to 2560) */
+@media (min-width: 768px) {
+  .footer .socmed-list li {
+    --fs: calc(16 * var(--u)); --svg: min(calc(28 * var(--u)), calc(28px + 2.5 * var(--u)));
+    --off: calc(round(down, (var(--fs) - round(0.96 * var(--fs), 1px) - round(0.218 * var(--fs), 1px)) / 2, 1px) + round(0.96 * var(--fs), 1px));
+    height: min(calc(var(--fs) + max(0px, var(--svg) - var(--off))), calc(28px + 2.5 * var(--u)));
+  }
+}
+/* phone footer icon rows: same baseline model as desktop on a 14u line, capped like the icon */
+@media (max-width: 767.98px) {
+  .footer .socmed-list li {
+    --fs: calc(14 * var(--u));
+    --off: calc(round(down, (var(--fs) - round(0.96 * var(--fs), 1px) - round(0.218 * var(--fs), 1px)) / 2, 1px) + round(0.96 * var(--fs), 1px));
+    height: min(calc(var(--fs) + max(0px, var(--ico) - var(--off))), calc(27px + 0.736vw));
+  }
+}

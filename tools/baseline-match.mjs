@@ -27,9 +27,11 @@ const pairs = JSON.parse(readFileSync(pairsFile, 'utf8'));
 const probe = ([sel, text]) => {
   const owns = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
   let el = null;
-  for (const host of document.querySelectorAll(sel)) {
+  // hidden copies (a desktop block kept for phones, say) have no layout and would read a bogus baseline
+  const shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  for (const host of [...document.querySelectorAll(sel)].filter(shown)) {
     const leaves = [host, ...host.querySelectorAll('*')].filter(owns);
-    el = text ? leaves.find((e) => e.textContent.trim() === text) : leaves[0];
+    el = (text ? leaves.filter((e) => e.textContent.trim() === text) : leaves).find(shown);
     if (el) break;
   }
   if (!el) return null;
