@@ -38,14 +38,16 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .font-heading1 { font-size: calc(144 * var(--u)); line-height: calc(144 * var(--u)); letter-spacing: -0.02em; font-weight: 300; }
 .font-heading3 { font-size: calc(40 * var(--u)); line-height: calc(40 * var(--u)); font-weight: 300; }
 .font-subheading1 { font-size: calc(30 * var(--u)); line-height: calc(30 * var(--u)); font-weight: 300; }
-.font-subheading2 { font-size: calc(28 * var(--u)); line-height: calc(24 * var(--u)); font-weight: 300; }
+.font-subheading2 { font-size: calc(28 * var(--u)); line-height: calc(28 * 0.857141 * var(--u)); font-weight: 300; }
 .font-subheading3 { font-size: calc(26 * var(--u)); line-height: calc(26 * var(--u)); }
 .font-body1 { font-size: calc(20 * var(--u)); line-height: calc(20 * var(--u)); }
-.font-body2 { font-size: calc(18 * var(--u)); line-height: calc(24 * var(--u)); }
-.font-body3 { font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); }
+/* the reference writes this line as 1.33333 of the size (31.9999px at 24px), a hair under 4/3: it decides which
+   whole pixel the baseline rounds to, so it is kept */
+.font-body2 { font-size: calc(18 * var(--u)); line-height: calc(18 * 1.33333 * var(--u)); }
+.font-body3 { font-size: calc(16 * var(--u)); line-height: calc(16 * 1.250004 * var(--u)); }
 .font-caption1 { font-size: calc(14 * var(--u)); line-height: calc(14 * var(--u)); }
 .font-button1 { font-size: calc(20 * var(--u)); line-height: calc(20 * var(--u)); }
-.font-button2 { font-size: calc(18 * var(--u)); line-height: calc(24 * var(--u)); }
+.font-button2 { font-size: calc(18 * var(--u)); line-height: calc(18 * 1.33333 * var(--u)); }
 .font-button3 { font-size: calc(16 * var(--u)); line-height: calc(12.8 * var(--u)); }
 .highlight { color: var(--accent); }
 .spacer { display: inline-block; }
@@ -184,14 +186,14 @@ html.arrived .preloader, .preloader.done { display: none; }
   .font-heading1 { font-size: 100px; line-height: 100px; }
   .font-heading3 { font-size: calc(24 * var(--u)); line-height: calc(24 * var(--u)); }
   .font-subheading1 { font-size: calc(20 * var(--u)); line-height: calc(20 * var(--u)); }
-  .font-subheading2 { font-size: calc(18 * var(--u)); line-height: calc(15.43 * var(--u)); }
+  .font-subheading2 { font-size: calc(18 * var(--u)); line-height: calc(18 * 0.857141 * var(--u)); }
   .font-subheading3 { font-size: calc(18 * var(--u)); line-height: calc(18 * var(--u)); }
   .font-body1 { font-size: calc(16 * var(--u)); line-height: calc(16 * var(--u)); }
-  .font-body2 { font-size: calc(16 * var(--u)); line-height: calc(21.33 * var(--u)); }
-  .font-body3 { font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); }
+  .font-body2 { font-size: calc(16 * var(--u)); line-height: calc(16 * 1.33333 * var(--u)); }
+  .font-body3 { font-size: calc(16 * var(--u)); line-height: calc(16 * 1.250004 * var(--u)); }
   .font-caption1 { font-size: calc(12 * var(--u)); line-height: calc(12 * var(--u)); }
   .font-button1 { font-size: calc(18 * var(--u)); line-height: calc(18 * var(--u)); }
-  .font-button2 { font-size: calc(16 * var(--u)); line-height: calc(21.33 * var(--u)); }
+  .font-button2 { font-size: calc(16 * var(--u)); line-height: calc(16 * 1.33333 * var(--u)); }
   .font-button3 { font-size: calc(14 * var(--u)); line-height: calc(11.2 * var(--u)); }
   .button-link { padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u)) 0; }
   .text-label { gap: calc(20 * var(--u)); }
@@ -618,3 +620,21 @@ html.is-loading { overflow: hidden; }
       - round(down, (var(--lh) - round(0.96 * var(--fs), 1px) - round(0.218 * var(--fs), 1px)) / 2, 1px) - round(0.96 * var(--fs), 1px));
   }
 }
+/* --bl: the baseline-match offset as a reusable token. It is substituted where it is used, so 1em and 1lh are the
+   using element's own font size and line height (see the note above the footer-link rule) */
+:root {
+  --bl: calc(round(down, (1lh - round(0.96em, 1px) - round(0.218em, 1px)) / 2, 1px) + round(0.96em, 1px)
+    - round(down, (1lh - round(1em, 1px) - round(0.303em, 1px)) / 2, 1px) - round(1em, 1px));
+}
+.text-label .title, .story-page .font-heading3, .half-grid .font-heading3, .half-grid .font-button1,
+.form-content .label, .footer .contact p, .footer .contact .link, .footer .social > p, .footer .copyright { position: relative; top: var(--bl); }
+/* desktop footer: on the reference the contact block flows inline after the logo svg (70u margin under it), so it
+   starts at the logo line's rounded descent: svg + 70u + (20u line - its rounded baseline offset for a 16u font) */
+@media (min-width: 768px) {
+  .footer .contact-item {
+    --fs: calc(16 * var(--u)); --lh: calc(20 * var(--u));
+    margin-top: calc(70.04 * var(--u) + var(--lh)
+      - round(down, (var(--lh) - round(0.96 * var(--fs), 1px) - round(0.218 * var(--fs), 1px)) / 2, 1px) - round(0.96 * var(--fs), 1px));
+  }
+}
+.story-page .font-body2, .half-grid .font-body2, .form-content .desc, .form-button > span:first-child { position: relative; top: var(--bl); }

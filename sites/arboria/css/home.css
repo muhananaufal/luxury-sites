@@ -259,7 +259,7 @@
   /* the phone poster grows with the viewport height: 70% of it, text box about a quarter */
   .innovation .poster { height: 70vh; margin-top: -35vh; }
   .innovation .desc-wrapper { height: 24.5vh; }
-  .innovation .title { line-height: calc(18 * 24 / 28 * var(--u)); }
+  .innovation .title { line-height: calc(18 * 0.857141 * var(--u)); }
 }
 .checkbox { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .checkbox:checked::after { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
