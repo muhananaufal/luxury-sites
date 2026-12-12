@@ -13,6 +13,7 @@
 //          [--pre 'refSel|cloneSel' --after 2000]   (click to open a menu or drawer before measuring; '@0.3,0.5' clicks
 //          that point of the viewport instead)
 //   pairs.json: [{ "name": "header link", "ref": "header a", "clone": ".nav .menu a", "text": "Wellness" }, ...]
+//   a pair may add "within": "<ancestor selector>" to read the in-section gap against that ancestor
 //   text (optional) picks the element whose own text equals it among the selector's matches
 import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
@@ -29,7 +30,7 @@ const pre = opt('--pre', '') ? opt('--pre', '').split('|') : null;
 const after = Number(opt('--after', 2000));
 const pairs = JSON.parse(readFileSync(pairsFile, 'utf8'));
 
-const probe = ([sel, text]) => {
+const probe = ([sel, text, within]) => {
   const owns = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
   let el = null;
   // hidden copies (a desktop block kept for phones, say) have no layout and would read a bogus baseline
@@ -44,7 +45,8 @@ const probe = ([sel, text]) => {
   m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
   el.appendChild(m);
   const baseline = m.getBoundingClientRect().top;
-  const box = el.closest('section, footer, header, form, .popup') || document.body;
+  // "within": measure against that ancestor instead (inside a scrolled overlay the page position is not stable)
+  const box = (within && el.closest(within)) || el.closest('section, footer, header, form, .popup') || document.body;
   const local = baseline - box.getBoundingClientRect().top;
   m.remove();
   const s = getComputedStyle(el);
@@ -73,7 +75,7 @@ for (const [w, h] of sizes) {
       await page.waitForTimeout(after);
     }
     for (const p of pairs) {
-      const r = await page.evaluate(probe, [p[side], p.text || '']);
+      const r = await page.evaluate(probe, [p[side], p.text || '', p.within || '']);
       ((rows[p.name] ||= {})[`${w}x${h}`] ||= {})[side] = r;
       if (r) fonts[`${side} ${r.family}`] = `asc ${r.asc.toFixed(3)} desc ${r.desc.toFixed(3)} cap ${r.cap.toFixed(3)}`;
     }

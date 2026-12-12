@@ -124,6 +124,22 @@ show.style.touchAction = 'pan-y';
 
 /* ---------- drawer ---------- */
 const drawer = document.querySelector('.drawer');
+
+// the button's frame: two traced rectangles in a viewBox of its whole-pixel size x 1.2 (redrawn when it resizes)
+const discover = drawer.querySelector('.discover');
+const NS = 'http://www.w3.org/2000/svg';
+const frame = document.createElementNS(NS, 'svg');
+frame.setAttribute('class', 'frame');
+frame.setAttribute('aria-hidden', 'true');
+const framePaths = [0, 1].map(() => { const p = document.createElementNS(NS, 'path'); p.setAttribute('pathLength', '1'); frame.append(p); return p; });
+discover.append(frame);
+const drawFrame = () => {
+  const w = discover.offsetWidth * 1.2; const h = discover.offsetHeight * 1.2;
+  if (!w || !h) return;
+  frame.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  framePaths.forEach((p) => p.setAttribute('d', `M0 ${h}H${w}V0H0Z`));
+};
+new ResizeObserver(drawFrame).observe(discover);
 const drawerFill = drawer.querySelector('.drawer-fill');
 const drawerName = drawer.querySelector('[data-drawer-name]');
 const scroller = drawer.querySelector('.drawer-content');
