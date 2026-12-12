@@ -322,6 +322,9 @@
 .bullet::before { content: ''; position: absolute; left: 0.0465em; bottom: 0.194em; width: 0.163em; height: 0.163em; border-radius: 50%; background: currentColor; }
 /* the stand-in font's space is 2.3px narrower at 144px (glyph-ink: 34.6 vs 36.9) */
 .textmarquee .text { word-spacing: 0.016em; }
+/* both marquees sit on the reference's baseline through the shared --bl offset (baseline-match: 3 to 4.4px high
+   without it, the stand-in font's taller ascent and descent); the drawn dot moves with its line */
+.textmarquee .text { position: relative; top: var(--bl); }
 /* the plain select is drawn by the select itself on the reference (12px padding + 1px border): 45 tall, 2 more than
    the phone row */
 @media (min-width: 768px) { .form .input-wrapper:has(> select.input) { height: calc(45 * var(--u)); } }
