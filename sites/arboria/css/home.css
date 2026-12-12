@@ -102,7 +102,8 @@
 .buttonlist-directional { display: flex; align-items: center; justify-content: space-between; height: calc(74 * var(--u) + 1px); padding: calc(24 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) 0; border-top: 1px solid var(--sand); color: var(--sand); }
 .buttonlist-directional:last-child { height: calc(74 * var(--u) + 2px); border-bottom: 1px solid var(--sand); }
 .buttonlist-directional .text-wrapper { display: flex; align-items: flex-start; gap: calc(113 * var(--u)); transition: transform 0.8s var(--expo); }
-.buttonlist-directional .number { padding-top: calc(2 * var(--u)); }
+/* the stand-in digits are a pixel shorter: 1u down puts their middle and baseline on the reference (ink-measured) */
+.buttonlist-directional .number { padding-top: calc(1 * var(--u)); }
 .buttonlist-directional svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); transition: transform 0.8s var(--expo); }
 .buttonlist-directional:hover .text-wrapper { transform: translateX(calc(24 * var(--u))); }
 .buttonlist-directional:hover svg { transform: rotate(45deg); }
