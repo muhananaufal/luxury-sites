@@ -92,19 +92,65 @@ let fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
 fontsReady.then(() => {
   splitAll();
   let w = innerWidth;
-  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; splitAll(); });
+  addEventListener('resize', () => {
+    if (innerWidth === w) return;
+    w = innerWidth;
+    splitAll();
+    if (revealing) observeLines();
+  });
 });
 
-// lines rise once the block's top passes 85% of the viewport; manual blocks are played by page code
-const revealObs = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('is-in');
-  revealObs.unobserve(e.target);
-}), { rootMargin: '0px 0px -15% 0px' });
-export const startReveals = () => {
-  lineEls.filter((el) => !el.closest('[data-manual]')).forEach((el) => revealObs.observe(el));
-  document.querySelectorAll('[data-reveal-img]').forEach((el) => revealObs.observe(el));
+// a block starts as its top enters the viewport and its lines follow 0.1s apart, 1.6s expo.out each; blocks that
+// enter together (two columns side by side) start 0.2s apart (tools/reveal-map.mjs on the reference: every block
+// starts with its first line at 0.98-0.99 of the viewport); manual blocks are played by page code.
+// data-after="s": the block also waits until s seconds after the block before it started (the intro's text
+// follows its heading by 0.75-0.78s at 1440 and at 390 even when it is already on screen)
+let revealing = false;
+const blockObs = new IntersectionObserver((entries) => entries
+  .filter((e) => e.isIntersecting)
+  .sort((p, q) => p.boundingClientRect.top - q.boundingClientRect.top || p.boundingClientRect.left - q.boundingClientRect.left)
+  .forEach((e, k) => {
+    const el = e.target;
+    blockObs.unobserve(el);
+    const now = performance.now();
+    let at = now + k * 200;
+    if (el.dataset.after) {
+      const prev = lineEls[lineEls.indexOf(el) - 1];
+      at = Math.max(at, (prev && prev.__startAt ? prev.__startAt : now) + 1000 * Number(el.dataset.after));
+    }
+    el.__startAt = at;
+    el.style.setProperty('--d', `${Math.round(at - now)}ms`);
+    el.classList.add('is-in');
+  }));
+const observeLines = () => lineEls
+  .filter((el) => !el.closest('[data-manual]') && !el.classList.contains('is-in'))
+  .forEach((el) => blockObs.observe(el));
+export const startReveals = () => { revealing = true; observeLines(); };
+
+/* ---------- image parallax ---------- */
+// measured on the reference (5 images, 4 viewports): the image moves linearly from -P to +P of its frame's height
+// while the frame crosses the viewport (frame top at the bottom edge -> frame bottom at the top edge), and is
+// scaled just enough to keep the visible part of the frame covered all the way
+const plx = [...document.querySelectorAll('[data-parallax]')].map((box) => ({ box, img: box.querySelector('img'), P: +box.dataset.parallax, S: 1, h: 0 }));
+const coverScale = (h, vh, P) => {
+  // both edge conditions are piecewise linear in the progress, so their worst case sits on a break point
+  const pts = [0, 1, vh / (vh + h), h / (vh + h)];
+  return Math.max(1, ...pts.map((p) => {
+    const wt = vh - p * (vh + h);
+    const ty = (2 * p - 1) * P * h;
+    const vt = Math.max(0, -wt); const vb = Math.min(h, vh - wt);
+    return Math.max(1 + (2 * (ty - vt)) / h, 1 + (2 * (vb - h - ty)) / h);
+  }));
 };
+const sizePlx = () => plx.forEach((q) => { q.h = q.box.offsetHeight; q.S = coverScale(q.h, innerHeight, q.P); });
+sizePlx();
+addEventListener('resize', sizePlx);
+onTick(() => plx.forEach((q) => {
+  const r = q.box.getBoundingClientRect();
+  if (!q.h || r.bottom < -50 || r.top > innerHeight + 50) return;
+  const p = clamp01((innerHeight - r.top) / (innerHeight + q.h));
+  q.img.style.transform = `translate3d(0, ${((2 * p - 1) * q.P * q.h).toFixed(2)}px, 0) scale(${q.S.toFixed(4)})`;
+}));
 
 /* ---------- header: hides going down, returns going up; sage once past the first screen ---------- */
 const head = document.querySelector('.site-header');

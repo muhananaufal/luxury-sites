@@ -54,7 +54,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* split lines: each line sits in its own mask and rises in when revealed */
 .masking-text { display: block; overflow: hidden; padding-bottom: 0.15em; margin-top: -0.15em; }
-.line { display: block; transform: translate3d(0, 120%, 0); transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i, 0) * 0.08s + var(--d, 0s)); }
+/* GSAP's expo.out sampled (cubic-bezier cannot follow its long tail) */
+:root { --ease-expo-out: linear(0, 0.1591 2.5%, 0.2929 5%, 0.4054 7.5%, 0.5 10%, 0.5796 12.5%, 0.6464 15%, 0.7027 17.5%, 0.75 20%, 0.7898 22.5%, 0.8232 25%, 0.8513 27.5%, 0.875 30%, 0.8949 32.5%, 0.9116 35%, 0.9257 37.5%, 0.9375 40%, 0.9474 42.5%, 0.9558 45%, 0.9628 47.5%, 0.9688 50%, 0.9737 52.5%, 0.9779 55%, 0.9814 57.5%, 0.9844 60%, 0.9869 62.5%, 0.989 65%, 0.9907 67.5%, 0.9922 70%, 0.9934 72.5%, 0.9945 75%, 0.9954 77.5%, 0.9961 80%, 0.9967 82.5%, 0.9972 85%, 0.9977 87.5%, 0.998 90%, 0.9984 92.5%, 0.9986 95%, 0.9988 97.5%, 1); }
+.line { display: block; transform: translate3d(0, 120%, 0); transition: transform 1.6s var(--ease-expo-out); transition-delay: calc(var(--i, 0) * 0.1s + var(--d, 0s)); }
 .is-in .line, .line.is-in { transform: none; }
 [data-lines]:not(.is-split) { visibility: hidden; }
 

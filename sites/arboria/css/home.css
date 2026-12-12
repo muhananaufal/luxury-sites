@@ -1,10 +1,10 @@
 /* Arboria home: sections in page order. Sizes are design pixels times --u (see site.css). */
 
 .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(24 * var(--u)); }
-[data-reveal-img] { overflow: hidden; }
-[data-reveal-img] .img-in { width: 100%; height: 100%; transform: scale(1.2); transition: transform 2s var(--expo); }
-[data-reveal-img].is-in .img-in { transform: none; }
-[data-reveal-img] img, .image img, .image-center img { width: 100%; height: 100%; object-fit: cover; }
+[data-parallax] { overflow: hidden; }
+[data-parallax] .img-in { width: 100%; height: 100%; }
+[data-parallax] img { will-change: transform; }
+[data-parallax] img, .image img, .image-center img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; height: 100vh; overflow: hidden; color: #fff; }
@@ -43,7 +43,6 @@
 .half-grid { background: var(--forest); overflow: hidden; }
 .half-grid .grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(24 * var(--u)); padding: 0 calc(64 * var(--u)); height: calc(914 * var(--u)); }
 .half-grid .image { grid-column: 1 / 7; width: calc(708 * var(--u)); margin-left: calc(-64 * var(--u)); height: 100%; overflow: hidden; }
-.half-grid .image img { transform: scale(1.15); will-change: transform; }
 .half-grid .content { grid-column: 8 / 13; display: flex; flex-direction: column; justify-content: center; gap: calc(64 * var(--u)); }
 .half-grid .title-wrapper { max-width: calc(463 * var(--u)); }
 .half-grid .description-wrapper, .half-grid .btn { padding-right: calc(165 * var(--u)); }
@@ -69,8 +68,6 @@
 .innovation .image-center { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); }
 .innovation .image-center-0 { clip-path: inset(0); }
 .innovation .desc-wrapper { position: absolute; left: 50%; top: calc(496 * var(--u)); width: calc(346 * var(--u)); height: calc(120 * var(--u)); transform: translateX(-50%); text-align: center; overflow: hidden; }
-.innovation .poster .line { transition-duration: 1s; }
-.innovation .poster .is-out .line { transform: translate3d(0, -120%, 0); transition-delay: calc(var(--i, 0) * 0.04s); }
 
 /* ---------- story ---------- */
 .story { padding: calc(200 * var(--u)) 0; background: var(--ink); }
@@ -236,9 +233,12 @@
   .category-title { font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); padding-right: calc(35 * var(--u)); }
   .form-button { height: calc(61.3 * var(--u)); }
 }
-.innovation .poster .line { transform: translate3d(0, 130%, 0); transition-duration: 0.9s; transition-delay: calc(var(--i, 0) * 0.04s); }
+/* cards (tools/reveal-map.mjs): the old lines leave together; the new ones start 0.3s later, title lines 0.15s
+   and text lines 0.1s apart, each 1.2s expo.out */
+.innovation .poster .line { transform: translate3d(0, 130%, 0); transition: transform 1.2s var(--ease-expo-out); transition-delay: calc(0.3s + var(--i, 0) * 0.1s); }
+.innovation .poster .title .line { transition-delay: calc(0.3s + var(--i, 0) * 0.15s); }
 .innovation .poster .is-in .line { transform: none; }
-.innovation .poster .is-out .line { transform: translate3d(0, -130%, 0); }
+.innovation .poster .is-out .line { transform: translate3d(0, -130%, 0); transition-delay: 0s; }
 .hero .play { color: #fff; cursor: pointer; }
 .hero .play .ic-play { display: none; }
 .hero .play.paused .ic-play { display: block; }
@@ -325,7 +325,6 @@
 /* hero opening, measured with tools/load-trace.mjs from the start of the preloader's fade (hero.is-in is set then):
    film 1.15 -> 1 circ.out 4s; title power4.out 1s at 0.79s; rule power4.out 1s at 0.99s; arrow up from 170% expo.out
    1.61s at 0.99s; bottom lines expo.out 1.6s from 1.13s every 0.15s (delays set in home.js) */
-:root { --ease-expo-out: linear(0, 0.1591 2.5%, 0.2929 5%, 0.4054 7.5%, 0.5 10%, 0.5796 12.5%, 0.6464 15%, 0.7027 17.5%, 0.75 20%, 0.7898 22.5%, 0.8232 25%, 0.8513 27.5%, 0.875 30%, 0.8949 32.5%, 0.9116 35%, 0.9257 37.5%, 0.9375 40%, 0.9474 42.5%, 0.9558 45%, 0.9628 47.5%, 0.9688 50%, 0.9737 52.5%, 0.9779 55%, 0.9814 57.5%, 0.9844 60%, 0.9869 62.5%, 0.989 65%, 0.9907 67.5%, 0.9922 70%, 0.9934 72.5%, 0.9945 75%, 0.9954 77.5%, 0.9961 80%, 0.9967 82.5%, 0.9972 85%, 0.9977 87.5%, 0.998 90%, 0.9984 92.5%, 0.9986 95%, 0.9988 97.5%, 1); }
 .hero-video { transform: scale(1.15); }
 .hero.is-in .hero-video { transform: none; transition: transform 4s var(--ease-circ-out); }
 .hero .text-title-inner { transition: transform 1s var(--ease-p4-out) 0.79s; }

@@ -37,16 +37,6 @@ onTick((t) => {
   });
 });
 
-/* ---------- wellness image drifts against the scroll ---------- */
-const halfImg = document.querySelector('.half-grid .image img');
-const halfBox = document.querySelector('.half-grid');
-onTick(() => {
-  const r = halfBox.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return;
-  const p = clamp01((innerHeight - r.top) / (innerHeight + r.height));
-  halfImg.style.transform = `scale(1.15) translate3d(0, ${(p - 0.5) * -12}%, 0)`;
-});
-
 /* ---------- innovation: pinned for 3600px, one card every 864px ---------- */
 const spacer = document.querySelector('.pin-spacer');
 const sec = spacer.querySelector('.innovation');
