@@ -368,7 +368,6 @@
 /* the floating section label shares the .title name with the card titles but sits in the flow */
 .innovation .text-floating .title { position: static; }
 .form-content .input::placeholder { color: rgb(43, 53, 48); opacity: 0.7; }
-/* form: hint text in faded ink */
 /* phone code: a 75.17-unit box with its arrow on the right edge, the number field starts right after it */
 @media (min-width: 768px) {
   .select-wrapper { width: calc(75.17 * var(--u)); }

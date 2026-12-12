@@ -73,7 +73,6 @@ const showCard = (k, on) => {
     else if (el.classList.contains('is-in')) { el.classList.add('is-out'); el.classList.remove('is-in'); }
   });
 };
-const unit = () => (mobile() ? innerWidth / 375 : innerWidth / 1440);
 onTick(() => {
   const top = pageTop(spacer);
   const s = lenis.scroll;
