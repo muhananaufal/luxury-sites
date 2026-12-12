@@ -599,3 +599,13 @@ html.is-loading { overflow: hidden; }
   top: calc(round(down, (1lh - round(0.96em, 1px) - round(0.218em, 1px)) / 2, 1px) + round(0.96em, 1px)
     - round(down, (1lh - round(1em, 1px) - round(0.303em, 1px)) / 2, 1px) - round(1em, 1px));
 }
+/* section label icon: on the reference the svg sits on the baseline of a 1em line (Basis, ascent and descent rounded
+   to whole pixels), so the box is 1em tall with the svg's foot on the baseline, or taller by the svg's overhang where
+   the svg is taller than the baseline offset (phones). Fitted at eight widths, 360 to 1920 */
+.text-label .icon {
+  --fs: calc(20 * var(--u)); --svg: calc(14.77 * var(--u));
+  --off: calc(round(down, (var(--fs) - round(0.96 * var(--fs), 1px) - round(0.218 * var(--fs), 1px)) / 2, 1px) + round(0.96 * var(--fs), 1px));
+  position: relative; display: block; height: calc(var(--fs) + max(0px, var(--svg) - var(--off)));
+}
+.text-label .icon svg { position: absolute; left: 0; top: max(0px, var(--off) - var(--svg)); height: var(--svg); }
+@media (max-width: 767.98px) { .text-label .icon { --fs: calc(16 * var(--u)); height: calc(var(--fs) + max(0px, var(--svg) - var(--off))); } }
