@@ -45,6 +45,8 @@ export const tween = (ms, ease, fn) => new Promise((done) => {
   requestAnimationFrame(step);
 });
 export const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+const inOutQuad = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+const inOutSine = (k) => -(Math.cos(Math.PI * k) - 1) / 2;
 export const easeOut = (k) => 1 - (1 - k) ** 4;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -216,8 +218,9 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   openMenu(false);
   cover.style.pointerEvents = 'auto';
-  // the cover closes in about 0.3s with the bands almost together, as recorded on the reference
-  tween(300, easeInOut, (p) => setStripes(cover, p, false, 0.004, 0.884)).then(() => { location.href = url.href; });
+  // recorded on the reference (three runs, click-anchored): the cover waits about 0.17s, then closes in 0.285s
+  // (quad in-out) with the bands almost together
+  wait(170).then(() => tween(285, inOutQuad, (p) => setStripes(cover, p, false, 0.004, 0.884))).then(() => { location.href = url.href; });
 });
 addEventListener('pageshow', (e) => { if (e.persisted) { setStripes(cover, 0); cover.style.pointerEvents = 'none'; } });
 
@@ -234,7 +237,7 @@ const intro = async () => {
     setStripes(cover, 1);
     root.classList.add('cover-on');
     await wait(450);
-    await tween(300, easeInOut, (p) => setStripes(cover, 1 - p, false, 0.004, 0.884));
+    await tween(260, inOutSine, (p) => setStripes(cover, 1 - p, false, 0.004, 0.884));
     setStripes(cover, 0);
     markReveal();
     return;
