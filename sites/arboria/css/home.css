@@ -368,6 +368,19 @@
   .innovation .image-wrapper { top: calc(143 * var(--u)); }
   .innovation .desc-wrapper { top: calc(345 * var(--u)); }
 }
+/* on low or wide screens the reference poster keeps 76u clear of the (at least 800px) section: min(688u, section - 76u),
+   centred; on 16:9-or-wider screens up to 870px tall the gaps above the title close to 40.8u and the picture
+   takes 35% of the poster's content box (mq-diff 1600x860 against 1600x880; fitted at 1280x720, 1536x730,
+   1920x860, 1920x940, 2560x1300) */
+@media (min-width: 768px) {
+  .innovation .poster { --ph: min(calc(688 * var(--u)), calc(max(100vh, 800px) - 76 * var(--u))); height: var(--ph); margin-top: calc(var(--ph) / -2); }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 16/9) and (max-height: 870px) {
+  .innovation .poster { --img-h: calc((var(--ph) - 64 * var(--u)) * 0.35); }
+  .innovation .title-wrapper { top: calc(86.6 * var(--u)); }
+  .innovation .image-wrapper { top: calc(172.3 * var(--u)); height: var(--img-h); }
+  .innovation .desc-wrapper { top: calc(172.3 * var(--u) + var(--img-h) + 41.4 * var(--u)); }
+}
 /* the floating section label shares the .title name with the card titles but sits in the flow */
 .innovation .text-floating .title { position: static; }
 .form-content .input::placeholder { color: rgb(43, 53, 48); opacity: 0.7; }
