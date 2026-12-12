@@ -1,5 +1,5 @@
 // Arboria destinations: autoplaying slideshow (5.5s a slide), stripe image change, thumbnails, keys, swipe and the drawer.
-import { lenis, onTick, ready, setStripes, clamp01, holdCursor } from './main.js';
+import { lenis, onTick, setStripes, clamp01, holdCursor } from './main.js';
 
 const show = document.querySelector('[data-slideshow]');
 show.setAttribute('data-manual', '');
@@ -31,13 +31,13 @@ const drawBar = ({ a, b }) => {
   bar.style.transform = `translateX(${a * step}px) scaleX(${((b - a) * step + w) / w})`;
 };
 
-// titles rise as a whole line; letters are wrapped so the word keeps its kerning in one mask
+// titles move letter by letter (each its own box, like the reference, so no kerning across letters)
 titles.forEach((t) => {
   const text = t.textContent.trim();
   t.textContent = '';
   const mask = document.createElement('span'); mask.className = 'masking-text';
   const line = document.createElement('span'); line.className = 'line';
-  [...text].forEach((c) => { const s = document.createElement('span'); s.className = 'char'; s.textContent = c; line.append(s); });
+  [...text].forEach((c, i) => { const s = document.createElement('span'); s.className = 'char'; s.style.setProperty('--c', i); s.textContent = c; line.append(s); });
   mask.append(line); t.append(mask);
 });
 
@@ -170,6 +170,7 @@ setTimeout(() => {
   zoomStart[0] = performance.now();
   if (!drawer.classList.contains('open')) paused = false;
 }, 700);
-ready.then(() => {
-  [titles, descs, locs].forEach((list) => list[0].classList.add('is-in'));
-});
+// the first slide's texts are in place from the start, under the opening, as on the reference
+show.classList.add('is-static');
+[titles, descs, locs].forEach((list) => list[0].classList.add('is-in'));
+requestAnimationFrame(() => requestAnimationFrame(() => show.classList.remove('is-static')));

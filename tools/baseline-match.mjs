@@ -10,6 +10,8 @@
 // something above it is taller does not count as a baseline error.
 //
 // Usage: node tools/baseline-match.mjs <refUrl> <cloneUrl> <pairs.json> [--sizes 1024x768,1440x900,...] [--wait 2500]
+//          [--pre 'refSel|cloneSel' --after 2000]   (click to open a menu or drawer before measuring; '@0.3,0.5' clicks
+//          that point of the viewport instead)
 //   pairs.json: [{ "name": "header link", "ref": "header a", "clone": ".nav .menu a", "text": "Wellness" }, ...]
 //   text (optional) picks the element whose own text equals it among the selector's matches
 import { chromium } from 'playwright-core';
@@ -22,6 +24,9 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const sizes = opt('--sizes', '1024x768,1100x800,1280x800,1440x900,1600x900,1920x1080,2133x1001,2560x1440')
   .split(',').map((s) => s.split('x').map(Number));
 const wait = Number(opt('--wait', 2500));
+// --pre 'refSel|cloneSel': clicked first (open a menu or a drawer), then the page settles for --after ms
+const pre = opt('--pre', '') ? opt('--pre', '').split('|') : null;
+const after = Number(opt('--after', 2000));
 const pairs = JSON.parse(readFileSync(pairsFile, 'utf8'));
 
 const probe = ([sel, text]) => {
@@ -60,6 +65,13 @@ for (const [w, h] of sizes) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(url, { waitUntil: 'load', timeout: 90000 });
     await page.waitForTimeout(wait);
+    if (pre) {
+      // '@x,y' clicks a point (viewport fractions), anything else the first visible match of a selector
+      const target = pre[side === 'ref' ? 0 : 1];
+      if (target.startsWith('@')) { const [fx, fy] = target.slice(1).split(',').map(Number); await page.mouse.click(fx * w, fy * h); }
+      else await page.locator(target).filter({ visible: true }).first().click();
+      await page.waitForTimeout(after);
+    }
     for (const p of pairs) {
       const r = await page.evaluate(probe, [p[side], p.text || '']);
       ((rows[p.name] ||= {})[`${w}x${h}`] ||= {})[side] = r;

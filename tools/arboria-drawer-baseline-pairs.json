@@ -1,0 +1,7 @@
+[
+  { "name": "drawer header", "ref": ".drawer-header .destinations", "clone": ".drawer-header .destinations" },
+  { "name": "drawer close", "ref": ".drawer-header .close-button .text", "clone": ".drawer-header .close-button .text" },
+  { "name": "drawer title", "ref": ".drawer-title h3", "clone": ".drawer-title h3" },
+  { "name": "drawer body", "ref": ".drawer-description p", "clone": ".drawer-description p" },
+  { "name": "drawer footer", "ref": ".drawer-footer p", "clone": ".drawer-footer p" }
+]
