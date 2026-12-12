@@ -556,3 +556,11 @@ html.is-loading { overflow: hidden; }
 }
 /* the header bar is a solid band for the pointer, as on the reference: no page cursor (Explore, play) over it */
 .site-header .nav { pointer-events: auto; }
+/* phone footer icons: 24u until the reference caps them (27px + 0.736vw, reached near 470px wide); the rows keep
+   the desktop widths (28px, 24px for the second and third) and stand 2px taller than the icon until it is capped */
+@media (max-width: 767.98px) {
+  .footer .socmed-list { --ico: min(calc(24 * var(--u)), calc(27px + 0.736vw)); }
+  .footer .socmed-list svg { width: var(--ico); height: var(--ico); max-width: none; }
+  .footer .socmed-list li { width: min(var(--ico), 28px); height: min(calc(24 * var(--u) + 2px), calc(27px + 0.736vw)); line-height: 1; }
+  .footer .socmed-list li:nth-child(2), .footer .socmed-list li:nth-child(3) { width: min(var(--ico), 24px); }
+}
