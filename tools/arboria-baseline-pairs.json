@@ -1,0 +1,7 @@
+[
+  { "name": "header link", "ref": "header .menu a", "clone": ".nav .menu a", "text": "Wellness" },
+  { "name": "join us", "ref": "header .btn", "clone": ".join-btn", "text": "Join Us" },
+  { "name": "footer link", "ref": "footer .menu-page a", "clone": "footer .menu-page a", "text": "Destinations" },
+  { "name": "form title", "ref": ".form-section h2", "clone": ".form-section h2" },
+  { "name": "list label", "ref": ".sustainability-page .buttons-section .button-link .text", "clone": ".sustainability-page .buttonlist-directional .text" }
+]

@@ -590,3 +590,12 @@ html.is-loading { overflow: hidden; }
       - round(down, (var(--lh) - var(--aH) - var(--dH)) / 2, 1px) - var(--aH));
   }
 }
+/* baseline match, any text block: Chrome rounds the font's ascent and descent to whole pixels before placing the
+   baseline in a line box, and the reference's Basis (0.96/0.218 em) rounds differently from our Hanken (1.0/0.303 em).
+   This offset is the difference of the two placements for the element's own font size (em) and line height (lh), so
+   our baseline lands where the reference's does (checked with tools/baseline-match.mjs) */
+.footer .menu-page .link, .footer .menu-page-2 .link, .form-content h2, .buttonlist-directional .text {
+  position: relative;
+  top: calc(round(down, (1lh - round(0.96em, 1px) - round(0.218em, 1px)) / 2, 1px) + round(0.96em, 1px)
+    - round(down, (1lh - round(1em, 1px) - round(0.303em, 1px)) / 2, 1px) - round(1em, 1px));
+}
