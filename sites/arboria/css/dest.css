@@ -185,3 +185,6 @@ html.is-drawer-snap .wellness-slideshow .border, html.is-drawer-back .wellness-s
 /* the drawer photo settles from 1.2 to 1 as the panel opens (cubic out, 1.4s) */
 .drawer-image img { transform: scale(1.2); transition: transform 1.4s cubic-bezier(0.33, 1, 0.68, 1); }
 .drawer.open .drawer-image img { transform: none; }
+/* thumbnails: the photo zooms to 1.1 under the pointer, 0.8s on the reference's curve, both ways */
+.preview__image img { transition: transform 0.8s cubic-bezier(0.24, 0.43, 0.15, 0.97); }
+@media (hover: hover) { .preview__item:hover .preview__image img { transform: scale(1.1); } }

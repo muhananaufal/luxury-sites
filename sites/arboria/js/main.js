@@ -179,7 +179,8 @@ const setMode = (target) => {
   const host = target && target.closest ? target.closest('[data-cursor]') : null;
   let mode = host ? host.dataset.cursor : '';
   if (held !== null && !(host && host.dataset.cursor === '' && host.closest('.video-player'))) mode = held;
-  cursor.dataset.mode = mode;
+  // turning off keeps the last look (size, label) so the disc shrinks away as it was, as on the reference
+  if (mode) cursor.dataset.mode = mode;
   cursor.classList.toggle('on', !!mode);
 };
 // the host under a still mouse changes when a layer opens or the page scrolls, so it can be asked again
