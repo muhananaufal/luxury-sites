@@ -60,7 +60,7 @@ if (load) await page.addInitScript(record, [root, PROPS, ms, svg, true]);
 await page.goto(url, { waitUntil: load ? 'domcontentloaded' : 'load', timeout: 90000 });
 if (!load) await page.waitForTimeout(wait);
 if (scroll) {
-  for (let y = 0; y <= scroll; y += 100) { await page.evaluate((v) => (window.lenis ? window.lenis.scrollTo(v, { immediate: true }) : scrollTo(0, v)), y); await page.waitForTimeout(20); }
+  for (let y = 0; y <= scroll; y += 100) { await page.evaluate((v) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(v, { immediate: true }) : scrollTo(0, v)), y); await page.waitForTimeout(20); }
   await page.waitForTimeout(1500);
 }
 

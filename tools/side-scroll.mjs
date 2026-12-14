@@ -41,7 +41,7 @@ const goTo = async (p, y) => {
   const n = Math.max(1, Math.ceil(Math.abs(y - cur) / 120));
   for (let i = 0; i < n; i++) { await p.mouse.wheel(0, (y - cur) / n); await p.waitForTimeout(16); }
   await p.waitForTimeout(400);
-  await p.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), y);
+  await p.evaluate((y) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), y);
 };
 
 // box-average downscale: a nearest-pixel pick drops 1px rules (borders, underlines) from the picture

@@ -124,7 +124,7 @@ const snap = async (browser, url, side) => {
     : Number(scrollArg);
   if (scroll) {
     for (let y = 0; y < scroll; y += height * 0.6) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(120); }
-    await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll);
+    await page.evaluate((y) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll);
     await page.waitForTimeout(2200);
   }
   const open = pick(opt('--open', null), side);

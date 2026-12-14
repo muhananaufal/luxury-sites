@@ -30,7 +30,7 @@ await page.evaluate((skipSel) => {
   window.__sm = { els, props, seen: els.map(() => props.map(() => [])) };
 }, skip);
 for (let y = 0; y <= max; y += step) {
-  await page.evaluate((yy) => (window.lenis ? window.lenis.scrollTo(yy, { immediate: true }) : scrollTo(0, yy)), y);
+  await page.evaluate((yy) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(yy, { immediate: true }) : scrollTo(0, yy)), y);
   await page.waitForTimeout(settle);
   await page.evaluate((yy) => {
     const { els, props, seen } = window.__sm;
