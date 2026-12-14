@@ -1,7 +1,7 @@
 // Homepage motion: the pinned hero (drift, zoom), the arch title set round a circle, the three-reasons slider,
 // the quote parallax and the soft snap on the slider. Ranges and eases were mapped on the reference page.
 import { EASE, bezier, tween, u, split, hideChars, charsIn, charsOut, reduced } from './anim.js';
-import { splitLines } from './motion.js';
+import { splitLines, slantAt } from './motion.js';
 import { markSVG } from './chrome.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -12,6 +12,7 @@ const WIPE = bezier(0.72, 0.1, 0.34, 0.9);
 const DRAW = bezier(0.56, 0.34, 0.2, 0.7);
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const SETTLE = bezier(0.28, 0.12, 0.24, 0.92);
+const AM_ZOOM = bezier(0.4, 0.02, 0.72, 0);
 const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 
 /* ---------- the title round the arch: every letter placed on the circle and turned to face out ---------- */
@@ -145,6 +146,93 @@ const slider = (sec, { slide, title, img, inDelay }) => {
   return () => { io.disconnect(); cancelAnimationFrame(raf); };
 };
 
+/* ---------- amenities: a list of five; the chosen picture is wiped in over the last one ---------- */
+const amenities = (sec) => {
+  const items = [...sec.querySelectorAll('.am-item')];
+  const tabs = [...sec.querySelectorAll('.am-tab')];
+  let cur = 0, busy = false, shown = false;
+  const lines = (it) => [...it.querySelectorAll('[data-lines]')].map((p) => splitLines(p));
+  const hide = (it) => lines(it).flat().forEach((l) => { l.style.transform = 'translateY(110%)'; });
+  const show = (it, clock, at) => lines(it).forEach((ls, k) => ls.forEach((l, i) => {
+    tween({ clock, at: at + k * 50 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 110}%)`; } });
+  }));
+  const go = (to) => {
+    if (busy || to === cur) return;
+    busy = true;
+    const a = items[cur], b = items[to];
+    tabs[cur].classList.remove('is-active');
+    tabs[to].classList.add('is-active');
+    cur = to;
+    const clock = performance.now();
+    const box = b.querySelector('.am-img'), pic = box.querySelector('img');
+    hide(b);
+    a.classList.add('is-leaving'); a.style.zIndex = '1';
+    b.classList.add('is-active'); b.style.zIndex = '2';
+    lines(a).flat().forEach((l, i) => tween({ clock, at: i * 30, dur: 450, ease: EASE.in3, update: (q) => { l.style.transform = `translateY(${-q * 110}%)`; } }));
+    const W = innerWidth;
+    tween({ clock, at: 0, dur: 1200, ease: EASE.inOut, update: (p) => {
+      const x = 100 - 100 * p;
+      box.style.clipPath = `polygon(${x}% 0%, 100% 0%, ${100 + x / 100}% 100%, ${x * 1.25}% 100%)`;
+      pic.style.transform = `translateX(${0.25 * W * (1 - p)}px) scale(${1.5 - 0.5 * p})`;
+    } }).then(() => {
+      box.style.clipPath = ''; pic.style.transform = '';
+      a.classList.remove('is-active', 'is-leaving'); a.style.zIndex = ''; b.style.zIndex = '';
+      busy = false;
+    });
+    show(b, clock, 820);
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  document.fonts.ready.then(() => { if (!shown) hide(items[0]); });
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || shown) return;
+    shown = true;
+    show(items[0], performance.now(), 200);
+  }, { threshold: 0.5 });
+  io.observe(sec);
+  return () => io.disconnect();
+};
+
+/* ---------- interiors gallery: pictures wiped in along a slanted edge, on a six-second timer ---------- */
+const gallery = (sec) => {
+  const slides = [...sec.querySelectorAll('.gal-slide')];
+  const fill = sec.querySelector('.pag-fill');
+  const [nPrev, nNext] = sec.querySelectorAll('.pag .n');
+  let cur = 0, busy = false, raf = 0, t0 = 0, visible = false;
+  const DUR = 6000;
+  const label = () => { nPrev.textContent = String(cur + 1); nNext.textContent = String(((cur + 1) % slides.length) + 1); };
+  const tick = (now) => {
+    const p = clamp((now - t0) / DUR);
+    fill.style.transform = `scaleX(${p})`;
+    if (p >= 1) { go(cur + 1); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  const restart = () => { cancelAnimationFrame(raf); t0 = performance.now(); if (visible && !reduced) raf = requestAnimationFrame(tick); };
+  const go = (to) => {
+    if (busy) return;
+    busy = true;
+    const next = (to + slides.length) % slides.length;
+    const a = slides[cur], b = slides[next];
+    a.classList.add('is-leaving'); a.style.zIndex = '1';
+    slantAt(b, 0);
+    b.classList.add('is-active'); b.style.zIndex = '2';
+    cur = next;
+    label();
+    fill.style.transform = 'scaleX(0)';
+    tween({ clock: performance.now(), at: 0, dur: 1200, ease: EASE.inOut, update: (p) => slantAt(b, p) }).then(() => {
+      b.style.clipPath = ''; b.querySelector('img').style.transform = '';
+      a.classList.remove('is-active', 'is-leaving'); a.style.zIndex = ''; b.style.zIndex = '';
+      busy = false;
+    });
+    restart();
+  };
+  sec.querySelector('.pag-prev').addEventListener('click', () => go(cur - 1));
+  sec.querySelector('.pag-next').addEventListener('click', () => go(cur + 1));
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) restart(); else cancelAnimationFrame(raf); }, { threshold: 0.5 });
+  io.observe(sec);
+  label();
+  return () => { io.disconnect(); cancelAnimationFrame(raf); };
+};
+
 /* ---------- magnetic circle buttons: the label leans toward the pointer ---------- */
 const magnetic = (scope) => scope.querySelectorAll('[data-magnetic]').forEach((btn) => {
   const inner = btn.querySelector('[data-magnetic-inner]');
@@ -182,10 +270,13 @@ export const initHome = (main, lenis) => {
   const mp = main.querySelector('.mp');
   const mpBg = mp.querySelector('.mp-bg'), mpImg = mp.querySelector('.mp-img');
   const clouds = [...mp.querySelectorAll('.cloud-track')].map((el, i) => ({ el, k: [0.147, 0.126, 0.106][i] }));
+  const amArea = main.querySelector('.am-area');
+  const intr = main.querySelector('.intr'), intrF = intr.querySelector('.intr-f');
+  const amItems = amArea.querySelector('.am-items'), amW = amArea.querySelector('.am-w');
   let tops = {};
   const measure = () => {
     clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
-    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth };
+    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr) };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
   const runLoc = (y, vh, U) => {
@@ -225,6 +316,11 @@ export const initHome = (main, lenis) => {
       mpImg.style.transform = `scale(${1.15 - 0.15 * SETTLE(span(y, tops.mp - vh, tops.mp + 318 * U))})`;
       clouds.forEach((c) => { c.el.style.transform = `translate3d(${-((c.k * y) % c.w)}px, 0, 0)`; });
     }
+    // amenities: while the arch climbs over the pinned screen, the picture grows to 2x and the whole screen fades
+    const az = AM_ZOOM(span(y, tops.am + 300 * U, tops.am + 1.5 * vh + 800 * U));
+    amItems.style.transform = az > 0 ? `scale(${1 + az})` : '';
+    amW.style.opacity = az > 0 ? String(1 - az) : '';
+    intrF.style.transform = `translate3d(0, ${(64 - 128 * span(y, tops.intr - 201 * U, tops.intr + 1940 * U)) * U}px, 0)`;
   };
   measure();
   run();
@@ -256,6 +352,8 @@ export const initHome = (main, lenis) => {
   const stops = [
     slider(main.querySelector('.benefits'), { slide: '.ben-slide', title: '.ben-title', img: '.ben-img', inDelay: 780 }),
     slider(main.querySelector('.types'), { slide: '.at-slide', title: '.at-title', img: '.at-img', inDelay: 650 }),
+    amenities(main.querySelector('.am')),
+    gallery(main.querySelector('.gal')),
   ];
   magnetic(main);
   return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stops.forEach((f) => f()); if (sDown) sDown.style.opacity = ''; };

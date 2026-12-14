@@ -41,7 +41,8 @@ export const splitLines = (el) => {
 
 /* ---------- reveals ---------- */
 // kinds: rise (48u up and in), lines, chars (letters turn in), img (wipe up, picture settles from 1.5x),
-// line-v (a rule drawn downward), wipe-x (picture drawn from the left)
+// line-v (a rule drawn downward), wipe-x (picture drawn from the left),
+// slant (picture wiped in from the right along a slanted edge, settling from 1.5x and a quarter of its width aside)
 const prepare = (el) => {
   const kind = el.dataset.reveal;
   if (kind === 'rise') { el.style.opacity = '0'; el.style.transform = `translateY(${48 * u()}px)`; }
@@ -50,6 +51,13 @@ const prepare = (el) => {
   else if (kind === 'img') { el.style.clipPath = 'inset(100% 0% 0% 0%)'; const img = el.querySelector('img'); if (img) img.style.transform = 'scale(1.5)'; }
   else if (kind === 'line-v') el.style.clipPath = 'inset(0% 0% 100% 0%)';
   else if (kind === 'wipe-x') { el.style.clipPath = 'inset(0% 100% 0% 0%)'; el.style.opacity = '0'; }
+  else if (kind === 'slant') slantAt(el, 0);
+};
+export const slantAt = (el, p) => {
+  const x = 100 - 100 * p;
+  el.style.clipPath = `polygon(${x}% 0%, 100% 0%, ${100 + x / 100}% 100%, ${x * 1.25}% 100%)`;
+  const img = el.querySelector('img');
+  if (img) img.style.transform = `translateX(${0.25 * el.offsetWidth * (1 - p)}px) scale(${1.5 - 0.5 * p})`;
 };
 export const play = (el, delay = Number(el.dataset.delay || 0)) => {
   const kind = el.dataset.reveal;
@@ -63,6 +71,7 @@ export const play = (el, delay = Number(el.dataset.delay || 0)) => {
   }
   if (kind === 'line-v') return tween({ clock, at: delay, dur: 1200, ease: EASE.char, update: (p) => { el.style.clipPath = `inset(0% 0% ${(1 - p) * 100}% 0%)`; } });
   if (kind === 'wipe-x') return tween({ clock, at: delay, dur: 1400, ease: EASE.char, update: (p) => { el.style.clipPath = `inset(0% ${(1 - p) * 100}% 0% 0%)`; el.style.opacity = String(Math.min(1, p * 1.6)); } });
+  if (kind === 'slant') return tween({ clock, at: delay, dur: 1200, ease: EASE.inOut, update: (p) => slantAt(el, p) }).then(() => { el.style.clipPath = ''; const img = el.querySelector('img'); if (img) img.style.transform = ''; });
   return Promise.resolve();
 };
 export const setupReveals = (scope) => {
