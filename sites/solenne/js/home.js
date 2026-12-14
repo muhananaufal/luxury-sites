@@ -11,6 +11,7 @@ const TRACK = bezier(0.3, 0, 0.74, 1.06);
 const WIPE = bezier(0.72, 0.1, 0.34, 0.9);
 const DRAW = bezier(0.56, 0.34, 0.2, 0.7);
 const span = (t, a, b) => clamp((t - a) / (b - a));
+const SETTLE = bezier(0.28, 0.12, 0.24, 0.92);
 const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 
 /* ---------- the title round the arch: every letter placed on the circle and turned to face out ---------- */
@@ -55,28 +56,42 @@ const arcText = (box) => {
   return layout;
 };
 
-/* ---------- three reasons ---------- */
-const slider = (sec) => {
-  const slides = [...sec.querySelectorAll('.ben-slide')];
+/* ---------- autoplaying sliders (three reasons, apartment types) ---------- */
+// every slide has a split title, a picture wiped in with a slanted edge, [data-lines] text and optional [data-rise] parts
+const slider = (sec, { slide, title, img, inDelay }) => {
+  const slides = [...sec.querySelectorAll(slide)];
   const fill = sec.querySelector('.pag-fill');
   const [nPrev, nNext] = sec.querySelectorAll('.pag .n');
   let cur = 0, busy = false, started = false, raf = 0, t0 = 0, visible = false;
   const DUR = 6000;
   const label = () => { nPrev.textContent = String(cur + 1); nNext.textContent = String(((cur + 1) % slides.length) + 1); };
-  const clip = (img, x, side) => {
+  const clip = (el, x, side) => {
     // the boundary is a slanted line: x at the top, 1.25x at the bottom; side 'l' keeps what is left of it
-    img.style.clipPath = side === 'l'
+    el.style.clipPath = side === 'l'
       ? `polygon(0% 0%, ${x}% 0%, ${x * 1.25}% 100%, 0% 100%)`
       : `polygon(${x}% 0%, 100% 0%, ${100 + x / 100}% 100%, ${x * 1.25}% 100%)`;
   };
-  slides.forEach((s) => { s.querySelectorAll('[data-lines]').forEach((p) => p.dataset.pending = '1'); });
-  const linesIn = (s, clock, at) => s.querySelectorAll('[data-lines]').forEach((p, k) => splitLines(p).forEach((l, i) => {
-    l.style.transform = 'translateY(100%)';
-    tween({ clock, at: at + k * 160 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 100}%)`; } });
-  }));
-  const linesOut = (s, clock) => s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l, i) => {
-    tween({ clock, at: i * 30, dur: 450, ease: EASE.in3, update: (q) => { l.style.transform = `translateY(${-q * 100}%)`; } });
-  }));
+  const rises = (s) => [...s.querySelectorAll('[data-rise]')];
+  const hideIn = (s) => {
+    hideChars(s.querySelector(title));
+    s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l) => { l.style.transform = 'translateY(100%)'; }));
+    rises(s).forEach((r) => { r.style.opacity = '0'; r.style.transform = `translateY(${48 * u()}px)`; });
+  };
+  const playIn = (s, clock, at) => {
+    charsIn(s.querySelector(title), { clock, at, stagger: 50 });
+    s.querySelectorAll('[data-lines]').forEach((p, k) => splitLines(p).forEach((l, i) => {
+      tween({ clock, at: at + 40 + k * 60 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 100}%)`; } });
+    }));
+    rises(s).forEach((r) => tween({ clock, at: at + 350, dur: 1000, ease: EASE.char, update: (q) => { r.style.opacity = String(q); r.style.transform = `translateY(${(1 - q) * 48 * u()}px)`; } })
+      .then(() => { r.style.transform = ''; r.style.opacity = ''; }));
+  };
+  const playOut = (s, clock) => {
+    charsOut(s.querySelector(title), { clock, at: 0, stagger: 25, dur: 330 });
+    s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l, i) => {
+      tween({ clock, at: i * 30, dur: 450, ease: EASE.in3, update: (q) => { l.style.transform = `translateY(${-q * 100}%)`; } });
+    }));
+    rises(s).forEach((r) => tween({ clock, at: 0, dur: 400, ease: EASE.in3, update: (q) => { r.style.opacity = String(1 - q); } }));
+  };
   const tick = (now) => {
     const p = clamp((now - t0) / DUR);
     fill.style.transform = `scaleX(${p})`;
@@ -92,21 +107,17 @@ const slider = (sec) => {
     const a = slides[cur], b = slides[next];
     const clock = performance.now();
     a.classList.add('is-leaving');
-    charsOut(a.querySelector('.ben-title'), { clock, at: 0, stagger: 25, dur: 330 });
-    linesOut(a, clock);
-    const ia = a.querySelector('.ben-img'), ib = b.querySelector('.ben-img');
-    hideChars(b.querySelector('.ben-title'));
-    b.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l) => { l.style.transform = 'translateY(100%)'; }));
+    playOut(a, clock);
+    const ia = a.querySelector(img), ib = b.querySelector(img);
+    hideIn(b);
     clip(ib, 100, 'r');
     b.classList.add('is-active');
     cur = next;
     label();
     fill.style.transform = 'scaleX(0)';
-    t0 = performance.now();
     tween({ clock, at: 0, dur: 1100, ease: EASE.inOut, update: (p) => { clip(ia, 100 - 100 * p, 'l'); clip(ib, 100 - 100 * p, 'r'); } })
       .then(() => { a.classList.remove('is-active', 'is-leaving'); ia.style.clipPath = ''; ib.style.clipPath = ''; });
-    charsIn(b.querySelector('.ben-title'), { clock, at: 780, stagger: 50 });
-    linesIn(b, clock, 820);
+    playIn(b, clock, inDelay);
     restart(); // the timer for the new slide runs from the moment it is chosen
     setTimeout(() => { busy = false; }, 1100);
   };
@@ -114,17 +125,17 @@ const slider = (sec) => {
   sec.querySelector('.pag-next').addEventListener('click', () => go(cur + 1));
   // first entry: the title turns in, the picture is wiped in from the right, then the timer starts
   const first = slides[0];
-  hideChars(first.querySelector('.ben-title'));
-  clip(first.querySelector('.ben-img'), 100, 'r');
+  document.fonts.ready.then(() => { if (!started) hideIn(first); });
+  clip(first.querySelector(img), 100, 'r');
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible && !started) {
       started = true;
       const clock = performance.now();
-      charsIn(first.querySelector('.ben-title'), { clock, at: 0, stagger: 50 });
-      tween({ clock, at: 100, dur: 1100, ease: EASE.inOut, update: (p) => clip(first.querySelector('.ben-img'), 100 - 100 * p, 'r') })
-        .then(() => { first.querySelector('.ben-img').style.clipPath = ''; });
-      linesIn(first, clock, 200);
+      hideIn(first);
+      tween({ clock, at: 100, dur: 1100, ease: EASE.inOut, update: (p) => clip(first.querySelector(img), 100 - 100 * p, 'r') })
+        .then(() => { first.querySelector(img).style.clipPath = ''; });
+      playIn(first, clock, 0);
       restart();
     } else if (visible) restart();
     else cancelAnimationFrame(raf);
@@ -168,9 +179,13 @@ export const initHome = (main, lenis) => {
   const locPic = locImg.querySelector('img');
   const pathSvg = loc.querySelector('.loc-path svg');
   const [f1, f2, f3] = ['.loc-f1', '.loc-f2', '.loc-f3'].map((s) => loc.querySelector(s));
+  const mp = main.querySelector('.mp');
+  const mpBg = mp.querySelector('.mp-bg'), mpImg = mp.querySelector('.mp-img');
+  const clouds = [...mp.querySelectorAll('.cloud-track')].map((el, i) => ({ el, k: [0.147, 0.126, 0.106][i] }));
   let tops = {};
   const measure = () => {
-    tops = { arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth };
+    clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
+    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
   const runLoc = (y, vh, U) => {
@@ -204,6 +219,12 @@ export const initHome = (main, lenis) => {
     quoteImg.style.transform = q > 0 ? `translate3d(0, ${q * 0.24}px, 0)` : '';
     if (sDown) sDown.style.opacity = String(1 - clamp(y / (0.2 * vh)));
     runLoc(y, vh, U);
+    // master plan: the picture drifts through, settles from 1.15x, and three cloud bands slide at their own rates
+    if (y > tops.mp - vh * 1.5 && y < tops.mp + tops.mpH) {
+      mpBg.style.transform = `translate3d(0, ${(-210 + 420 * span(y, tops.mp - vh, tops.mp + tops.mpH)) * U}px, 0)`;
+      mpImg.style.transform = `scale(${1.15 - 0.15 * SETTLE(span(y, tops.mp - vh, tops.mp + 318 * U))})`;
+      clouds.forEach((c) => { c.el.style.transform = `translate3d(${-((c.k * y) % c.w)}px, 0, 0)`; });
+    }
   };
   measure();
   run();
@@ -232,7 +253,10 @@ export const initHome = (main, lenis) => {
     }, 160);
   });
 
-  const stopSlider = slider(main.querySelector('.benefits'));
+  const stops = [
+    slider(main.querySelector('.benefits'), { slide: '.ben-slide', title: '.ben-title', img: '.ben-img', inDelay: 780 }),
+    slider(main.querySelector('.types'), { slide: '.at-slide', title: '.at-title', img: '.at-img', inDelay: 650 }),
+  ];
   magnetic(main);
-  return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stopSlider(); if (sDown) sDown.style.opacity = ''; };
+  return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stops.forEach((f) => f()); if (sDown) sDown.style.opacity = ''; };
 };

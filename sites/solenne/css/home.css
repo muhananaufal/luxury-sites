@@ -153,3 +153,46 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .stop.home .mark { position: absolute; left: calc(-16 * var(--u)); bottom: calc(14 * var(--u)); width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
 .stop.home i { display: none; }
 .btn-circle.on-light { color: var(--navy); }
+
+/* ---------- master plan: an aerial picture under drifting clouds ---------- */
+.mp { position: relative; height: calc(1400 * var(--u)); background: var(--purple); color: #fff; overflow: hidden; z-index: 3; }
+.mp-bg { position: absolute; inset: 0; overflow: hidden; }
+.mp-img { position: absolute; inset: 0; will-change: transform; }
+.mp-img img { width: 100%; height: 100%; object-fit: cover; }
+.mp-grad { position: absolute; left: 0; right: 0; top: calc(400 * var(--u)); height: 100vh; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)); }
+.mp-bg { will-change: transform; }
+.mp-over { position: absolute; left: 0; right: 0; top: -1px; height: calc(320 * var(--u)); background: linear-gradient(var(--cream), rgba(243, 243, 236, 0)); z-index: 5; pointer-events: none; }
+.cloud-row { position: absolute; left: 0; right: 0; top: calc(-96 * var(--u)); z-index: 6; pointer-events: none; overflow: hidden; }
+.cloud-track { display: flex; width: max-content; will-change: transform; }
+.cloud-track img { display: block; flex: none; }
+.r-a img { height: calc(600 * var(--u)); }
+.r-b img, .r-c img { height: calc(480 * var(--u)); }
+.mp-desc { position: absolute; left: calc(1112 * var(--u)); top: calc(1172 * var(--u)); width: calc(136 * var(--u)); z-index: 7; }
+.mp-desc .line-v { position: absolute; left: calc(-16 * var(--u)); top: 0; height: calc(132 * var(--u)); margin: 0; background: #fff; }
+.mp-desc p { margin-top: calc(32 * var(--u)); }
+.mp-decor { position: absolute; left: 0; right: 0; bottom: 0; height: calc(48 * var(--u)); background: var(--blue); z-index: 7;
+  clip-path: polygon(calc(48 * var(--u)) 0, calc(100% - 48 * var(--u)) 0, 100% 100%, 0 100%); }
+
+/* ---------- apartment types: the same autoplaying slider, with figures and a picture ---------- */
+.types { position: relative; z-index: 3; height: 100vh; background: var(--blue); color: var(--navy); overflow: hidden; }
+.at-slides { position: absolute; inset: 0; }
+.at-slide { position: absolute; inset: 0; visibility: hidden; }
+.at-slide.is-active, .at-slide.is-leaving { visibility: visible; }
+.at-img { position: absolute; left: 50%; top: calc(174 * var(--u)); width: calc(440 * var(--u)); height: calc(587 * var(--u)); margin-left: calc(-220 * var(--u)); overflow: hidden; }
+.at-img img { width: 100%; height: 100%; object-fit: cover; }
+.at-data { position: absolute; left: calc(352 * var(--u)); top: calc(388 * var(--u)); width: calc(288 * var(--u)); margin: 0; }
+.at-data > div + div { margin-top: calc(32 * var(--u)); }
+.at-data dt { margin-bottom: calc(8 * var(--u)); }
+.at-data dd { margin: 0; white-space: nowrap; }
+.at-data dd .ln > span { transform-origin: 0 50%; }
+.at-data dd { transform: scaleX(0.64); transform-origin: 0 50%; width: calc(100% / 0.64); }
+.at-desc { position: absolute; left: calc(1112 * var(--u)); top: calc(388 * var(--u)); width: calc(288 * var(--u)); }
+.at-btn { margin-top: calc(24 * var(--u)); }
+.at-title { position: absolute; left: 0; right: 0; top: calc(768 * var(--u)); display: flex; justify-content: center; white-space: nowrap; }
+.types .pag { top: calc(904 * var(--u)); }
+
+/* pill button: the outline fills from below on hover and the label rolls */
+.btn-pill { position: relative; display: inline-flex; align-items: center; height: calc(40 * var(--u)); padding: 0 calc(24 * var(--u)); border: 1px solid currentColor; border-radius: 999px; overflow: hidden; isolation: isolate; }
+.btn-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: translateY(101%); border-radius: 999px; transition: transform 0.5s var(--ease-out2); }
+.btn-pill:hover::before { transform: none; }
+.btn-pill:hover { color: #fff; transition: color 0.3s var(--ease-out2); }
