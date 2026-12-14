@@ -4,7 +4,8 @@ import Lenis from 'lenis';
 import { chromeHTML, preloaderHTML, flowerSVG } from './chrome.js';
 import { EASE, tween, wait, u, split, linesOf, hideChars, charsIn } from './anim.js';
 import { setupReveals } from './motion.js';
-import { initHome } from './home.js';
+import { initHome, initClose } from './home.js';
+import { initApartments } from './apartments.js';
 import { modalHTML, setupModal } from './modal.js';
 
 const root = document.documentElement;
@@ -57,7 +58,7 @@ let cleanups = [];
 const teardown = () => { cleanups.forEach((f) => f()); cleanups = []; };
 const initPage = (main) => {
   fillFlowers(main);
-  cleanups.push(initHome(main, lenis), setupReveals(main));
+  cleanups.push(initApartments(main), initHome(main, lenis), initClose(main, lenis), setupReveals(main));
   const hero = main.querySelector('.hero');
   if (hero) {
     hero.querySelectorAll('.hero-tabs .tab').forEach((tab) => tab.addEventListener('click', () => {

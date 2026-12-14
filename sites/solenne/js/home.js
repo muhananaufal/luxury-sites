@@ -273,8 +273,6 @@ export const initHome = (main, lenis) => {
   const clouds = [...mp.querySelectorAll('.cloud-track')].map((el, i) => ({ el, k: [0.147, 0.126, 0.106][i] }));
   const amArea = main.querySelector('.am-area');
   const dev = main.querySelector('.dev'), devF = dev.querySelector('.dev-f');
-  const cta = main.querySelector('.cta'), ctaC = cta.querySelector('.cta-c'), ctaImg = cta.querySelector('.cta-bg img');
-  const foot = main.querySelector('.foot'), footS = foot.querySelector('.foot-s');
   const archi = main.querySelector('.archi');
   const mg = archi.querySelector('.archi-mg'), [mkL, mkR] = archi.querySelectorAll('.mk');
   const archiW = archi.querySelector('.archi-w'), archiImg = archi.querySelector('.archi-bg img');
@@ -286,7 +284,7 @@ export const initHome = (main, lenis) => {
   let tops = {};
   const measure = () => {
     clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
-    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev), cta: docTop(cta), foot: docTop(foot) };
+    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev) };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
   const runLoc = (y, vh, U) => {
@@ -355,14 +353,6 @@ export const initHome = (main, lenis) => {
     amW.style.opacity = az > 0 ? String(1 - az) : '';
     runArchi(y, vh);
     devF.style.transform = `translate3d(0, ${(-80 + 160 * span(y, tops.dev - 300 * U, tops.dev + 2400 * U)) * U}px, 0)`;
-    if (y > tops.cta - 1.2 * vh) {
-      ctaImg.style.transform = `translate3d(0, ${0.245 * (y - (tops.cta + 0.32 * vh))}px, 0)`;
-      // the close folds into a card while the footer settles in from three quarters
-      const f = EASE.inOut(span(y, tops.foot - vh / 3, tops.foot));
-      ctaC.style.clipPath = f > 0 ? `inset(${8 * f}% ${22 * f}%)` : '';
-      footS.style.transform = `scale(${0.75 + 0.25 * f})`;
-      footS.style.opacity = String(f);
-    }
     intrF.style.transform = `translate3d(0, ${(64 - 128 * span(y, tops.intr - 201 * U, tops.intr + 1940 * U)) * U}px, 0)`;
   };
   measure();
@@ -414,8 +404,36 @@ export const initHome = (main, lenis) => {
     info.addEventListener('transitionend', done);
     devOff.push(() => { btn.removeEventListener('click', toggle); info.removeEventListener('transitionend', done); });
   });
-  const toTop = main.querySelector('.foot-top');
+  return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stops.forEach((f) => f()); devOff.forEach((f) => f()); if (sDown) sDown.style.opacity = ''; };
+};
+
+/* ---------- the purple close and the footer, shared by both pages ---------- */
+export const initClose = (main, lenis) => {
+  const cta = main.querySelector('.cta'), foot = main.querySelector('.foot');
+  if (!cta || !foot) return () => {};
+  const ctaC = cta.querySelector('.cta-c'), ctaImg = cta.querySelector('.cta-bg img'), footS = foot.querySelector('.foot-s');
+  let ctaTop = 0, footTop = 0;
+  const measure = () => { ctaTop = docTop(cta); footTop = docTop(foot); };
+  const run = () => {
+    const y = lenis.scroll, vh = innerHeight;
+    if (y < ctaTop - 1.2 * vh) return;
+    ctaImg.style.transform = `translate3d(0, ${0.245 * (y - (ctaTop + 0.32 * vh))}px, 0)`;
+    // the close folds into a card while the footer settles in from three quarters
+    const f = EASE.inOut(span(y, footTop - vh / 3, footTop));
+    ctaC.style.clipPath = f > 0 ? `inset(${8 * f}% ${22 * f}%)` : '';
+    footS.style.transform = `scale(${0.75 + 0.25 * f})`;
+    footS.style.opacity = String(f);
+  };
+  footS.style.opacity = '0';
+  measure(); run();
+  const off = lenis.on('scroll', run);
+  const onResize = () => { measure(); run(); };
+  addEventListener('resize', onResize);
+  // the page above can change height (fonts, filters, an open fact), so positions follow it
+  const ro = new ResizeObserver(onResize);
+  ro.observe(main);
+  const toTop = foot.querySelector('.foot-top');
   const onTop = (e) => { e.preventDefault(); lenis.scrollTo(0, { duration: 2.2, easing: EASE.inOut }); };
   toTop.addEventListener('click', onTop);
-  return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stops.forEach((f) => f()); devOff.forEach((f) => f()); toTop.removeEventListener('click', onTop); if (sDown) sDown.style.opacity = ''; };
+  return () => { off(); removeEventListener('resize', onResize); ro.disconnect(); toTop.removeEventListener('click', onTop); };
 };
