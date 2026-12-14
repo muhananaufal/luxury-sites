@@ -222,10 +222,14 @@ const cursor = document.querySelector('.base-cursor');
 let cx = -100, cy = -100, tx = -100, ty = -100, lastTick = performance.now();
 // a layer that covers the page can hold the disc in one mode while it is open (its clip may still hide it from hit testing)
 let held = null;
+// as on the reference, no disc while the preloader or the arrival cover still hides the page (measured: it shows on the
+// next mouse move after the preloader is gone, or as the cover starts to open)
+let blocked = true;
 const setMode = (target) => {
   const host = target && target.closest ? target.closest('[data-cursor]') : null;
   let mode = host ? host.dataset.cursor : '';
   if (held !== null && !(host && host.dataset.cursor === '' && host.closest('.video-player'))) mode = held;
+  if (blocked) mode = '';
   // turning off keeps the last look (size, label) so the disc shrinks away as it was, as on the reference
   if (mode) cursor.dataset.mode = mode;
   cursor.classList.toggle('on', !!mode);
@@ -285,6 +289,7 @@ const intro = async () => {
     setStripes(cover, 1);
     root.classList.add('cover-on');
     await wait(450);
+    blocked = false;
     await tween(260, inOutSine, (p) => setStripes(cover, 1 - p, false, 0.004, 0.884));
     setStripes(cover, 0);
     markReveal();
@@ -307,6 +312,7 @@ const intro = async () => {
   markReveal();
   await tween(980, (k) => 1 - (1 - k) ** 2, (k) => { pre.style.opacity = 1 - k; });
   pre.classList.add('done');
+  blocked = false;
   root.classList.remove('is-loading');
   lenis.start();
 };
