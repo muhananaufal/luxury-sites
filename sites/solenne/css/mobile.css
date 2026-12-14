@@ -24,44 +24,34 @@
   .h-nav, .s-bar, .s-down, .crumbs { display: none; }
   .h-menu {
     position: absolute; right: calc(24 * var(--u)); top: calc(24 * var(--u)); height: calc(24 * var(--u));
-    display: flex; align-items: center; gap: calc(12 * var(--u)); pointer-events: auto; color: inherit;
+    display: flex; align-items: center; gap: calc(4 * var(--u)); pointer-events: auto; color: inherit;
   }
-  /* both words share one cell, so the box is as wide as the longer one */
+  /* the reference swaps the word at once, with no roll */
   .h-menu-label { display: grid; overflow: hidden; height: calc(12 * var(--u)); justify-items: end; }
-  .h-menu-label span { grid-area: 1 / 1; display: block; transition: transform 0.6s var(--ease-out2); }
+  .h-menu-label span { grid-area: 1 / 1; display: block; }
   .h-menu-label span + span { transform: translateY(100%); }
   .menu-open .h-menu-label span:first-child { transform: translateY(-100%); }
   .menu-open .h-menu-label span + span { transform: none; }
-  /* five dots: a column of three while closed, a cross when open */
+  /* two columns of three dots on one centre: lying together while closed, turned into a cross when open */
   .h-menu-ico { position: relative; width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
-  .h-menu-ico i { position: absolute; left: 50%; top: 50%; width: calc(3 * var(--u)); height: calc(3 * var(--u)); margin: calc(-1.5 * var(--u)) 0 0 calc(-1.5 * var(--u)); border-radius: 50%; background: currentColor; transition: transform 0.6s var(--ease-out2); }
-  .h-menu-ico i:nth-child(1) { transform: translate(0, calc(-7 * var(--u))); }
-  .h-menu-ico i:nth-child(2), .h-menu-ico i:nth-child(3) { transform: translate(0, 0); }
-  .h-menu-ico i:nth-child(4) { transform: translate(0, calc(7 * var(--u))); }
-  .h-menu-ico i:nth-child(5) { transform: translate(0, 0); }
-  .menu-open .h-menu-ico i:nth-child(1) { transform: translate(calc(-7 * var(--u)), calc(-7 * var(--u))); }
-  .menu-open .h-menu-ico i:nth-child(2) { transform: translate(calc(7 * var(--u)), calc(-7 * var(--u))); }
-  .menu-open .h-menu-ico i:nth-child(3) { transform: translate(calc(-7 * var(--u)), calc(7 * var(--u))); }
-  .menu-open .h-menu-ico i:nth-child(4) { transform: translate(calc(7 * var(--u)), calc(7 * var(--u))); }
+  .h-menu-ico .ico-l { position: absolute; inset: 0; transform: rotate(180deg); }
+  .h-menu-ico i { position: absolute; left: 50%; top: 50%; width: calc(3 * var(--u)); height: calc(3 * var(--u)); margin: calc(-1.5 * var(--u)) 0 0 calc(-1.5 * var(--u)); border-radius: 50%; background: currentColor; }
+  .h-menu-ico i:nth-child(1) { transform: translateY(calc(-7 * var(--u))); }
+  .h-menu-ico i:nth-child(3) { transform: translateY(calc(7 * var(--u))); }
   html.menu-open .site-header { color: #fff; }
 
-  .site-menu { display: block; position: fixed; inset: 0; z-index: 1150; background: var(--purple); color: var(--cream); text-align: center; opacity: 0; transition: opacity 0.5s var(--ease-out2); }
+  /* the purple fades on its own layer; the words and the mark come in over it (chrome.js) */
+  .site-menu { display: block; position: fixed; inset: 0; z-index: 1150; color: var(--cream); text-align: center; }
   .site-menu[hidden] { display: none; }
-  .site-menu.is-in { opacity: 1; }
+  .sm-bg { position: absolute; inset: 0; background: var(--purple); }
   .sm-title { position: absolute; left: 0; right: 0; top: calc(120 * var(--u)); height: calc(164 * var(--u)); }
   .sm-script { position: absolute; left: 50%; top: calc(-12 * var(--u)); margin: 0; font-size: calc(120 * var(--u)); transform: translateX(-62%) rotate(-12deg); white-space: nowrap; }
   .sm-word { position: absolute; left: 0; right: 0; top: calc(76 * var(--u)); margin: 0; display: flex; justify-content: center; }
-  .sm-list { position: absolute; left: 0; right: 0; top: calc(459 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(24 * var(--u)); }
+  /* links stand 49.3px apart at 390, as on the reference: its 26.8px rows plus our 1px underline make the gap 22.5u */
+  .sm-list { position: absolute; left: 0; right: 0; top: calc(459 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(22.5 * var(--u)); }
   .sm-link { display: flex; justify-content: center; position: relative; }
   .sm-link .sx { border-bottom: 1px solid currentColor; padding-bottom: calc(1 * var(--u)); }
-  .sm-link, .sm-title > * { opacity: 0; transform: translateY(calc(32 * var(--u))); transition: opacity 0.6s var(--ease-out2), transform 0.9s var(--ease-rise); }
-  .sm-title .sm-script { transform: translate(-62%, calc(32 * var(--u))) rotate(-12deg); }
-  .site-menu.is-in .sm-link, .site-menu.is-in .sm-title > * { opacity: 1; transform: none; }
-  .site-menu.is-in .sm-title .sm-script { transform: translateX(-62%) rotate(-12deg); }
-  .site-menu.is-in .sm-link:nth-child(1) { transition-delay: 0.1s; }
-  .site-menu.is-in .sm-link:nth-child(2) { transition-delay: 0.16s; }
-  .site-menu.is-in .sm-link:nth-child(3) { transition-delay: 0.22s; }
-  .site-menu.is-in .sm-link:nth-child(4) { transition-delay: 0.28s; }
+  .sm-script .split-char { transform-origin: 50% 100%; }
   .sm-mark { position: absolute; left: 50%; bottom: calc(32 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-left: calc(-24 * var(--u)); }
   .sm-mark svg { width: 100%; height: 100%; display: block; }
   .study-note { font-size: 8px; right: 6px; bottom: 4px; }

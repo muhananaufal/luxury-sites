@@ -307,5 +307,67 @@
         "clone": ".modal-bg"
       }
     ]
+  },
+  {
+    "name": "phone menu open",
+    "click": {
+      "orig": "a.nav-item[aria-label=\"Menu\"]",
+      "clone": ".h-menu"
+    },
+    "watch": [
+      {
+        "label": "link",
+        "orig": ".modal.menu .modal_menu_list a",
+        "clone": ".site-menu .sm-link"
+      },
+      {
+        "label": "logo",
+        "orig": ".modal.menu .logo_symbol",
+        "clone": ".site-menu .sm-mark"
+      },
+      {
+        "label": "bg",
+        "orig": ".modal.menu .modal_bg",
+        "clone": ".site-menu .sm-bg"
+      },
+      {
+        "label": "ico",
+        "orig": ".btn-menu .ico.w-embed",
+        "clone": ".h-menu-ico .ico-l"
+      }
+    ]
+  },
+  {
+    "name": "phone menu close",
+    "pre": {
+      "orig": "a.nav-item[aria-label=\"Menu\"]",
+      "clone": ".h-menu"
+    },
+    "click": {
+      "orig": "a.nav-item[aria-label=\"Close\"]",
+      "clone": ".h-menu"
+    },
+    "watch": [
+      {
+        "label": "link",
+        "orig": ".modal.menu .modal_menu_list a",
+        "clone": ".site-menu .sm-link"
+      },
+      {
+        "label": "logo",
+        "orig": ".modal.menu .logo_symbol",
+        "clone": ".site-menu .sm-mark"
+      },
+      {
+        "label": "bg",
+        "orig": ".modal.menu .modal_bg",
+        "clone": ".site-menu .sm-bg"
+      },
+      {
+        "label": "ico",
+        "orig": ".btn-menu .ico.w-embed",
+        "clone": ".h-menu-ico .ico-l"
+      }
+    ]
   }
 ]

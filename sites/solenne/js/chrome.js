@@ -1,5 +1,6 @@
 // Markup shared by both pages: header, scroll bar, preloader, and the drawn bougainvillea.
 // Every drawing here is our own: the rosette mark, the ring of letters and the flowering branch.
+import { tween, split, EASE, riseY, frameNow } from './anim.js';
 
 const petals = (cx, cy, r, ry) => [0, 45, 90, 135, 180, 225, 270, 315]
   .map((a) => `<ellipse cx="${cx}" cy="${cy - r}" rx="${ry * 0.49}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`).join('');
@@ -29,10 +30,11 @@ export const chromeHTML = () => `
   </nav>
   <button class="h-menu t-l2" type="button" aria-expanded="false" aria-controls="site-menu">
     <span class="h-menu-label"><span>Menu</span><span aria-hidden="true">Close</span></span>
-    <span class="h-menu-ico" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="h-menu-ico" aria-hidden="true"><span class="ico-l"><i></i><i></i><i></i></span><span class="ico-l"><i></i><i></i><i></i></span></span>
   </button>
 </header>
 <div class="site-menu" id="site-menu" hidden>
+  <span class="sm-bg"></span>
   <div class="sm-title">
     <p class="sm-script t-script">Main</p>
     <p class="sm-word t-serif t-h1"><span class="sx">Menu</span></p>
@@ -144,21 +146,51 @@ export const setupMenu = (lenis) => {
   const btn = document.querySelector('.h-menu'), panel = document.getElementById('site-menu');
   if (!btn || !panel) return;
   const root = document.documentElement;
-  let open = false, timer = 0;
+  const bg = panel.querySelector('.sm-bg'), mark = panel.querySelector('.sm-mark');
+  const script = split(panel.querySelector('.sm-script')), word = split(panel.querySelector('.sm-word'));
+  const rises = [...panel.querySelectorAll('.sm-link'), mark];
+  const icons = [...btn.querySelectorAll('.ico-l')];
+  const turn = [180, 180];
+  let open = false, run = 0;
+  // k = 1 is the letter before it comes in, 0 upright, -1 after it has left: script letters tip over their
+  // foot and slide a tenth of the screen along the slant, title letters spin on their upright and drop half their height
+  const scriptAt = (c, k) => { c.style.transform = `translateX(${k * innerWidth * 0.1}px) rotateX(${90 * k}deg)`; c.style.opacity = String(1 - Math.abs(k)); };
+  const wordAt = (c, k) => { c.style.transform = `translateY(${(k * c.offsetHeight) / 2}px) rotateY(${90 * k}deg)`; c.style.opacity = String(1 - Math.abs(k)); };
+  const riseAt = (el, p) => { el.style.transform = `translateY(${(1 - p) * riseY()}px)`; el.style.opacity = String(p); };
+  const spin = (id, clock, to) => icons.forEach((ic, i) => {
+    const from = turn[i];
+    tween({ clock, dur: 800, ease: EASE.wipe, update: (p) => { if (id !== run) return; turn[i] = from + (to[i] - from) * p; ic.style.transform = `rotate(${turn[i]}deg)`; } });
+  });
+  // times are the reference's, measured with its timeline slowed tenfold
   const set = (v) => {
     if (v === open) return;
     open = v;
-    clearTimeout(timer);
+    const id = ++run, clock = frameNow();
+    const live = (f) => (p) => { if (id === run) f(p); };
     btn.setAttribute('aria-expanded', String(v));
     root.classList.toggle('menu-open', v);
     if (v) {
       panel.hidden = false;
       lenis.stop();
-      requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-in')));
+      bg.style.opacity = '0';
+      script.forEach((c) => scriptAt(c, 1));
+      word.forEach((c) => wordAt(c, 1));
+      rises.forEach((el) => riseAt(el, 0));
+      tween({ clock, dur: 800, ease: EASE.out3, update: live((p) => { bg.style.opacity = String(p); }) });
+      script.forEach((c, i) => tween({ clock, at: 300 + i * 100, dur: 1430, ease: EASE.out4, update: live((p) => scriptAt(c, 1 - p)) }));
+      word.forEach((c, i) => tween({ clock, at: 300 + i * 50, dur: 1430, ease: EASE.out4, update: live((p) => wordAt(c, 1 - p)) }));
+      rises.forEach((el, i) => tween({ clock, at: 300 + i * 100, dur: 1430, ease: EASE.out4, update: live((p) => riseAt(el, p)) }));
+      spin(id, clock, [-45, 45]);
     } else {
-      panel.classList.remove('is-in');
       lenis.start();
-      timer = setTimeout(() => { panel.hidden = true; }, 600);
+      const fade = (el) => (p) => { el.style.opacity = String(1 - p); };
+      tween({ clock, dur: 800, ease: EASE.close, update: live(fade(bg)) })
+        .then(() => { if (id === run) panel.hidden = true; });
+      script.forEach((c, i) => tween({ clock, at: i * 50, dur: 400, ease: EASE.close, update: live((p) => scriptAt(c, -p)) }));
+      word.forEach((c, i) => tween({ clock, at: i * 20, dur: 400, ease: EASE.close, update: live((p) => wordAt(c, -p)) }));
+      rises.slice(0, -1).forEach((el, i) => tween({ clock, at: i * 50, dur: 400, ease: EASE.close, update: live(fade(el)) }));
+      tween({ clock, at: 200, dur: 400, ease: EASE.close, update: live(fade(mark)) });
+      spin(id, clock, [180, 180]);
     }
   };
   btn.addEventListener('click', () => set(!open));

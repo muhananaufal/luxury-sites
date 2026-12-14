@@ -30,7 +30,13 @@ export const EASE = {
   zoom: bezier(0.45, 0, 0.15, 1),
   quartIn: (x) => x * x * x * x,
   wipe: bezier(0.76, 0, 0.24, 1),
+  // the reference's phone menu: power3/power4 outs and its close curve
+  out3: (x) => 1 - (1 - x) ** 4,
+  out4: (x) => 1 - (1 - x) ** 5,
+  close: bezier(0.5, 0, 0.75, 0),
 };
+// the time of the frame now on screen: like the reference's timeline, a tween started from it is not a frame late
+export const frameNow = () => document.timeline?.currentTime ?? performance.now();
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // runs update(p) every frame from `at` (ms on the given clock) for `dur` ms; resolves when done
