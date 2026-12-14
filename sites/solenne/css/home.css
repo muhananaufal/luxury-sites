@@ -191,11 +191,6 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .at-title { position: absolute; left: 0; right: 0; top: calc(768 * var(--u)); display: flex; justify-content: center; white-space: nowrap; }
 .types .pag { top: calc(904 * var(--u)); }
 
-/* pill button: the outline fills from below on hover and the label rolls */
-.btn-pill { position: relative; display: inline-flex; align-items: center; height: calc(40 * var(--u)); padding: 0 calc(24 * var(--u)); border: 1px solid currentColor; border-radius: 999px; overflow: hidden; isolation: isolate; }
-.btn-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: translateY(101%); border-radius: 999px; transition: transform 0.5s var(--ease-out2); }
-.btn-pill:hover::before { transform: none; }
-.btn-pill:hover { color: #fff; transition: color 0.3s var(--ease-out2); }
 
 /* ---------- info: a short centred statement between two pictures ---------- */
 .info { position: relative; z-index: 3; background: var(--blue); color: var(--navy); padding: calc(48 * var(--u)) 0 calc(48 * var(--u)); text-align: center; overflow: clip; }

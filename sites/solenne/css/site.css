@@ -197,3 +197,39 @@ html:not(.is-loading) .preloader { display: none; }
 .pl-frame .fc.tr { right: calc(24 * var(--u)); top: calc(24 * var(--u)); transform: scaleX(-1); }
 .pl-frame .fc.br { right: calc(24 * var(--u)); bottom: calc(24 * var(--u)); transform: scale(-1, -1); }
 .pl-frame .fc.bl { left: calc(24 * var(--u)); bottom: calc(24 * var(--u)); transform: scaleY(-1); }
+
+/* ---------- book a visit: a blue panel over a dimmed page ---------- */
+.modal { position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; color: var(--navy); }
+.modal[hidden] { display: none; }
+.modal-bg { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); }
+.modal-p { position: relative; width: calc(1200 * var(--u)); height: calc(600 * var(--u)); background: var(--blue); will-change: transform; }
+.modal-x { position: absolute; right: calc(36 * var(--u)); top: calc(16 * var(--u)); width: calc(40 * var(--u)); height: calc(40 * var(--u)); border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; color: inherit; transition: background 0.4s var(--ease-out2), color 0.4s var(--ease-out2); }
+.modal-x:hover { background: var(--navy); color: #fff; }
+.modal-x svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.2; }
+.modal-f { position: absolute; inset: calc(64 * var(--u)); display: grid; grid-template-columns: 1fr calc(122 * var(--u) / 0.9) 1fr; column-gap: calc(64 * var(--u)); }
+.modal-l { position: relative; }
+.modal-a { position: absolute; left: calc(-28 * var(--u)); top: calc(-24 * var(--u)); margin: 0; font-size: calc(120 * var(--u)); line-height: 1; transform: rotate(-12deg); transform-origin: 0 100%; white-space: nowrap; }
+.modal-desc { position: absolute; left: 0; bottom: 0; width: calc(200 * var(--u)); margin: 0; }
+.modal-c { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.modal-c .line { flex: 1; width: 1px; background: var(--navy); }
+.modal-logo { position: relative; width: calc(122 * var(--u) / 0.9); height: calc(122 * var(--u) / 0.9); margin: calc(32 * var(--u)) 0; display: grid; place-items: center; }
+.modal-logo .symbol { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+.modal-logo .symbol svg, .modal-logo .ring { width: 100%; height: 100%; display: block; }
+.modal-logo .ring { position: absolute; inset: 0; font-family: var(--sans); font-size: 9px; letter-spacing: 0.12em; fill: currentColor; }
+.modal-r { display: flex; flex-direction: column; justify-content: space-between; padding: calc(124 * var(--u)) calc(56 * var(--u)) 0 0; }
+.fld { display: flex; gap: calc(8 * var(--u)); border-bottom: 1px solid rgba(23, 35, 59, 0.3); padding: calc(8 * var(--u)) 0 calc(6 * var(--u)); }
+.fld input, .fld textarea { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: inherit; outline: none; resize: vertical; }
+.fld.msg { flex-direction: column; }
+.fld:focus-within { border-bottom-color: var(--navy); }
+.modal-send { display: flex; justify-content: space-between; align-items: center; gap: calc(24 * var(--u)); }
+.modal-send p { width: calc(180 * var(--u)); margin: 0; }
+.modal-done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(32 * var(--u)); text-align: center; }
+.modal-done[hidden] { display: none; }
+.modal-done .modal-a { position: static; transform: rotate(-12deg); }
+.modal-done .t-p1 { width: calc(360 * var(--u)); margin: 0; }
+
+/* pill button: the outline fills from below on hover and the label rolls */
+.btn-pill { position: relative; display: inline-flex; align-items: center; height: calc(40 * var(--u)); padding: 0 calc(24 * var(--u)); border: 1px solid currentColor; border-radius: 999px; overflow: hidden; isolation: isolate; }
+.btn-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: translateY(101%); border-radius: 999px; transition: transform 0.5s var(--ease-out2); }
+.btn-pill:hover::before { transform: none; }
+.btn-pill:hover { color: #fff; transition: color 0.3s var(--ease-out2); }

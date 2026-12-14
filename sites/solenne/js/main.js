@@ -5,13 +5,14 @@ import { chromeHTML, preloaderHTML, flowerSVG } from './chrome.js';
 import { EASE, tween, wait, u, split, linesOf, hideChars, charsIn } from './anim.js';
 import { setupReveals } from './motion.js';
 import { initHome } from './home.js';
+import { modalHTML, setupModal } from './modal.js';
 
 const root = document.documentElement;
 const T0 = performance.now();
 
 
 /* ---------- page chrome ---------- */
-document.getElementById('chrome-slot').outerHTML = chromeHTML() + (root.classList.contains('is-loading') ? preloaderHTML() : '');
+document.getElementById('chrome-slot').outerHTML = chromeHTML() + modalHTML() + (root.classList.contains('is-loading') ? preloaderHTML() : '');
 const ring = document.querySelector('.h-logo .ring');
 let ringStart = null;
 const spinRing = (now) => {
@@ -24,6 +25,7 @@ const fillFlowers = (scope) => scope.querySelectorAll('[data-flower]').forEach((
 
 /* ---------- smooth scroll and the left scroll bar ---------- */
 const lenis = new Lenis({ autoRaf: true });
+setupModal(lenis);
 const fill = document.querySelector('.s-bar .fill');
 const thumb = document.querySelector('.s-bar .thumb');
 const paintBar = () => {
