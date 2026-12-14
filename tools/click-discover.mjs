@@ -67,9 +67,11 @@ if (scroll) {
 for (const round of rounds) {
   if (load) await page.waitForFunction((limit) => window.__cd && performance.now() - window.__cd.t0 > limit + 100, ms, { timeout: ms + 60000, polling: 200 });
   else {
+    // find the target before recording starts: on a heavy page the per-frame recorder leaves no room for the lookup
+    const box = await page.locator(click).filter({ visible: true }).first().boundingBox();
+    if (!box) throw new Error(`no visible element for ${click}`);
     await page.evaluate(record, [root, PROPS, ms, svg, false]);
     await page.waitForTimeout(60);
-    const box = await (await page.$(click)).boundingBox();
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await page.waitForTimeout(ms + 150);
   }
