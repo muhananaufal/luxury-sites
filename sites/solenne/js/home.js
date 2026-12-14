@@ -92,11 +92,12 @@ const slider = (sec, { slide, title, img, inDelay }) => {
       .then(() => { r.style.transform = ''; r.style.opacity = ''; }));
   };
   const playOut = (s, clock) => {
-    charsOut(s.querySelector(title), { clock, at: 0, stagger: 25, dur: 330 });
+    // measured on the reference: title, lines and parts all leave on x^4 over 0.4s; chars 24ms apart, lines 48ms
+    charsOut(s.querySelector(title), { clock, at: 0, stagger: 24, dur: 400, ease: EASE.quartIn });
     s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l, i) => {
-      tween({ clock, at: i * 30, dur: 450, ease: EASE.in3, update: (q) => { l.style.transform = `translateY(${-q * 100}%)`; } });
+      tween({ clock, at: i * 48, dur: 400, ease: EASE.quartIn, update: (q) => { l.style.transform = `translateY(${-q * 110}%)`; } });
     }));
-    rises(s).forEach((r) => tween({ clock, at: 0, dur: 400, ease: EASE.in3, update: (q) => { r.style.opacity = String(1 - q); } }));
+    rises(s).forEach((r) => tween({ clock, at: 0, dur: 400, ease: EASE.quartIn, update: (q) => { r.style.opacity = String(1 - q); } }));
   };
   const tick = (now) => {
     const p = clamp((now - t0) / DUR);
@@ -121,11 +122,22 @@ const slider = (sec, { slide, title, img, inDelay }) => {
     cur = next;
     label();
     fill.style.transform = 'scaleX(0)';
-    tween({ clock, at: 0, dur: 1100, ease: EASE.inOut, update: (p) => { clip(ia, 100 - 100 * p, 'l'); clip(ib, 100 - 100 * p, 'r'); } })
-      .then(() => { a.classList.remove('is-active', 'is-leaving'); ia.style.clipPath = ''; ib.style.clipPath = ''; });
+    // the edge sweeps right to left; the old picture grows from its right edge while the new one settles from 1.5
+    // onto its left edge, both on the wipe's own curve
+    const pa = ia.querySelector('img'), pb = ib.querySelector('img');
+    pa.style.transformOrigin = '100% 50%';
+    pb.style.transformOrigin = '0% 50%';
+    tween({ clock, at: 0, dur: 1220, ease: EASE.wipe, update: (p) => {
+      clip(ia, 100 - 100 * p, 'l'); clip(ib, 100 - 100 * p, 'r');
+      pa.style.transform = `scale(${1 + 0.5 * p})`; pb.style.transform = `scale(${1.5 - 0.5 * p})`;
+    } })
+      .then(() => {
+        a.classList.remove('is-active', 'is-leaving'); ia.style.clipPath = ''; ib.style.clipPath = '';
+        for (const pic of [pa, pb]) { pic.style.transform = ''; pic.style.transformOrigin = ''; }
+      });
     playIn(b, clock, inDelay);
     restart(); // the timer for the new slide runs from the moment it is chosen
-    setTimeout(() => { busy = false; }, 1100);
+    setTimeout(() => { busy = false; }, 1220);
   };
   sec.querySelector('.pag-prev').addEventListener('click', () => go(cur - 1));
   sec.querySelector('.pag-next').addEventListener('click', () => go(cur + 1));

@@ -28,6 +28,8 @@ export const EASE = {
   archA: bezier(0.75, 0.1, 0.3, 0.9),
   archB: bezier(0.45, 0.3, 0, 0.9),
   zoom: bezier(0.45, 0, 0.15, 1),
+  quartIn: (x) => x * x * x * x,
+  wipe: bezier(0.76, 0, 0.24, 1),
 };
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -107,10 +109,10 @@ export const charsIn = (el, { at, stagger, lineGap = 0, dur = 1000, clock }) => 
 };
 
 // letters turn away edge-on and lift half a line while they fade (the reverse of charsIn)
-export const charsOut = (el, { at = 0, stagger = 25, dur = 330, clock }) => {
+export const charsOut = (el, { at = 0, stagger = 25, dur = 330, ease = EASE.in3, clock }) => {
   const drop = halfLine(el);
   const chars = linesOf(el).flat();
-  return Promise.all(chars.map((c, i) => tween({ at: at + i * stagger, dur, ease: EASE.in3, clock, update: (p) => {
+  return Promise.all(chars.map((c, i) => tween({ at: at + i * stagger, dur, ease, clock, update: (p) => {
     c.style.transform = `translateY(${-p * drop}px) rotateY(${-90 * p}deg)`;
     c.style.opacity = String(1 - p);
   } })));

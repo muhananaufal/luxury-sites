@@ -1,0 +1,168 @@
+[
+  {
+    "name": "benefits next",
+    "scroll": {
+      "orig": 4320,
+      "clone": 4320
+    },
+    "settle": 5000,
+    "click": {
+      "orig": ".benefits-s .pag_next",
+      "clone": ".benefits .pag-next"
+    },
+    "watch": [
+      {
+        "label": "outChar",
+        "orig": ".benefits-cms_list_item:nth-child(1) h3.b-desk .split-char",
+        "clone": ".ben-slide:nth-child(1) .ben-title .split-char"
+      },
+      {
+        "label": "inChar",
+        "orig": ".benefits-cms_list_item:nth-child(2) h3.b-desk .split-char",
+        "clone": ".ben-slide:nth-child(2) .ben-title .split-char"
+      },
+      {
+        "label": "outImg",
+        "orig": ".benefits-cms_list_item:nth-child(1) .img-w",
+        "clone": ".ben-slide:nth-child(1) .ben-img"
+      },
+      {
+        "label": "inImg",
+        "orig": ".benefits-cms_list_item:nth-child(2) .img-w",
+        "clone": ".ben-slide:nth-child(2) .ben-img"
+      },
+      {
+        "label": "outLine",
+        "orig": ".benefits-cms_list_item:nth-child(1) .split-line",
+        "clone": ".ben-slide:nth-child(1) .ln > span"
+      },
+      {
+        "label": "inLine",
+        "orig": ".benefits-cms_list_item:nth-child(2) .split-line",
+        "clone": ".ben-slide:nth-child(2) .ln > span"
+      },
+      {
+        "label": "fill",
+        "orig": ".benefits-s .pag_progress_fill",
+        "clone": ".benefits .pag-fill"
+      },
+      {
+        "label": "outPic",
+        "orig": ".benefits-cms_list_item:nth-child(1) .img-w img",
+        "clone": ".ben-slide:nth-child(1) .ben-img img"
+      },
+      {
+        "label": "inPic",
+        "orig": ".benefits-cms_list_item:nth-child(2) .img-w img",
+        "clone": ".ben-slide:nth-child(2) .ben-img img"
+      },
+      {
+        "label": "nums",
+        "orig": ".benefits-s .pag .l1",
+        "clone": ".benefits .pag .n"
+      }
+    ]
+  },
+  {
+    "name": "benefits prev after next",
+    "scroll": {
+      "orig": 4320,
+      "clone": 4320
+    },
+    "settle": 5000,
+    "pre": {
+      "orig": ".benefits-s .pag_next",
+      "clone": ".benefits .pag-next"
+    },
+    "click": {
+      "orig": ".benefits-s .pag_prev",
+      "clone": ".benefits .pag-prev"
+    },
+    "watch": [
+      {
+        "label": "inChar",
+        "orig": ".benefits-cms_list_item:nth-child(1) h3.b-desk .split-char",
+        "clone": ".ben-slide:nth-child(1) .ben-title .split-char"
+      },
+      {
+        "label": "inLine",
+        "orig": ".benefits-cms_list_item:nth-child(1) .split-line",
+        "clone": ".ben-slide:nth-child(1) .ln > span"
+      },
+      {
+        "label": "outChar",
+        "orig": ".benefits-cms_list_item:nth-child(2) h3.b-desk .split-char",
+        "clone": ".ben-slide:nth-child(2) .ben-title .split-char"
+      },
+      {
+        "label": "inImg",
+        "orig": ".benefits-cms_list_item:nth-child(1) .img-w",
+        "clone": ".ben-slide:nth-child(1) .ben-img"
+      },
+      {
+        "label": "inImgPic",
+        "orig": ".benefits-cms_list_item:nth-child(1) .img-w img",
+        "clone": ".ben-slide:nth-child(1) .ben-img img"
+      }
+    ]
+  },
+  {
+    "name": "types next",
+    "scroll": {
+      "orig": 12074,
+      "clone": 12074
+    },
+    "settle": 5000,
+    "click": {
+      "orig": ".apart-type-s .pag_next",
+      "clone": ".types .pag-next"
+    },
+    "watch": [
+      {
+        "label": "outChar",
+        "orig": ".apart-type-cms_list_item:nth-child(1) [data-slider=h] .split-char",
+        "clone": ".at-slide:nth-child(1) .at-title .split-char"
+      },
+      {
+        "label": "inChar",
+        "orig": ".apart-type-cms_list_item:nth-child(2) [data-slider=h] .split-char",
+        "clone": ".at-slide:nth-child(2) .at-title .split-char"
+      },
+      {
+        "label": "outLine",
+        "orig": ".apart-type-cms_list_item:nth-child(1) .split-line",
+        "clone": ".at-slide:nth-child(1) .ln > span"
+      },
+      {
+        "label": "inLine",
+        "orig": ".apart-type-cms_list_item:nth-child(2) .split-line",
+        "clone": ".at-slide:nth-child(2) .ln > span"
+      },
+      {
+        "label": "outCtn",
+        "orig": ".apart-type-cms_list_item:nth-child(1) [data-slider=ctn]",
+        "clone": ".at-slide:nth-child(1) [data-rise]"
+      },
+      {
+        "label": "inCtn",
+        "orig": ".apart-type-cms_list_item:nth-child(2) [data-slider=ctn]",
+        "clone": ".at-slide:nth-child(2) [data-rise]"
+      },
+      {
+        "label": "inImg",
+        "orig": ".apart-type-cms_list_item:nth-child(2) [data-slider=img]",
+        "clone": ".at-slide:nth-child(2) .at-img"
+      },
+      {
+        "label": "inPic",
+        "orig": ".apart-type-cms_list_item:nth-child(2) [data-slider=img] img",
+        "clone": ".at-slide:nth-child(2) .at-img img"
+      },
+      {
+        "label": "outPic",
+        "orig": ".apart-type-cms_list_item:nth-child(1) [data-slider=img] img",
+        "clone": ".at-slide:nth-child(1) .at-img img"
+      }
+    ]
+  }
+]

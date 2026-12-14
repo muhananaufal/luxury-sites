@@ -4,6 +4,7 @@
 //
 // Usage: node tools/click-trace.mjs <pairs.json> <origUrl> <cloneUrl> [--ms 2600] [--wait 9000] [--width 1440] [--height 900] [--name substr]
 //   pairs.json: [{ "name": "menu open", "click": { "orig": sel, "clone": sel }, "pre": { "orig": sel, "clone": sel }?,
+//                  "scroll": { "orig": y, "clone": y }? (wheel down first), "settle": ms?,
 //                  "watch": [{ "label": "item", "orig": sel, "clone": sel }] }]
 //   Every element a watch selector matches is traced (up to 12). For each one the output gives when it starts and
 //   stops changing, and the value at the start, at 25/50/75 % of that time, and at the end, per property.
@@ -32,6 +33,12 @@ const trace = async (browser, url, side, pair) => {
   await page.waitForTimeout(wait);
   await page.mouse.move(width / 2, height - 5);
   await page.evaluate(() => { for (const b of document.querySelectorAll('button, a, span')) if (/^(okay|ok|accept)$/i.test((b.textContent || '').trim()) && b.closest('[class*=cookie]') && !b.children.length) { b.click(); break; } });
+  // "scroll": { "orig": y, "clone": y } wheels the page down to y first, so its own scroll code (reveals, sliders) runs
+  if (pair.scroll) {
+    let y = 0; const to = pair.scroll[side];
+    while (y < to) { const d = Math.min(240, to - y); await page.mouse.wheel(0, d); y += d; await page.waitForTimeout(30); }
+    await page.waitForTimeout(pair.settle || 4000);
+  }
   if (pair.pre) { await page.locator(pair.pre[side]).first().click(); await page.waitForTimeout(2500); }
   const watch = pair.watch.map((w) => ({ label: w.label, sel: w[side] }));
   await page.evaluate(({ watch, PROPS }) => {
