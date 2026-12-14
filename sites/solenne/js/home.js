@@ -177,7 +177,7 @@ const amenities = (sec) => {
   const items = [...sec.querySelectorAll('.am-item')];
   const tabs = [...sec.querySelectorAll('.am-tab')];
   const hl = sec.querySelector('.am-tabs-hl');
-  let cur = 0, busy = false, shown = false;
+  let cur = 0, busy = false;
   const lines = (it) => [...it.querySelectorAll('[data-lines]')].map((p) => splitLines(p));
   const hide = (it) => lines(it).flat().forEach((l) => { l.style.transform = 'translateY(110%)'; });
   // lines come in one after another, title first, 0.1s apart (measured on the reference)
@@ -219,13 +219,21 @@ const amenities = (sec) => {
     show(b, clock, 790);
   };
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
-  document.fonts.ready.then(() => { if (!shown) hide(items[0]); });
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting || shown) return;
-    shown = true;
-    show(items[0], performance.now(), 200);
-  }, { threshold: 0.5 });
-  io.observe(sec);
+  // the first item's text is revealed like any other text on the reference: each block on its own entry, 0.26s
+  // after it comes into view, its lines 0.1s apart
+  const firstBlocks = [...items[0].querySelectorAll('[data-lines]')];
+  const played = new Set();
+  document.fonts.ready.then(() => firstBlocks.forEach((p) => { if (!played.has(p)) splitLines(p).forEach((l) => { l.style.transform = 'translateY(110%)'; }); }));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      played.add(e.target);
+      const clock = performance.now();
+      splitLines(e.target).forEach((l, i) => tween({ clock, at: 260 + i * 100, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 110}%)`; } }));
+    }
+  }, { rootMargin: '0px 0px -5% 0px' });
+  firstBlocks.forEach((p) => io.observe(p));
   return () => io.disconnect();
 };
 
