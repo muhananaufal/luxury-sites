@@ -2,7 +2,7 @@
 // Timings were measured on the reference page (ms after DOMContentLoaded) and are replayed from our own start.
 import Lenis from 'lenis';
 import { chromeHTML, preloaderHTML, flowerHTML, setupMenu } from './chrome.js';
-import { EASE, tween, wait, u, split, linesOf, hideChars, charsIn } from './anim.js';
+import { EASE, tween, wait, u, riseY, split, linesOf, hideChars, charsIn } from './anim.js';
 import { setupReveals } from './motion.js';
 import { initHome, initClose } from './home.js';
 import { initApartments } from './apartments.js';
@@ -89,14 +89,14 @@ const playPreloader = async () => {
   heroSplits.forEach(hideChars);
   const tabs = hero && hero.querySelector('.hero-tabs');
   const master = hero && hero.querySelector('.hero-bg .master');
-  if (tabs) { tabs.style.opacity = '0'; tabs.style.transform = `translate(-50%, ${48 * u()}px)`; }
+  if (tabs) { tabs.style.opacity = '0'; tabs.style.transform = `translate(-50%, ${riseY()}px)`; }
   if (master) master.style.transform = 'scale(0.75)';
 
   await document.fonts.ready;
   // times below are ms after DOMContentLoaded, as measured on the reference (its purple sheet stays empty for 1.8 s)
   const clock = Math.max(performance.now(), T0);
 
-  tween({ clock, at: 1872, dur: 1150, ease: EASE.rise, update: (p) => { logo.style.opacity = String(p); logo.style.transform = `translateY(${(1 - p) * 48 * u()}px)`; } });
+  tween({ clock, at: 1872, dur: 1150, ease: EASE.rise, update: (p) => { logo.style.opacity = String(p); logo.style.transform = `translateY(${(1 - p) * riseY()}px)`; } });
   const [sideL, plTitle, plScript, sideR] = ['.pl-side.l', '.pl-title', '.pl-script', '.pl-side.r'].map((s) => pre.querySelector(s));
   charsIn(sideL, { clock, at: 2170, stagger: 50 });
   charsIn(sideR, { clock, at: 2400, stagger: 50 });
@@ -112,7 +112,7 @@ const playPreloader = async () => {
   tween({ clock, at: 9560, dur: 1738, ease: EASE.archB, update: (p) => set(wA1 + (wB1 - wA1) * p, yA1 + (yB1 - yA1) * p) });
 
   // the page under the arch comes alive while the arch opens
-  if (tabs) tween({ clock, at: 9743, dur: 1000, ease: EASE.char, update: (p) => { tabs.style.opacity = String(p); tabs.style.transform = `translate(-50%, ${(1 - p) * 48 * u()}px)`; } });
+  if (tabs) tween({ clock, at: 9743, dur: 1000, ease: EASE.char, update: (p) => { tabs.style.opacity = String(p); tabs.style.transform = `translate(-50%, ${(1 - p) * riseY()}px)`; } });
   for (const el of heroSplits) charsIn(el, { clock, at: 9800, stagger: el.dataset.split === 'x' ? 100 : 50, lineGap: 60 });
   if (master) tween({ clock, at: 10000, dur: 1050, ease: EASE.zoom, update: (p) => { master.style.transform = `scale(${0.75 + 0.25 * p})`; } });
   setTimeout(() => { ringStart = performance.now(); }, Math.max(0, clock + 9793 - performance.now()));
@@ -166,7 +166,7 @@ const swap = async (url, push) => {
   setTimeout(() => setTheme(main), Math.max(0, clock + 1289 - performance.now()));
   tween({ clock, at: 960, dur: 600, ease: EASE.pageIn, update: (p) => { main.style.opacity = String(p); } }).then(() => { main.style.opacity = ''; });
   const lifts = main.querySelectorAll('.apts-body');
-  lifts.forEach((el) => tween({ clock, at: 1000, dur: 1000, ease: EASE.char, update: (p) => { el.style.opacity = String(p); el.style.transform = `translateY(${(1 - p) * 48 * u()}px)`; } }));
+  lifts.forEach((el) => tween({ clock, at: 1000, dur: 1000, ease: EASE.char, update: (p) => { el.style.opacity = String(p); el.style.transform = `translateY(${(1 - p) * riseY()}px)`; } }));
   const splits = [...main.querySelectorAll('[data-split]:not([data-own])')];
   await Promise.all(splits.map((el) => charsIn(el, { clock, at: 1100, stagger: 50 })));
   swapping = false;
