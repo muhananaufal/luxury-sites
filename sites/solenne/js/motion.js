@@ -68,12 +68,17 @@ export const play = (el, delay = Number(el.dataset.delay || 0)) => {
 export const setupReveals = (scope) => {
   const els = [...scope.querySelectorAll('[data-reveal]')];
   if (reduced) return () => {};
-  els.forEach(prepare);
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); play(e.target); }
-  }, { rootMargin: '0px 0px -12% 0px' });
-  els.forEach((el) => io.observe(el));
-  return () => io.disconnect();
+  let io = null, dead = false;
+  // lines are cut by measuring words, so wait for the real fonts first
+  document.fonts.ready.then(() => {
+    if (dead) return;
+    els.forEach(prepare);
+    const hit = (entries, obs) => { for (const e of entries) if (e.isIntersecting) { obs.unobserve(e.target); play(e.target); } };
+    // a rising element starts 48u low, so it is watched against the full viewport
+    io = [new IntersectionObserver(hit, { rootMargin: '0px 0px -5% 0px' }), new IntersectionObserver(hit)];
+    els.forEach((el) => io[el.dataset.reveal === 'rise' ? 1 : 0].observe(el));
+  });
+  return () => { dead = true; io?.forEach((o) => o.disconnect()); };
 };
 
 export { split };

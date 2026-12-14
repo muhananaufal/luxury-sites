@@ -7,6 +7,10 @@ import { markSVG } from './chrome.js';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const HERO_OUT = bezier(0.26, 0.14, 0.24, 1.02);
 const HERO_ZOOM = bezier(0.98, 0, 0.54, 0.88);
+const TRACK = bezier(0.3, 0, 0.74, 1.06);
+const WIPE = bezier(0.72, 0.1, 0.34, 0.9);
+const DRAW = bezier(0.56, 0.34, 0.2, 0.7);
+const span = (t, a, b) => clamp((t - a) / (b - a));
 const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 
 /* ---------- the title round the arch: every letter placed on the circle and turned to face out ---------- */
@@ -63,7 +67,7 @@ const slider = (sec) => {
     // the boundary is a slanted line: x at the top, 1.25x at the bottom; side 'l' keeps what is left of it
     img.style.clipPath = side === 'l'
       ? `polygon(0% 0%, ${x}% 0%, ${x * 1.25}% 100%, 0% 100%)`
-      : `polygon(${x}% 0%, 100% 0%, ${100 + (100 - x) / 100}% 100%, ${x * 1.25}% 100%)`;
+      : `polygon(${x}% 0%, 100% 0%, ${100 + x / 100}% 100%, ${x * 1.25}% 100%)`;
   };
   slides.forEach((s) => { s.querySelectorAll('[data-lines]').forEach((p) => p.dataset.pending = '1'); });
   const linesIn = (s, clock, at) => s.querySelectorAll('[data-lines]').forEach((p, k) => splitLines(p).forEach((l, i) => {
@@ -154,11 +158,40 @@ export const initHome = (main, lenis) => {
   const quote = main.querySelector('.quote');
   const quoteImg = quote.querySelector('.quote-img img');
   const sDown = document.querySelector('.s-down');
-  const mark = main.querySelector('[data-mark]');
-  if (mark && !mark.firstChild) mark.innerHTML = markSVG();
+  main.querySelectorAll('[data-mark]').forEach((m) => { if (!m.firstChild) m.innerHTML = markSVG(); });
   const arcLayout = arcText(main.querySelector('[data-arc-text]'));
+  const loc = main.querySelector('.loc');
+  const track = loc.querySelector('.loc-track');
+  const info = loc.querySelector('.loc-info');
+  const lines = [...loc.querySelectorAll('.loc-title .ln-x')];
+  const locImg = loc.querySelector('.loc-img');
+  const locPic = locImg.querySelector('img');
+  const pathSvg = loc.querySelector('.loc-path svg');
+  const [f1, f2, f3] = ['.loc-f1', '.loc-f2', '.loc-f3'].map((s) => loc.querySelector(s));
   let tops = {};
-  const measure = () => { tops = { arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight }; };
+  const measure = () => {
+    tops = { arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth };
+  };
+  // the sideways strip: every value below follows the raw progress t through the pinned stretch
+  const runLoc = (y, vh, U) => {
+    const t = clamp((y - tops.loc) / (tops.locH - vh));
+    track.style.transform = `translate3d(${-(tops.trackW - innerWidth) * Math.min(1, TRACK(t))}px, 0, 0)`;
+    const a = clamp((y - (tops.loc - vh)) / vh), b = span(y, tops.loc - vh / 3, tops.loc);
+    info.style.transform = `translate3d(0, ${-200 * U * (1 - a)}px, 0) scale(${0.75 + 0.25 * b})`;
+    info.style.opacity = String(b);
+    const [l1, l2, l3] = lines;
+    l1.style.transform = `translateX(${(-33.8 + 67.6 * t) * U}px)`;
+    l2.style.transform = `translateX(${(148 - 296 * t) * U}px)`;
+    l3.style.transform = `translateX(${(-111.6 + 297.6 * t) * U}px)`;
+    const x = 1 - WIPE(span(t, 0.277, 0.526));
+    locImg.style.clipPath = x > 0 ? `polygon(${x * 100}% 0%, 100% 0%, ${100 + x}% 100%, ${x * 125}% 100%)` : '';
+    locPic.style.transform = x > 0 ? `translateX(${148 * U * x}px) scale(${1 + 0.5 * x})` : '';
+    const d = DRAW(span(t, 0.664, 0.972));
+    pathSvg.style.clipPath = `inset(-20% ${(1 - d) * 100}% -20% 0%)`;
+    f1.style.transform = `translate3d(0, ${(-80 + 160 * span(y, tops.loc - 1.427 * vh, tops.loc + 0.882 * vh)) * U}px, 0)`;
+    f2.style.transform = `translate3d(0, ${(-80 + 160 * span(t, 0, 0.5)) * U}px, 0)`;
+    f3.style.transform = `translate3d(0, ${(-80 + 160 * span(t, 0.55, 1)) * U}px, 0)`;
+  };
 
   const run = () => {
     const y = lenis.scroll, vh = innerHeight, U = u();
@@ -170,6 +203,7 @@ export const initHome = (main, lenis) => {
     const q = Math.max(0, y - (tops.quote + tops.quoteH - vh));
     quoteImg.style.transform = q > 0 ? `translate3d(0, ${q * 0.24}px, 0)` : '';
     if (sDown) sDown.style.opacity = String(1 - clamp(y / (0.2 * vh)));
+    runLoc(y, vh, U);
   };
   measure();
   run();

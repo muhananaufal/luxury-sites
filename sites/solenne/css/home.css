@@ -100,3 +100,56 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .quote-text .sxb { text-indent: 0; }
 .quote-text .sxb .ln:first-child, .quote-text .sxb:not([data-lines-done]) { text-indent: calc(152 * var(--u) / 0.64); }
 .quote-by { width: calc(440 * var(--u)); margin-top: calc(64 * var(--u)); }
+
+/* ---------- location: a pinned strip that travels sideways ---------- */
+.loc { position: relative; z-index: 2; height: calc(5016 * var(--u)); background: var(--cream); color: var(--navy); }
+.loc-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.loc-track { position: absolute; left: 0; top: 0; height: 100%; display: flex; padding: 0 calc(48 * var(--u)); will-change: transform; }
+.loc-track > div { position: relative; height: 100%; flex: none; }
+.loc-p1 { width: calc(1504 * var(--u)); }
+.loc-p2 { width: calc(1960 * var(--u)); }
+.loc-p3 { width: calc(1504 * var(--u)); }
+.loc .flower { position: absolute; width: calc(800 * var(--u)); height: calc(800 * var(--u)); z-index: 2; pointer-events: none; }
+.loc-f1 { left: calc(-112 * var(--u)); top: calc(-96 * var(--u)); }
+.loc-f1 > svg { transform: scaleX(-1); }
+.loc-f2 { left: calc(-224 * var(--u)); top: calc(344 * var(--u)); }
+.loc-f2 > svg { transform: rotate(180deg); }
+.loc-f3 { left: calc(816 * var(--u)); top: calc(-144 * var(--u)); }
+
+.loc .flower > svg { width: 100%; height: 100%; display: block; }
+.loc-info { position: absolute; inset: 0; text-align: center; transform-origin: 50% 50%; }
+.loc-kicker { position: absolute; left: 50%; top: calc(392 * var(--u)); width: calc(288 * var(--u)); transform: translateX(-50%); }
+.loc-lead { position: absolute; left: 50%; top: calc(440 * var(--u)); width: calc(896 * var(--u)); transform: translateX(-50%); line-height: calc(56 * var(--u)); }
+.loc-body { position: absolute; left: 50%; top: calc(782 * var(--u)); width: calc(288 * var(--u)); transform: translateX(-50%); }
+.loc-mark { position: absolute; left: 50%; top: calc(902 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-left: calc(-24 * var(--u)); }
+.loc-mark svg, .stop .mark svg { width: 100%; height: 100%; display: block; }
+.loc-region { position: absolute; left: calc(152 * var(--u)); top: calc(486 * var(--u)); width: calc(288 * var(--u)); text-align: center; }
+.t-c1 .sx { letter-spacing: calc(31.25 * var(--u)); }
+.loc-title { position: absolute; left: calc(304 * var(--u)); top: calc(248 * var(--u)); width: calc(744 * var(--u)); }
+.loc-title .ln-x { display: block; white-space: nowrap; will-change: transform; }
+.loc-title .ln-x .sx { transform-origin: 0 50%; }
+.loc-title .l1 { padding-left: calc(68 * var(--u)); }
+.loc-title .l2 { padding-left: calc(152 * var(--u)); }
+.loc-img { position: absolute; left: calc(760 * var(--u)); top: calc(48 * var(--u)); width: calc(592 * var(--u)); height: calc(904 * var(--u)); overflow: hidden; }
+.loc-img img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.loc-txt { position: absolute; left: calc(1368 * var(--u)); top: calc(824 * var(--u)); width: calc(440 * var(--u)); }
+.loc-txt h3 { white-space: nowrap; }
+.loc-txt h3 .sx { transform-origin: 0 50%; }
+.loc-txt p { margin-top: calc(16 * var(--u)); }
+.loc-btn { position: absolute; left: calc(1712 * var(--u)); top: calc(449 * var(--u)); }
+.loc-title2 { position: absolute; left: calc(304 * var(--u)); top: calc(262 * var(--u)); width: calc(896 * var(--u)); text-align: center; }
+.loc-title2 .row { display: block; white-space: nowrap; }
+.loc-title2 .r2 { margin-top: calc(67 * var(--u)); }
+.loc-title2 .script { position: absolute; left: 0; right: 0; top: calc(62 * var(--u)); font-size: calc(120 * var(--u)); line-height: calc(120 * var(--u)); text-transform: none; transform: rotate(-12deg); }
+.loc-path { position: absolute; left: calc(152 * var(--u)); top: calc(719 * var(--u)); width: calc(1200 * var(--u)); height: calc(233 * var(--u)); }
+.loc-path svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.loc-path path { fill: none; stroke: var(--navy); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.stops { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.stop { position: absolute; width: 1px; height: 1px; }
+.stop > span { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+.stop > span:first-child { bottom: calc(32 * var(--u)); }
+.stop > span.reg { bottom: calc(18 * var(--u)); font-weight: 400; }
+.stop i { position: absolute; left: calc(-3 * var(--u)); top: calc(-3 * var(--u)); width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: var(--navy); }
+.stop.home .mark { position: absolute; left: calc(-16 * var(--u)); bottom: calc(14 * var(--u)); width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
+.stop.home i { display: none; }
+.btn-circle.on-light { color: var(--navy); }
