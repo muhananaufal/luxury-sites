@@ -176,14 +176,17 @@ html:not(.is-loading) .preloader { display: none; }
 /* ---------- page swap ---------- */
 .page { position: relative; }
 .flower { position: absolute; pointer-events: none; }
-.flower svg { width: 100%; height: 100%; overflow: visible; }
-.flower .sway { transform-origin: 85% 15%; animation: sway 9s ease-in-out infinite alternate; }
+/* the turn of each flower box sits on .fl-rot (about its centre); the picture inside sways about the spray's root.
+   The picture is 1000 units drawn over an 800-unit box, so it overhangs by 12.5% each side, and the root (680, 120)
+   falls at 78% 22% of it. */
+.flower .fl-rot { position: absolute; inset: 0; display: block; }
+.flower .fl-img { position: absolute; left: -12.5%; top: -12.5%; width: 125%; height: 125%; max-width: none; display: block; user-select: none; transform-origin: 78% 22%; animation: sway 9s ease-in-out infinite alternate; will-change: transform; }
 @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 
 .study-note { position: fixed; right: calc(16 * var(--u)); bottom: calc(12 * var(--u)); z-index: 1300; opacity: 0.55; font-size: 10px; letter-spacing: 0.04em; font-family: var(--sans); color: inherit; mix-blend-mode: difference; color: #fff; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .flower .sway { animation: none; }
+  .flower .fl-img { animation: none; }
 }
 
 /* preloader frame: four rules inset 24u with cut corners */

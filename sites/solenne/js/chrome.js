@@ -127,7 +127,16 @@ export const flowerSVG = (seed = 1) => {
       }
     }
   }
-  return `<svg viewBox="0 0 800 800" aria-hidden="true"><defs>${defs}</defs><g class="sway">${stems}${back}${front}</g></svg>`;
+  // drawn on a 1000-unit canvas around the 800-unit box: the sprays reach past its edges
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 1000 1000" width="1000" height="1000"><defs>${defs}</defs>${stems}${back}${front}</svg>`;
+};
+
+// Each flower holds about seven thousand shapes. Kept as live SVG, every one of them was painted again on every
+// frame it moved; drawn once into a picture, moving it costs the compositor almost nothing.
+const flowerUrls = new Map();
+export const flowerHTML = (seed = 1) => {
+  if (!flowerUrls.has(seed)) flowerUrls.set(seed, URL.createObjectURL(new Blob([flowerSVG(seed)], { type: 'image/svg+xml' })));
+  return `<span class="fl-rot"><img class="fl-img" src="${flowerUrls.get(seed)}" alt="" draggable="false"></span>`;
 };
 
 /* ---------- phone menu: a purple screen with the four ways on ---------- */
