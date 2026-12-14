@@ -283,3 +283,52 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .archi-by p { margin: 0; }
 .archi-btn { position: absolute; left: calc(1000 * var(--u)); top: calc(168 * var(--u)); }
 .archi-dark { position: absolute; left: 0; right: 0; top: 150vh; bottom: 0; pointer-events: none; }
+
+/* ---------- developer: four facts that open like an accordion ---------- */
+.dev { position: relative; z-index: 4; background: var(--cream); color: var(--navy); padding: calc(48 * var(--u)) 0 calc(160 * var(--u)); text-align: center; overflow: clip; }
+.dev-k { width: calc(192 * var(--u)); margin: 0 auto calc(48 * var(--u)); }
+.dev .line-v { height: calc(208 * var(--u)); margin: 0 auto calc(64 * var(--u)); background: var(--navy); }
+.dev-list { position: relative; z-index: 1; width: calc(896 * var(--u)); margin: 0 auto; }
+.dev-name { display: flex; justify-content: center; width: 100%; height: calc(88 * var(--u)); color: inherit; }
+.dev-label { display: flex; justify-content: center; white-space: nowrap; }
+/* the mark sits inside the narrowed word, so it is widened back to a true square */
+.dev-ico { display: inline-block; vertical-align: top; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin: calc(4 * var(--u)) 0 0 calc(4 * var(--u) / 0.64); transform: scaleX(1.5625); transform-origin: 0 50%; transition: transform 0.8s var(--ease-out2); }
+.dev-ico svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.dev-card.is-open .dev-ico { transform: scaleX(1.5625) rotate(-45deg); }
+.dev-info { height: 0; overflow: hidden; transition: height 0.8s var(--ease-out2); }
+.dev-in { padding: calc(32 * var(--u)) 0 calc(48 * var(--u)); }
+.dev-in p { width: calc(592 * var(--u)); margin: 0 auto; }
+.dev-rule { display: block; width: calc(64 * var(--u)); height: 1px; margin: calc(32 * var(--u)) auto 0; background: var(--navy); }
+.dev-f { left: calc(912 * var(--u)); top: 0; width: calc(800 * var(--u)); height: calc(800 * var(--u)); }
+.dev-f > svg { transform: rotate(45deg); }
+
+/* ---------- call to action: a purple close that folds into a card as the footer arrives ---------- */
+.cta { position: relative; z-index: 5; background: var(--purple); height: calc(100vh + 754 * var(--u)); margin-bottom: calc(50vh - 754 * var(--u)); color: #fff; text-align: center; }
+.cta-c { position: absolute; inset: 0; overflow: hidden; background: var(--purple); }
+.cta-bg { position: absolute; inset: 0; overflow: hidden; }
+.cta-bg img { position: absolute; left: 0; top: -20%; width: 100%; height: 140%; object-fit: cover; will-change: transform; }
+.cta-bg i { position: absolute; left: 0; width: 100%; }
+.cta-bg .g1 { top: 0; height: calc(432 * var(--u)); background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0)); }
+.cta-bg .g2 { top: 0; height: 100%; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)); }
+.cta-k { position: relative; width: calc(592 * var(--u)); margin: calc(48 * var(--u)) auto 0; }
+.cta-title { position: relative; width: calc(560 * var(--u)); margin: calc(272 * var(--u)) auto 0; }
+.cta-title .sxb { text-align: center; }
+.cta-sub { position: relative; margin: calc(32 * var(--u)) 0 0; display: flex; justify-content: center; }
+.cta-btn { position: relative; display: flex; justify-content: center; margin-top: calc(160 * var(--u)); }
+
+/* ---------- footer ---------- */
+.foot { position: relative; z-index: 4; height: 100vh; background: var(--purple); color: #fff; text-align: center; }
+.foot-s { position: absolute; inset: 0; padding-top: calc(342 * var(--u)); transform-origin: 50% 50%; will-change: transform, opacity; }
+.foot-mark { display: block; width: calc(64 * var(--u)); height: calc(64 * var(--u)); margin: 0 auto; }
+.foot-mark svg { width: 100%; height: 100%; display: block; }
+.foot-phone { display: flex; justify-content: center; margin-top: calc(32 * var(--u)); }
+.foot-addr { width: calc(192 * var(--u)); margin: calc(48 * var(--u)) auto 0; }
+.foot-addr p, .foot-b p { margin: 0; }
+.foot-addr .reg { margin-bottom: calc(4 * var(--u)); }
+.foot-b { position: absolute; left: calc(352 * var(--u)); right: calc(352 * var(--u)); bottom: calc(48 * var(--u)); display: flex; justify-content: space-between; align-items: flex-end; text-align: left; }
+.foot-legal { margin-top: calc(12 * var(--u)) !important; }
+.foot-legal a:hover { text-decoration: underline; }
+.foot-credit { text-align: right; }
+.foot-top { position: absolute; left: calc(48 * var(--u)); bottom: calc(48 * var(--u)); width: calc(136 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); color: #fff; }
+.foot-top .word { writing-mode: vertical-rl; transform: rotate(180deg); }
+.foot-top svg { width: calc(12 * var(--u)); height: calc(48 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1; }
