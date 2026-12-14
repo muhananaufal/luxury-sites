@@ -187,7 +187,7 @@
   .am-desc .sxb .ln:first-child, .am-desc .sxb:not([data-lines-done]) { text-indent: calc(96 * var(--u) / 0.64); }
   .am-tabs { left: calc(120 * var(--u)); top: calc(120 * var(--u)); width: calc(272 * var(--u)); }
   .am-tabs-line { left: calc(-16 * var(--u)); }
-  .am-tab { height: calc(28 * var(--u)); }
+  .am-tab, .am-tabs-hl { height: calc(28 * var(--u)); }
   .am-btn { display: none; }
 
   /* ---------- interiors ---------- */

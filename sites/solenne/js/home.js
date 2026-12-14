@@ -176,12 +176,14 @@ const slider = (sec, { slide, title, img, inDelay }) => {
 const amenities = (sec) => {
   const items = [...sec.querySelectorAll('.am-item')];
   const tabs = [...sec.querySelectorAll('.am-tab')];
+  const hl = sec.querySelector('.am-tabs-hl');
   let cur = 0, busy = false, shown = false;
   const lines = (it) => [...it.querySelectorAll('[data-lines]')].map((p) => splitLines(p));
   const hide = (it) => lines(it).flat().forEach((l) => { l.style.transform = 'translateY(110%)'; });
-  const show = (it, clock, at) => lines(it).forEach((ls, k) => ls.forEach((l, i) => {
-    tween({ clock, at: at + k * 50 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 110}%)`; } });
-  }));
+  // lines come in one after another, title first, 0.1s apart (measured on the reference)
+  const show = (it, clock, at) => lines(it).flat().forEach((l, n) => {
+    tween({ clock, at: at + n * 100, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 110}%)`; } });
+  });
   const go = (to) => {
     if (busy || to === cur) return;
     busy = true;
@@ -194,18 +196,27 @@ const amenities = (sec) => {
     hide(b);
     a.classList.add('is-leaving'); a.style.zIndex = '1';
     b.classList.add('is-active'); b.style.zIndex = '2';
-    lines(a).flat().forEach((l, i) => tween({ clock, at: i * 30, dur: 450, ease: EASE.in3, update: (q) => { l.style.transform = `translateY(${-q * 110}%)`; } }));
-    const W = innerWidth;
-    tween({ clock, at: 0, dur: 1200, ease: EASE.inOut, update: (p) => {
+    // measured on the reference, the same change as the sliders: lines leave on x^4 over 0.4s, 48ms apart per block;
+    // the edge sweeps over 1.22s; the old picture grows from its right edge, the new one settles onto its left edge
+    lines(a).forEach((ls) => ls.forEach((l, i) => tween({ clock, at: i * 48, dur: 400, ease: EASE.quartIn, update: (q) => { l.style.transform = `translateY(${-q * 110}%)`; } })));
+    // the marker is one tab tall, so a step of 100% moves it by one tab at every width
+    const i0 = items.indexOf(a);
+    tween({ clock, at: 0, dur: 820, ease: EASE.wipe, update: (p) => { hl.style.transform = `translateY(${(i0 + (to - i0) * p) * 100}%)`; } });
+    const boxA = a.querySelector('.am-img'), picA = boxA.querySelector('img');
+    // the scroll parallax owns transform on these pictures, so the change uses the separate scale property
+    picA.style.transformOrigin = '100% 50%'; pic.style.transformOrigin = '0% 50%';
+    tween({ clock, at: 0, dur: 1220, ease: EASE.wipe, update: (p) => {
       const x = 100 - 100 * p;
       box.style.clipPath = `polygon(${x}% 0%, 100% 0%, ${100 + x / 100}% 100%, ${x * 1.25}% 100%)`;
-      pic.style.transform = `translateX(${0.25 * W * (1 - p)}px) scale(${1.5 - 0.5 * p})`;
+      boxA.style.clipPath = `polygon(0% 0%, ${x}% 0%, ${x * 1.25}% 100%, 0% 100%)`;
+      pic.style.scale = String(1.5 - 0.5 * p); picA.style.scale = String(1 + 0.5 * p);
     } }).then(() => {
-      box.style.clipPath = ''; pic.style.transform = '';
+      for (const el of [box, boxA]) el.style.clipPath = '';
+      for (const el of [pic, picA]) { el.style.scale = ''; el.style.transformOrigin = ''; }
       a.classList.remove('is-active', 'is-leaving'); a.style.zIndex = ''; b.style.zIndex = '';
       busy = false;
     });
-    show(b, clock, 820);
+    show(b, clock, 790);
   };
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
   document.fonts.ready.then(() => { if (!shown) hide(items[0]); });

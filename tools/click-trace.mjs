@@ -29,7 +29,7 @@ const PROPS = ['transform', 'opacity', 'clipPath', 'visibility', 'backgroundColo
 
 const trace = async (browser, url, side, pair) => {
   const page = await browser.newPage({ viewport: { width, height } });
-  await page.goto(url, { waitUntil: 'load', timeout: 90000 });
+  await page.goto(url, { waitUntil: process.env.GOTO || 'load', timeout: 90000 });
   await page.waitForTimeout(wait);
   await page.mouse.move(width / 2, height - 5);
   await page.evaluate(() => { for (const b of document.querySelectorAll('button, a, span')) if (/^(okay|ok|accept)$/i.test((b.textContent || '').trim()) && b.closest('[class*=cookie]') && !b.children.length) { b.click(); break; } });

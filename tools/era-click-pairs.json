@@ -164,5 +164,72 @@
         "clone": ".at-slide:nth-child(1) .at-img img"
       }
     ]
+  },
+  {
+    "name": "amenities tab 2",
+    "scroll": {
+      "orig": 13831,
+      "clone": 13831
+    },
+    "settle": 5000,
+    "click": {
+      "orig": ".amen-tabs-cms_list_item:nth-child(2) .amen-tab",
+      "clone": ".am-tab:nth-of-type(2)"
+    },
+    "watch": [
+      {
+        "label": "outLine",
+        "orig": ".amen-cms_list_item:nth-child(1) .split-line",
+        "clone": ".am-item:nth-child(1) .ln > span"
+      },
+      {
+        "label": "inLine",
+        "orig": ".amen-cms_list_item:nth-child(2) .split-line",
+        "clone": ".am-item:nth-child(2) .ln > span"
+      },
+      {
+        "label": "inBox",
+        "orig": ".amen-cms_list_item:nth-child(2) .amen-slide_img > .img-w",
+        "clone": ".am-item:nth-child(2) .am-img"
+      },
+      {
+        "label": "hilite",
+        "orig": ".amm-s_cms_tabs_line_hilight",
+        "clone": ".am-tabs-hl"
+      },
+      {
+        "label": "tab",
+        "orig": ".amen-tab",
+        "clone": ".am-tab"
+      },
+      {
+        "label": "outBox",
+        "orig": ".amen-cms_list_item:nth-child(1) .amen-slide_img > .img-w",
+        "clone": ".am-item:nth-child(1) .am-img"
+      }
+    ]
+  },
+  {
+    "name": "amenities back to 1",
+    "scroll": {
+      "orig": 13831,
+      "clone": 13831
+    },
+    "settle": 5000,
+    "pre": {
+      "orig": ".amen-tabs-cms_list_item:nth-child(2) .amen-tab",
+      "clone": ".am-tab:nth-of-type(2)"
+    },
+    "click": {
+      "orig": ".amen-tabs-cms_list_item:nth-child(1) .amen-tab",
+      "clone": ".am-tab:nth-of-type(1)"
+    },
+    "watch": [
+      {
+        "label": "inLine",
+        "orig": ".amen-cms_list_item:nth-child(1) .split-line",
+        "clone": ".am-item:nth-child(1) .ln > span"
+      }
+    ]
   }
 ]

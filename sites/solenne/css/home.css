@@ -218,8 +218,9 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .am-desc { margin: 0 0 0 calc(200 * var(--u)); width: calc(592 * var(--u)); }
 .am-desc .sxb .ln:first-child, .am-desc .sxb:not([data-lines-done]) { text-indent: calc(152 * var(--u) / 0.64); }
 .am-tabs { position: absolute; left: calc(1112 * var(--u)); top: calc(160 * var(--u)); width: calc(288 * var(--u)); }
-.am-tabs-line { position: absolute; left: calc(-16 * var(--u)); top: 0; width: 1px; height: 100%; background: #fff; }
-.am-tab { display: block; width: 100%; height: calc(40 * var(--u)); text-align: left; white-space: nowrap; opacity: 0.4; transition: opacity 0.5s var(--ease-out2); }
+.am-tabs-line { position: absolute; left: calc(-16 * var(--u)); top: 0; width: 1px; height: 100%; background: rgba(255, 255, 255, 0.2); }
+.am-tabs-hl { position: absolute; left: 0; top: 0; width: 100%; height: calc(40 * var(--u)); background: #fff; }
+.am-tab { display: block; width: 100%; height: calc(40 * var(--u)); text-align: left; white-space: nowrap; opacity: 0.4; transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
 .am-tab .sx { display: inline-block; transform-origin: 0 50%; }
 .am-tab:hover, .am-tab.is-active { opacity: 1; }
 .am-btn { position: absolute; left: calc(1112 * var(--u)); top: calc(743 * var(--u)); }
