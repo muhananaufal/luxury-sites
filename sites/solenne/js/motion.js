@@ -39,6 +39,17 @@ export const splitLines = (el) => {
   return [...el.querySelectorAll('.ln > span')];
 };
 
+// lines cut before the fonts arrived, or at another width, are cut again; each keeps whether it was shown or hidden
+export const resplitLines = (scope) => {
+  for (const el of scope.querySelectorAll('[data-lines-done]')) {
+    const first = el.querySelector('.ln > span');
+    const hidden = first && first.style.transform === 'translateY(100%)';
+    el.textContent = el.getAttribute('aria-label') || el.textContent;
+    delete el.dataset.linesDone;
+    splitLines(el).forEach((l) => { l.style.transform = hidden ? 'translateY(100%)' : ''; });
+  }
+};
+
 /* ---------- reveals ---------- */
 // kinds: rise (48u up and in), lines, chars (letters turn in), img (wipe up, picture settles from 1.5x),
 // line-v (a rule drawn downward), wipe-x (picture drawn from the left),
@@ -79,15 +90,27 @@ export const setupReveals = (scope) => {
   if (reduced) return () => {};
   let io = null, dead = false;
   // lines are cut by measuring words, so wait for the real fonts first
+  let lastW = innerWidth, t = 0;
+  const onResize = () => {
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    clearTimeout(t);
+    t = setTimeout(() => { if (!dead) resplitLines(scope); }, 200);
+  };
+  addEventListener('resize', onResize);
+  // a weight first used later (a bold label on a hidden slide) can arrive after the first cut
+  const onFonts = () => { clearTimeout(t); t = setTimeout(() => { if (!dead) resplitLines(scope); }, 50); };
+  document.fonts.addEventListener('loadingdone', onFonts);
   document.fonts.ready.then(() => {
     if (dead) return;
+    resplitLines(scope);
     els.forEach(prepare);
     const hit = (entries, obs) => { for (const e of entries) if (e.isIntersecting) { obs.unobserve(e.target); play(e.target); } };
     // a rising element starts 48u low, so it is watched against the full viewport
     io = [new IntersectionObserver(hit, { rootMargin: '0px 0px -5% 0px' }), new IntersectionObserver(hit)];
     els.forEach((el) => io[el.dataset.reveal === 'rise' ? 1 : 0].observe(el));
   });
-  return () => { dead = true; io?.forEach((o) => o.disconnect()); };
+  return () => { dead = true; clearTimeout(t); removeEventListener('resize', onResize); document.fonts.removeEventListener('loadingdone', onFonts); io?.forEach((o) => o.disconnect()); };
 };
 
 export { split };

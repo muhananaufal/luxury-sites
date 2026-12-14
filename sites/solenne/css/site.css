@@ -63,11 +63,13 @@ button { font: inherit; letter-spacing: inherit; text-transform: inherit; color:
 
 /* lines cut by script: each rises out of its own mask */
 .ln { display: block; overflow: hidden; }
-.ln > span { display: block; will-change: transform; }
+/* a cut line was measured to fit, so it never wraps again (a trailing letter-space can overrun by a fraction of a pixel) */
+.ln > span { display: block; white-space: nowrap; will-change: transform; }
 
 /* split text: every letter its own box, turned on its vertical axis while it fades */
 .split-line { display: block; }
 .split-char { display: inline-block; will-change: transform, opacity; }
+.split-word { display: inline-block; white-space: nowrap; }
 
 /* ---------- header (fixed, outside the swapped page) ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 1200; pointer-events: none; color: #fff; transition: color 0s; }

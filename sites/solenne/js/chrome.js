@@ -27,7 +27,24 @@ export const chromeHTML = () => `
     <span class="gap4"></span>
     <a class="small t-l2" href="#contact">${roll('Contact')}</a>
   </nav>
+  <button class="h-menu t-l2" type="button" aria-expanded="false" aria-controls="site-menu">
+    <span class="h-menu-label"><span>Menu</span><span aria-hidden="true">Close</span></span>
+    <span class="h-menu-ico" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
 </header>
+<div class="site-menu" id="site-menu" hidden>
+  <div class="sm-title">
+    <p class="sm-script t-script">Main</p>
+    <p class="sm-word t-serif t-h1"><span class="sx">Menu</span></p>
+  </div>
+  <nav class="sm-list" aria-label="Menu">
+    <a class="sm-link t-serif t-h6" href="./index.html"><span class="sx">Home</span></a>
+    <a class="sm-link t-serif t-h6" href="./apartments.html"><span class="sx">Choose a residence</span></a>
+    <a class="sm-link t-serif t-h6" href="#visit"><span class="sx">Book a visit</span></a>
+    <a class="sm-link t-serif t-h6" href="#contact"><span class="sx">Contact</span></a>
+  </nav>
+  <span class="sm-mark">${markSVG()}</span>
+</div>
 <div class="s-bar" aria-hidden="true">
   <span class="track"></span><span class="fill"></span>
   <span class="thumb"><span class="t-l1">00</span></span>
@@ -111,4 +128,33 @@ export const flowerSVG = (seed = 1) => {
     }
   }
   return `<svg viewBox="0 0 800 800" aria-hidden="true"><defs>${defs}</defs><g class="sway">${stems}${back}${front}</g></svg>`;
+};
+
+/* ---------- phone menu: a purple screen with the four ways on ---------- */
+export const setupMenu = (lenis) => {
+  const btn = document.querySelector('.h-menu'), panel = document.getElementById('site-menu');
+  if (!btn || !panel) return;
+  const root = document.documentElement;
+  let open = false, timer = 0;
+  const set = (v) => {
+    if (v === open) return;
+    open = v;
+    clearTimeout(timer);
+    btn.setAttribute('aria-expanded', String(v));
+    root.classList.toggle('menu-open', v);
+    if (v) {
+      panel.hidden = false;
+      lenis.stop();
+      requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-in')));
+    } else {
+      panel.classList.remove('is-in');
+      lenis.start();
+      timer = setTimeout(() => { panel.hidden = true; }, 600);
+    }
+  };
+  btn.addEventListener('click', () => set(!open));
+  // a link closes the menu first; the modal and the page swap take it from there
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
+  addEventListener('resize', () => { if (open && innerWidth > 991) set(false); });
 };

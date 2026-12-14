@@ -1,6 +1,6 @@
 // Homepage motion: the pinned hero (drift, zoom), the arch title set round a circle, the three-reasons slider,
 // the quote parallax and the soft snap on the slider. Ranges and eases were mapped on the reference page.
-import { EASE, bezier, tween, u, split, hideChars, charsIn, charsOut, reduced } from './anim.js';
+import { EASE, bezier, tween, u, isMob, split, hideChars, charsIn, charsOut, reduced } from './anim.js';
 import { splitLines, slantAt } from './motion.js';
 import { markSVG } from './chrome.js';
 
@@ -38,7 +38,7 @@ const arcText = (box) => {
   const layout = (wordGap) => {
     if (!metrics) measure();
     const W = box.offsetWidth;
-    const r = (676 / 1600) * W;
+    const r = (isMob() ? 0.455 : 676 / 1600) * W;
     const cx = W / 2, cy = W / 2;
     const adv = metrics.map((m, i) => m.w * 0.64 + (chars[i].space ? wordGap : 0));
     const total = adv.reduce((a, b) => a + b, 0);
@@ -287,7 +287,10 @@ export const initHome = (main, lenis) => {
     tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev) };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
+  // on a phone the strip is a plain column: nothing travels, so every scrubbed style is dropped once
+  const plain = (els) => els.forEach((el) => { el.style.transform = ''; el.style.clipPath = ''; el.style.opacity = ''; });
   const runLoc = (y, vh, U) => {
+    if (isMob()) { plain([track, info, ...lines, locImg, locPic, pathSvg, f1, f2, f3]); return; }
     const t = clamp((y - tops.loc) / (tops.locH - vh));
     track.style.transform = `translate3d(${-(tops.trackW - innerWidth) * Math.min(1, TRACK(t))}px, 0, 0)`;
     const a = clamp((y - (tops.loc - vh)) / vh), b = span(y, tops.loc - vh / 3, tops.loc);
@@ -316,6 +319,13 @@ export const initHome = (main, lenis) => {
   };
   const runArchi = (y, vh) => {
     const T = tops.archi;
+    if (isMob()) {
+      // a single full picture: the title turns in as it comes into view
+      plain([mkL, mkR, mg, archiW, archiImg]);
+      mg.style.visibility = '';
+      if (!titleShown && y > T - 0.7 * vh) { titleShown = true; charsIn(archiTitle, { clock: performance.now(), at: 0, stagger: 50 }); }
+      return;
+    }
     if (y < T - 1.5 * vh || y > T + 4 * vh) return;
     const d = 11.73 * clamp((T + 0.5 * vh - y) / vh, 0, 1.5);
     const seam = span(y, T + 0.5 * vh, T + 0.8 * vh);
@@ -336,7 +346,7 @@ export const initHome = (main, lenis) => {
     const z = HERO_ZOOM(clamp((y - (tops.arch - (5 / 3) * vh)) / ((8 / 3) * vh)));
     heroS.style.transform = `translate3d(0, ${-800 * U * e}px, 0)`;
     heroBg.style.transform = `translate3d(0, ${-440 * U * e}px, 0) scale(${1 + z})`;
-    arcLayout(160 * U * clamp((y - (tops.arch - vh)) / (vh + tops.archH)));
+    arcLayout((isMob() ? 48 : 160) * U * clamp((y - (tops.arch - vh)) / (vh + tops.archH)));
     const q = Math.max(0, y - (tops.quote + tops.quoteH - vh));
     quoteImg.style.transform = q > 0 ? `translate3d(0, ${q * 0.24}px, 0)` : '';
     if (sDown) sDown.style.opacity = String(1 - clamp(y / (0.2 * vh)));
@@ -348,7 +358,8 @@ export const initHome = (main, lenis) => {
       clouds.forEach((c) => { c.el.style.transform = `translate3d(${-((c.k * y) % c.w)}px, 0, 0)`; });
     }
     // amenities: while the arch climbs over the pinned screen, the picture grows to 2x and the whole screen fades
-    const az = AM_ZOOM(span(y, tops.am + 300 * U, tops.am + 1.5 * vh + 800 * U));
+    // the arch above it is half the screen wide on every layout, so the stretch is measured in screen widths
+    const az = AM_ZOOM(span(y, tops.am + 0.1875 * innerWidth, tops.am + 1.5 * vh + innerWidth / 2));
     amItems.style.transform = az > 0 ? `scale(${1 + az})` : '';
     amW.style.opacity = az > 0 ? String(1 - az) : '';
     runArchi(y, vh);
@@ -389,6 +400,7 @@ export const initHome = (main, lenis) => {
     gallery(main.querySelector('.gal')),
   ];
   magnetic(main);
+  stops.push(dragPicture(mp, mp.querySelector('.mp-img img')));
   // developer facts open and close one by one; the page below moves, so positions are measured again
   const devOff = [];
   dev.querySelectorAll('.dev-card').forEach((card) => {
@@ -405,6 +417,25 @@ export const initHome = (main, lenis) => {
     devOff.push(() => { btn.removeEventListener('click', toggle); info.removeEventListener('transitionend', done); });
   });
   return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stops.forEach((f) => f()); devOff.forEach((f) => f()); if (sDown) sDown.style.opacity = ''; };
+};
+
+/* ---------- master plan on a phone: the wide picture is dragged sideways ---------- */
+// the whole section takes the drag, since gradients and clouds lie over the picture
+const dragPicture = (sec, img) => {
+  if (!img) return () => {};
+  let x = 0, start = 0, from = 0, id = null;
+  const limit = () => Math.max(0, (img.offsetWidth - sec.offsetWidth) / 2);
+  const set = (v) => { x = Math.max(-limit(), Math.min(limit(), v)); img.style.translate = isMob() ? `${x}px 0` : ''; };
+  const down = (e) => { if (!isMob()) return; id = e.pointerId; start = e.clientX; from = x; sec.setPointerCapture(id); };
+  const move = (e) => { if (e.pointerId === id) set(from + e.clientX - start); };
+  const up = (e) => { if (e.pointerId === id) id = null; };
+  const fit = () => set(x);
+  sec.addEventListener('pointerdown', down);
+  sec.addEventListener('pointermove', move);
+  sec.addEventListener('pointerup', up);
+  sec.addEventListener('pointercancel', up);
+  addEventListener('resize', fit);
+  return () => { sec.removeEventListener('pointerdown', down); sec.removeEventListener('pointermove', move); sec.removeEventListener('pointerup', up); sec.removeEventListener('pointercancel', up); removeEventListener('resize', fit); };
 };
 
 /* ---------- the purple close and the footer, shared by both pages ---------- */

@@ -44,7 +44,10 @@ export const tween = ({ at = 0, dur, ease = EASE.out2, update, clock = performan
   requestAnimationFrame(step);
 });
 export const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
-export const u = () => innerWidth / 1600;
+// at phone and portrait tablet widths the whole layout is drawn on a 416-unit grid instead of 1600
+export const MOBILE_MAX = 991;
+export const isMob = () => innerWidth <= MOBILE_MAX;
+export const u = () => innerWidth / (isMob() ? 416 : 1600);
 
 /* ---------- split letters ---------- */
 export const split = (el) => {
@@ -52,13 +55,16 @@ export const split = (el) => {
   const walk = (node) => {
     for (const child of [...node.childNodes]) {
       if (child.nodeType === 3) {
+        // letters are kept together in words, so a title that wraps on a narrow screen breaks only at spaces
         const frag = document.createDocumentFragment();
+        let word = null;
         for (const ch of child.textContent) {
-          if (/\s/.test(ch)) { frag.append(document.createTextNode(ch)); continue; }
+          if (/\s/.test(ch)) { word = null; frag.append(document.createTextNode(ch)); continue; }
+          if (!word) { word = document.createElement('span'); word.className = 'split-word'; frag.append(word); }
           const s = document.createElement('span');
           s.className = 'split-char';
           s.textContent = ch;
-          frag.append(s);
+          word.append(s);
         }
         child.replaceWith(frag);
       } else if (child.nodeType === 1) walk(child);

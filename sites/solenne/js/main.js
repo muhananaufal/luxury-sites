@@ -1,7 +1,7 @@
 // Solenne Residence: preloader with the arch reveal, fixed header, split-letter titles and the page swap.
 // Timings were measured on the reference page (ms after DOMContentLoaded) and are replayed from our own start.
 import Lenis from 'lenis';
-import { chromeHTML, preloaderHTML, flowerSVG } from './chrome.js';
+import { chromeHTML, preloaderHTML, flowerSVG, setupMenu } from './chrome.js';
 import { EASE, tween, wait, u, split, linesOf, hideChars, charsIn } from './anim.js';
 import { setupReveals } from './motion.js';
 import { initHome, initClose } from './home.js';
@@ -27,6 +27,7 @@ const fillFlowers = (scope) => scope.querySelectorAll('[data-flower]').forEach((
 /* ---------- smooth scroll and the left scroll bar ---------- */
 const lenis = new Lenis({ autoRaf: true });
 setupModal(lenis);
+setupMenu(lenis);
 const fill = document.querySelector('.s-bar .fill');
 const thumb = document.querySelector('.s-bar .thumb');
 const paintBar = () => {
