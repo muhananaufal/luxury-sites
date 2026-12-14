@@ -8,7 +8,7 @@
   <meta name="description" content="Solenne Residence is a fictional brand, built as a layout and motion study.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Imperial+Script&family=Noto+Serif+Display:wdth,wght@62.5,500&display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Imperial+Script&family=Noto+Serif+Display:wdth,wght@62.5,500&display=block">
   <link rel="stylesheet" href="./css/site.css">
   <link rel="stylesheet" href="./css/home.css">
   <link rel="stylesheet" href="./css/apartments.css">
@@ -26,7 +26,8 @@
   <div id="chrome-slot"></div>
 
   <main class="page" data-page="home" data-theme="dark" data-title="Solenne Residence — design study">
-    <section class="hero" data-mode="day">
+    <div class="hero-area">
+    <section class="hero" data-mode="day" data-header="dark">
       <div class="hero-bg">
         <div class="master">
           <img class="img-day" src="./img/photos/e-hero-day.jpg" alt="A long pool between white villas under a clear sky">
@@ -39,6 +40,18 @@
         </div>
         <div class="grad-top"></div>
         <div class="grad-bot"></div>
+        <div class="hero-b">
+          <div class="hero-btn" data-reveal="rise">
+          <div class="btn-circle" data-magnetic>
+            <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true">
+              <circle class="base" cx="104" cy="104" r="103.5"></circle>
+              <circle class="arc a" cx="104" cy="104" r="103.5"></circle>
+              <circle class="arc b" cx="104" cy="104" r="103.5"></circle>
+            </svg>
+            <a class="btn-circle-label t-l1" href="./apartments.html" data-magnetic-inner><span class="roll"><span>View available apartments</span><span aria-hidden="true">View available apartments</span></span></a>
+          </div>
+          </div>
+        </div>
       </div>
       <div class="hero-s">
         <h1 class="hero-title t-serif t-h1" data-split data-page-title>
@@ -57,8 +70,64 @@
         </div>
       </div>
     </section>
-    <section class="home-rest">
-      <p class="t-l1">The rest of the page is built section by section.</p>
+    </section>
+    <div class="hero-spacer"></div>
+
+    <section class="arch-intro" data-header="skip">
+      <div class="arc-title t-serif t-h4" data-arc-text aria-label="Three reasons to live here">Three reasons to live here</div>
+      <div class="arch-c">
+        <div class="logo-row t-l1">
+          <span class="l">Costa</span>
+          <span class="mark" data-reveal="rise" data-mark></span>
+          <span class="r">Blanca</span>
+        </div>
+        <div class="line-v" data-reveal="line-v"></div>
+        <p class="arch-sub t-l1" data-reveal="lines">Made for long summers — and every one after</p>
+      </div>
+    </section>
+
+    <section class="benefits" data-header="light" data-snap>
+      <div class="ben-slides">
+        <article class="ben-slide is-active">
+          <h3 class="ben-title t-serif t-h1" data-split data-own><span class="sx">Close to everything</span></h3>
+          <div class="ben-img"><img src="./img/photos/e-ext-1.jpg" alt="White houses with flat roofs and shaded terraces"></div>
+          <div class="ben-b">
+            <p class="ben-desc t-p1" data-lines>Ten minutes from the old town of Altea and the beaches of the Costa Blanca, Solenne sits where village life, sea and hills meet — near enough for an evening walk, far enough for quiet nights.</p>
+            <p class="ben-sub t-l1" data-lines>A neighbourhood, not a block of flats</p>
+          </div>
+        </article>
+        <article class="ben-slide">
+          <h3 class="ben-title t-serif t-h1" data-split data-own><span class="sx">Made to last</span></h3>
+          <div class="ben-img"><img src="./img/photos/e-pool.jpg" alt="An infinity pool facing the sea" loading="lazy"></div>
+          <div class="ben-b">
+            <p class="ben-desc t-p1" data-lines>Stone, lime render and oiled timber were chosen to weather slowly. Every home is insulated, shaded and cross-ventilated, so summers stay cool and winters stay mild.</p>
+            <p class="ben-sub t-l1" data-lines>Quiet materials, honest details</p>
+          </div>
+        </article>
+        <article class="ben-slide">
+          <h3 class="ben-title t-serif t-h1" data-split data-own><span class="sx">Only twenty-five homes</span></h3>
+          <div class="ben-img"><img src="./img/photos/e-gated.jpg" alt="A whitewashed house behind a low garden wall" loading="lazy"></div>
+          <div class="ben-b">
+            <p class="ben-desc t-p1" data-lines>With twenty-five residences around one garden, neighbours learn each other's names. Shared spaces stay calm, the paths stay shaded and the gate stays closed.</p>
+            <p class="ben-sub t-l1" data-lines>Small by choice, private by design</p>
+          </div>
+        </article>
+      </div>
+      <div class="pag" data-reveal="rise">
+        <button class="pag-prev" type="button" aria-label="Previous reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg><span class="t-l1 n">1</span></button>
+        <span class="pag-track"><span class="pag-fill"></span></span>
+        <button class="pag-next" type="button" aria-label="Next reason"><span class="t-l1 n">2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></button>
+      </div>
+    </section>
+    </div>
+
+    <section class="quote" data-header="dark">
+      <div class="quote-img"><img src="./img/photos/e-ext-2.jpg" alt="A white house with blue shutters against the sky" loading="lazy"></div>
+      <div class="quote-c">
+        <div class="quote-ico" data-reveal="rise"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 13c-7 2.5-11 7.6-11 14.6 0 4.4 2.6 7.4 6.3 7.4 3.2 0 5.6-2.3 5.6-5.4 0-3-2.2-5.2-5.1-5.2-.6 0-1.1.1-1.5.2.8-3.9 3.4-6.9 7.4-8.8L21 13Zm17 0c-7 2.5-11 7.6-11 14.6 0 4.4 2.6 7.4 6.3 7.4 3.2 0 5.6-2.3 5.6-5.4 0-3-2.2-5.2-5.1-5.2-.6 0-1.1.1-1.5.2.8-3.9 3.4-6.9 7.4-8.8L38 13Z"></path></svg></div>
+        <blockquote class="quote-text t-serif t-h5"><span class="sxb" data-reveal="lines">We left out the corridors. Garden paths lead to every door, so coming home feels like crossing a village square.</span></blockquote>
+        <div class="quote-by t-l1"><p data-reveal="lines">Studio Ardèn</p><p class="reg" data-reveal="lines">Landscape and masterplan</p></div>
+      </div>
     </section>
   </main>
 

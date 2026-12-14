@@ -5,6 +5,7 @@
   --u: calc(100vw / 1600);
   --purple: rgb(52, 12, 36);
   --navy: rgb(23, 35, 59);
+  --blue: rgb(181, 206, 219);
   --cream: rgb(243, 243, 236);
   --cream-10: rgba(243, 243, 236, 0.1);
   --serif: 'Noto Serif Display', 'Times New Roman', serif;
@@ -44,13 +45,25 @@ button { font: inherit; letter-spacing: inherit; text-transform: inherit; color:
 .t-serif { font-family: var(--serif); font-stretch: 62.5%; font-weight: 500; text-transform: uppercase; }
 .t-serif .sx { display: inline-block; transform: scaleX(0.64); transform-origin: 50% 50%; white-space: nowrap; }
 .t-h1 { font-size: calc(192 * var(--u)); line-height: calc(168 * var(--u)); letter-spacing: -0.024em; }
+.t-h2 { font-size: calc(136 * var(--u)); line-height: calc(120 * var(--u)); letter-spacing: -0.024em; }
+.t-h4 { font-size: calc(63 * var(--u)); line-height: calc(56 * var(--u)); letter-spacing: -0.016em; }
 .t-h3 { font-size: calc(96 * var(--u)); line-height: calc(88 * var(--u)); letter-spacing: -0.024em; }
 .t-h5 { font-size: calc(40 * var(--u)); line-height: calc(40 * var(--u)); letter-spacing: -0.008em; }
 .t-h6 { font-size: calc(28 * var(--u)); line-height: calc(28 * var(--u)); letter-spacing: 0; }
 .t-c1 { font-size: calc(25 * var(--u)); line-height: calc(28 * var(--u)); letter-spacing: calc(20 * var(--u)); }
 .t-script { font-family: var(--script); text-transform: none; font-weight: 400; line-height: 1; }
 .t-l1 { font-size: calc(11 * var(--u)); line-height: calc(16 * var(--u)); font-weight: 700; letter-spacing: 0.048em; text-transform: uppercase; }
+/* the reference text face is wider than Archivo at its normal width: 114.5% matches a measured line */
+.t-p1 { font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); font-weight: 400; letter-spacing: -0.024em; font-stretch: 114.5%; }
+.t-l1 .reg, .t-l1.reg { font-weight: 400; }
 .t-l2 { font-size: calc(9 * var(--u)); line-height: calc(12 * var(--u)); font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; }
+
+/* a block of display serif: laid out 1/0.64 wider, then narrowed as a whole so lines still wrap */
+.t-serif .sxb { display: block; width: calc(100% / 0.64); transform: scaleX(0.64); transform-origin: 0 0; }
+
+/* lines cut by script: each rises out of its own mask */
+.ln { display: block; overflow: hidden; }
+.ln > span { display: block; will-change: transform; }
 
 /* split text: every letter its own box, turned on its vertical axis while it fades */
 .split-line { display: block; }

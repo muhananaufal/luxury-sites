@@ -1,0 +1,79 @@
+// Scroll motion for the pages: scrubbed values that follow the scroll position, and reveals that play once
+// when an element comes into view. Both were mapped on the reference with tools/scrub-map.mjs.
+import { EASE, tween, u, split, hideChars, charsIn, reduced } from './anim.js';
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const lerp = (a, b, p) => a + (b - a) * p;
+export const progress = (y, start, end) => clamp((y - start) / (end - start));
+
+/* ---------- scrubbing ---------- */
+// each scrub gets the scroll position and the viewport height; measure() caches document offsets
+export const createScrubs = (lenis) => {
+  let items = [];
+  const run = () => { const y = lenis.scroll; const vh = innerHeight; for (const it of items) it.update(y, vh); };
+  const measure = () => { for (const it of items) it.measure?.(); run(); };
+  lenis.on('scroll', run);
+  addEventListener('resize', measure);
+  return {
+    add(item) { items.push(item); item.measure?.(); item.update(lenis.scroll, innerHeight); },
+    clear() { items = []; },
+    measure,
+  };
+};
+export const docTop = (el) => { let y = 0; let e = el; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
+
+/* ---------- lines: a paragraph cut into lines that rise out of their own masks ---------- */
+export const splitLines = (el) => {
+  if (el.dataset.linesDone) return [...el.querySelectorAll('.ln > span')];
+  const text = el.textContent.trim().replace(/\s+/g, ' ');
+  el.setAttribute('aria-label', text);
+  el.innerHTML = text.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+  const rows = [];
+  for (const w of el.querySelectorAll('.w')) {
+    const top = w.offsetTop;
+    if (!rows.length || Math.abs(rows[rows.length - 1].top - top) > 2) rows.push({ top, words: [] });
+    rows[rows.length - 1].words.push(w.textContent);
+  }
+  el.innerHTML = rows.map((r) => `<span class="ln" aria-hidden="true"><span>${r.words.join(' ')}</span></span>`).join('');
+  el.dataset.linesDone = '1';
+  return [...el.querySelectorAll('.ln > span')];
+};
+
+/* ---------- reveals ---------- */
+// kinds: rise (48u up and in), lines, chars (letters turn in), img (wipe up, picture settles from 1.5x),
+// line-v (a rule drawn downward), wipe-x (picture drawn from the left)
+const prepare = (el) => {
+  const kind = el.dataset.reveal;
+  if (kind === 'rise') { el.style.opacity = '0'; el.style.transform = `translateY(${48 * u()}px)`; }
+  else if (kind === 'lines') splitLines(el).forEach((s) => { s.style.transform = 'translateY(100%)'; });
+  else if (kind === 'chars') hideChars(el);
+  else if (kind === 'img') { el.style.clipPath = 'inset(100% 0% 0% 0%)'; const img = el.querySelector('img'); if (img) img.style.transform = 'scale(1.5)'; }
+  else if (kind === 'line-v') el.style.clipPath = 'inset(0% 0% 100% 0%)';
+  else if (kind === 'wipe-x') { el.style.clipPath = 'inset(0% 100% 0% 0%)'; el.style.opacity = '0'; }
+};
+export const play = (el, delay = Number(el.dataset.delay || 0)) => {
+  const kind = el.dataset.reveal;
+  const clock = performance.now();
+  if (kind === 'rise') return tween({ clock, at: delay, dur: 1000, ease: EASE.char, update: (p) => { el.style.opacity = String(p); el.style.transform = `translateY(${(1 - p) * 48 * u()}px)`; } }).then(() => { el.style.transform = ''; el.style.opacity = ''; });
+  if (kind === 'lines') return Promise.all(splitLines(el).map((s, i) => tween({ clock, at: delay + i * 80, dur: 1000, ease: EASE.char, update: (p) => { s.style.transform = `translateY(${(1 - p) * 100}%)`; } })));
+  if (kind === 'chars') return charsIn(el, { clock, at: delay, stagger: 50 });
+  if (kind === 'img') {
+    const img = el.querySelector('img');
+    return tween({ clock, at: delay, dur: 1200, ease: EASE.char, update: (p) => { el.style.clipPath = `inset(${(1 - p) * 100}% 0% 0% 0%)`; if (img) img.style.transform = `scale(${1.5 - 0.5 * p})`; } }).then(() => { el.style.clipPath = ''; });
+  }
+  if (kind === 'line-v') return tween({ clock, at: delay, dur: 1200, ease: EASE.char, update: (p) => { el.style.clipPath = `inset(0% 0% ${(1 - p) * 100}% 0%)`; } });
+  if (kind === 'wipe-x') return tween({ clock, at: delay, dur: 1400, ease: EASE.char, update: (p) => { el.style.clipPath = `inset(0% ${(1 - p) * 100}% 0% 0%)`; el.style.opacity = String(Math.min(1, p * 1.6)); } });
+  return Promise.resolve();
+};
+export const setupReveals = (scope) => {
+  const els = [...scope.querySelectorAll('[data-reveal]')];
+  if (reduced) return () => {};
+  els.forEach(prepare);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); play(e.target); }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  els.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+};
+
+export { split };
