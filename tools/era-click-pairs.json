@@ -231,5 +231,39 @@
         "clone": ".am-item:nth-child(1) .ln > span"
       }
     ]
+  },
+  {
+    "name": "gallery next",
+    "scroll": {
+      "orig": 17300,
+      "clone": 17300
+    },
+    "settle": 4000,
+    "click": {
+      "orig": ".interior-s_gallery-cms .pag_next",
+      "clone": ".gal .pag-next, .intr .pag-next"
+    },
+    "watch": [
+      {
+        "label": "inBox",
+        "orig": ".gallery-cms_list_item:nth-child(2) .img-w",
+        "clone": ".gal-slide:nth-child(2)"
+      },
+      {
+        "label": "outBox",
+        "orig": ".gallery-cms_list_item:nth-child(1) .img-w",
+        "clone": ".gal-slide:nth-child(1)"
+      },
+      {
+        "label": "inPic",
+        "orig": ".gallery-cms_list_item:nth-child(2) .img-w img",
+        "clone": ".gal-slide:nth-child(2) img"
+      },
+      {
+        "label": "outPic",
+        "orig": ".gallery-cms_list_item:nth-child(1) .img-w img",
+        "clone": ".gal-slide:nth-child(1) img"
+      }
+    ]
   }
 ]

@@ -263,8 +263,17 @@ const gallery = (sec) => {
     cur = next;
     label();
     fill.style.transform = 'scaleX(0)';
-    tween({ clock: performance.now(), at: 0, dur: 1200, ease: EASE.inOut, update: (p) => slantAt(b, p) }).then(() => {
+    // as the sliders: the old picture is clipped and grows from its right edge while the new one comes in, 1.22s
+    const picA = a.querySelector('img');
+    picA.style.transformOrigin = '100% 50%';
+    tween({ clock: performance.now(), at: 0, dur: 1220, ease: EASE.wipe, update: (p) => {
+      slantAt(b, p);
+      const x = 100 - 100 * p;
+      a.style.clipPath = `polygon(0% 0%, ${x}% 0%, ${x * 1.25}% 100%, 0% 100%)`;
+      picA.style.transform = `scale(${1 + 0.5 * p})`;
+    } }).then(() => {
       b.style.clipPath = ''; b.querySelector('img').style.transform = '';
+      a.style.clipPath = ''; picA.style.transform = ''; picA.style.transformOrigin = '';
       a.classList.remove('is-active', 'is-leaving'); a.style.zIndex = ''; b.style.zIndex = '';
       busy = false;
     });
