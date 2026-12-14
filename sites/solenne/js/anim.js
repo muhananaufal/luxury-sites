@@ -50,6 +50,8 @@ export const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
 export const MOBILE_MAX = 991;
 export const isMob = () => innerWidth <= MOBILE_MAX;
 export const u = () => innerWidth / (isMob() ? 416 : 1600);
+// the reference lifts revealed blocks by 3.333rem: its root is 1vw on desktop (48px at 1440) and 48u on phones
+export const riseY = () => (isMob() ? 48 : 160 / 3) * u();
 
 /* ---------- split letters ---------- */
 export const split = (el) => {

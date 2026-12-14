@@ -1,6 +1,6 @@
 // Scroll motion for the pages: scrubbed values that follow the scroll position, and reveals that play once
 // when an element comes into view. Both were mapped on the reference with tools/scrub-map.mjs.
-import { EASE, tween, u, split, hideChars, charsIn, reduced } from './anim.js';
+import { EASE, tween, riseY, split, hideChars, charsIn, reduced } from './anim.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, p) => a + (b - a) * p;
@@ -58,7 +58,7 @@ const prepare = (el) => {
   const kind = el.dataset.reveal;
   // rise moves through the separate translate property, so a transform the element already has (a centring shift,
   // a tilt) stays in place while it comes up
-  if (kind === 'rise') { el.style.opacity = '0'; el.style.translate = `0 ${48 * u()}px`; }
+  if (kind === 'rise') { el.style.opacity = '0'; el.style.translate = `0 ${riseY()}px`; }
   else if (kind === 'lines') splitLines(el).forEach((s) => { s.style.transform = 'translateY(110%)'; });
   else if (kind === 'chars') hideChars(el);
   else if (kind === 'img') { el.style.clipPath = 'inset(100% 0% 0% 0%)'; const img = el.querySelector('img'); if (img) img.style.transform = 'scale(1.5)'; }
@@ -75,7 +75,7 @@ export const slantAt = (el, p) => {
 export const play = (el, delay = Number(el.dataset.delay || 0)) => {
   const kind = el.dataset.reveal;
   const clock = performance.now();
-  if (kind === 'rise') return tween({ clock, at: delay, dur: 1000, ease: EASE.char, update: (p) => { el.style.opacity = String(p); el.style.translate = `0 ${(1 - p) * 48 * u()}px`; } }).then(() => { el.style.translate = ''; el.style.opacity = ''; });
+  if (kind === 'rise') return tween({ clock, at: delay, dur: 1000, ease: EASE.char, update: (p) => { el.style.opacity = String(p); el.style.translate = `0 ${(1 - p) * riseY()}px`; } }).then(() => { el.style.translate = ''; el.style.opacity = ''; });
   if (kind === 'lines') return Promise.all(splitLines(el).map((s, i) => tween({ clock, at: delay + i * 100, dur: 1000, ease: EASE.char, update: (p) => { s.style.transform = `translateY(${(1 - p) * 110}%)`; } })));
   if (kind === 'chars') return charsIn(el, { clock, at: delay, stagger: 50 });
   if (kind === 'img') {

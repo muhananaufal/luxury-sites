@@ -1,6 +1,6 @@
 // Homepage motion: the pinned hero (drift, zoom), the arch title set round a circle, the three-reasons slider,
 // the quote parallax and the soft snap on the slider. Ranges and eases were mapped on the reference page.
-import { EASE, bezier, tween, u, isMob, split, hideChars, charsIn, charsOut, reduced } from './anim.js';
+import { EASE, bezier, tween, u, riseY, isMob, split, hideChars, charsIn, charsOut, reduced } from './anim.js';
 import { splitLines, slantAt } from './motion.js';
 import { markSVG } from './chrome.js';
 
@@ -81,14 +81,14 @@ const slider = (sec, { slide, title, img, inDelay }) => {
   const hideIn = (s) => {
     hideChars(s.querySelector(title));
     s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l) => { l.style.transform = 'translateY(110%)'; }));
-    rises(s).forEach((r) => { r.style.opacity = '0'; r.style.transform = `translateY(${48 * u()}px)`; });
+    rises(s).forEach((r) => { r.style.opacity = '0'; r.style.transform = `translateY(${riseY()}px)`; });
   };
   const playIn = (s, clock, at, withTitle = true) => {
     if (withTitle) charsIn(s.querySelector(title), { clock, at, stagger: 50 });
     s.querySelectorAll('[data-lines]').forEach((p, k) => splitLines(p).forEach((l, i) => {
       tween({ clock, at: at + 40 + k * 60 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 110}%)`; } });
     }));
-    rises(s).forEach((r) => tween({ clock, at: at + 350, dur: 1000, ease: EASE.char, update: (q) => { r.style.opacity = String(q); r.style.transform = `translateY(${(1 - q) * 48 * u()}px)`; } })
+    rises(s).forEach((r) => tween({ clock, at: at + 550, dur: 1000, ease: EASE.char, update: (q) => { r.style.opacity = String(q); r.style.transform = `translateY(${(1 - q) * riseY()}px)`; } })
       .then(() => { r.style.transform = ''; r.style.opacity = ''; }));
   };
   const playOut = (s, clock) => {
