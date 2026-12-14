@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solenne Residence — design study</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta name="description" content="Solenne Residence is a fictional brand, built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Imperial+Script&family=Noto+Serif+Display:wdth,wght@62.5,500&display=block">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/apartments.css">
+  <script>
+    // a typed URL or a reload plays the preloader; arriving from another Solenne page skips it
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      if (nav && nav.type !== 'reload' && same) document.documentElement.classList.remove('is-loading');
+    })();
+  </script>
+</head>
+<body>
+  <div id="chrome-slot"></div>
+
+  <main class="page" data-page="home" data-theme="dark" data-title="Solenne Residence — design study">
+    <section class="hero" data-mode="day">
+      <div class="hero-bg">
+        <div class="master">
+          <img class="img-day" src="./img/photos/e-hero-day.jpg" alt="A long pool between white villas under a clear sky">
+          <img class="img-night" src="./img/photos/e-hero-night.jpg" alt="The pool and palms lit at dusk" loading="lazy">
+          <div class="pins" aria-hidden="true">
+            <span class="pin" style="left: 57.5%; top: 62.5%"></span>
+            <span class="pin" style="left: 26.9%; top: 58.3%"></span>
+            <span class="pin" style="left: 76.6%; top: 73.2%"></span>
+          </div>
+        </div>
+        <div class="grad-top"></div>
+        <div class="grad-bot"></div>
+      </div>
+      <div class="hero-s">
+        <h1 class="hero-title t-serif t-h1" data-split data-page-title>
+          <span class="split-line"><span class="sx">Solenne</span></span>
+          <span class="split-line"><span class="sx">Residence</span></span>
+        </h1>
+        <p class="hero-script t-script" data-split="x" data-split-sign="-1">Altea</p>
+        <div class="hero-sub">
+          <p class="left t-serif t-h5" data-split><span class="sx">A home</span></p>
+          <div class="hero-tabs t-l2">
+            <button class="tab is-active" type="button" data-mode="day">by day</button>
+            <span class="divider"></span>
+            <button class="tab" type="button" data-mode="night">by night</button>
+          </div>
+          <p class="right t-serif t-h5" data-split><span class="sx">for slow summers</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="home-rest">
+      <p class="t-l1">The rest of the page is built section by section.</p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

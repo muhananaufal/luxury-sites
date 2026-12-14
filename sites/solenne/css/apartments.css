@@ -1,0 +1,13 @@
+/* apartments: title, count and the flowering corner */
+.apts { position: relative; min-height: 100vh; background: var(--cream); color: var(--navy); overflow: hidden; }
+.apts-title { position: relative; margin: 0 calc(48 * var(--u)) 0 calc(200 * var(--u)); padding-top: calc(320 * var(--u)); display: flex; justify-content: space-between; align-items: flex-start; }
+.apts-title .count { text-align: right; }
+.apts-title h1 .sx { transform-origin: 0 50%; }
+.apts-title .count .sx { transform-origin: 100% 50%; }
+.apts .flower.apart {
+  width: calc(800 * var(--u)); height: calc(800 * var(--u));
+  left: calc(1320 * var(--u) - 400 * var(--u)); top: calc(298 * var(--u) - 400 * var(--u));
+  transform: rotate(30deg); z-index: 2;
+}
+.apts-body { margin: calc(16 * var(--u)) calc(48 * var(--u)) 0 calc(200 * var(--u)); padding-bottom: calc(160 * var(--u)); }
+.apts-body .filter { height: calc(80 * var(--u)); border-top: 1px solid rgba(23, 35, 59, 0.15); border-bottom: 1px solid rgba(23, 35, 59, 0.15); display: flex; align-items: center; gap: calc(48 * var(--u)); }

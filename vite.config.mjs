@@ -17,6 +17,8 @@ export default defineConfig({
         lunaraVillas: resolve(root, 'lunara/villas.html'),
         arboria: resolve(root, 'arboria/index.html'),
         arboriaDestinations: resolve(root, 'arboria/destinations.html'),
+        solenne: resolve(root, 'solenne/index.html'),
+        solenneApartments: resolve(root, 'solenne/apartments.html'),
       },
     },
   },
