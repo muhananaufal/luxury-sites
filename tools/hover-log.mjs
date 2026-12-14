@@ -148,7 +148,7 @@ const summary = (row) => {
 const openBrowser = () => chromium.launch({ channel: 'msedge' });
 const prepare = async (browser, url, pre, keepCookie = false) => {
   const page = await browser.newPage({ viewport: { width, height } });
-  await page.goto(url, { waitUntil: 'load', timeout: 90000 });
+  await page.goto(url, { waitUntil: process.env.GOTO || 'load', timeout: 90000 });
   await page.waitForTimeout(6500); // past the intro on both sites
   await page.evaluate(PAGE_HELPERS);
   // the cookie note sits over the page corner on both; close it so it never catches the mouse

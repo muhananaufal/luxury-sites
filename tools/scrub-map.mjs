@@ -19,7 +19,7 @@ const wait = Number(opt('--wait', 6000)); const skip = opt('--skip', ''); const 
 
 const browser = await chromium.launch({ channel: 'msedge' });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
-await page.goto(url, { waitUntil: 'load', timeout: 90000 });
+await page.goto(url, { waitUntil: process.env.GOTO || 'load', timeout: 90000 });
 await page.waitForTimeout(wait);
 const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
 await page.evaluate((skipSel) => {
