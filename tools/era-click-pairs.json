@@ -265,5 +265,47 @@
         "clone": ".gal-slide:nth-child(1) img"
       }
     ]
+  },
+  {
+    "name": "modal open",
+    "click": {
+      "orig": "a[data-modal-cta-btn]",
+      "clone": "header a[href=\"#visit\"], .hdr a[href=\"#visit\"]"
+    },
+    "watch": [
+      {
+        "label": "panel",
+        "orig": ".modal:not(.menu) .modal_cta_c",
+        "clone": ".modal-p"
+      },
+      {
+        "label": "bg",
+        "orig": ".modal:not(.menu) .modal_over",
+        "clone": ".modal-bg"
+      }
+    ]
+  },
+  {
+    "name": "modal close",
+    "pre": {
+      "orig": "a[data-modal-cta-btn]",
+      "clone": "header a[href=\"#visit\"], .hdr a[href=\"#visit\"]"
+    },
+    "click": {
+      "orig": ".modal_cta_close",
+      "clone": ".modal-x"
+    },
+    "watch": [
+      {
+        "label": "panel",
+        "orig": ".modal:not(.menu) .modal_cta_c",
+        "clone": ".modal-p"
+      },
+      {
+        "label": "bg",
+        "orig": ".modal:not(.menu) .modal_over",
+        "clone": ".modal-bg"
+      }
+    ]
   }
 ]

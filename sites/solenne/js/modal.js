@@ -2,7 +2,10 @@
 import { tween, bezier, EASE } from './anim.js';
 import { markSVG } from './chrome.js';
 
-const LAND = bezier(0.1, 0.9, 0.2, 1);
+// measured on the reference with its timeline slowed tenfold: every part of the pose and the backdrop follow one
+// progress, opening over 1.2s and closing over 0.8s
+const OPEN = bezier(0.25, 1, 0.5, 1);
+const CLOSE = bezier(0.5, 0, 0.75, 0);
 
 const ring = () => `<svg class="ring" viewBox="0 0 136 136" aria-hidden="true">
   <defs><path id="ring-path-m" d="M68 68 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>
@@ -52,7 +55,7 @@ export const setupModal = (lenis) => {
   const bg = modal.querySelector('.modal-bg'), panel = modal.querySelector('.modal-p');
   const form = modal.querySelector('.modal-f'), done = modal.querySelector('.modal-done');
   let open = false, busy = false, back = null;
-  const pose = (y, r, s) => { panel.style.transform = `perspective(1000px) translate3d(0, ${y}px, 0) rotate(${r}deg) scale(${s})`; };
+  const pose = (y, rz, rx, s) => { panel.style.transform = `perspective(1000px) translate3d(0, ${y}px, 0) rotate(${rz}deg) rotateX(${rx}deg) scale(${s})`; };
   const show = () => {
     if (open || busy) return;
     open = true; busy = true; back = document.activeElement;
@@ -60,20 +63,20 @@ export const setupModal = (lenis) => {
     modal.hidden = false;
     lenis.stop();
     const clock = performance.now();
-    // the panel drops in from above, small and tilted, and lands square in the middle
-    pose(-0.58 * innerHeight, -17, 0.28);
-    bg.style.opacity = '0.3';
-    tween({ clock, at: 0, dur: 500, ease: EASE.out2, update: (p) => { bg.style.opacity = String(0.3 + 0.7 * p); } });
-    tween({ clock, at: 120, dur: 1000, ease: LAND, update: (p) => pose(-0.58 * innerHeight * (1 - p), -17 * (1 - p), 0.28 + 0.72 * p) })
+    // the panel grows from nothing one panel-height up, turned 25deg and tipped flat away, while the backdrop fades in
+    const h = panel.offsetHeight;
+    const step = (q) => { pose(-h * (1 - q), -25 * (1 - q), -90 * (1 - q), q); bg.style.opacity = String(q); };
+    step(0);
+    tween({ clock, at: 0, dur: 1200, ease: OPEN, update: step })
       .then(() => { panel.style.transform = ''; busy = false; modal.querySelector('input').focus({ preventScroll: true }); });
   };
   const hide = () => {
     if (!open || busy) return;
     busy = true;
     const clock = performance.now();
-    // and leaves by falling through the bottom of the screen
-    tween({ clock, at: 0, dur: 700, ease: EASE.in3, update: (p) => pose(innerHeight * 0.95 * p, 14 * p, 1 + 0.2 * p) });
-    tween({ clock, at: 150, dur: 550, ease: EASE.in2, update: (p) => { bg.style.opacity = String(1 - p); } })
+    // and falls two panel-heights, turning 25deg and tipping forward flat, while the backdrop fades out
+    const h = panel.offsetHeight;
+    tween({ clock, at: 0, dur: 800, ease: CLOSE, update: (q) => { pose(2 * h * q, 25 * q, 90 * q, 1); bg.style.opacity = String(1 - q); } })
       .then(() => {
         modal.hidden = true; panel.style.transform = ''; bg.style.opacity = '';
         open = false; busy = false;
