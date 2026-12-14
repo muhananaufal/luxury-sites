@@ -140,15 +140,21 @@
 
   /* ---------- master plan: a wide picture to drag ---------- */
   .mp { height: calc(728 * var(--u)); }
-  .mp-img { left: 50%; right: auto; width: calc(957 * var(--u)); top: calc(-219 * var(--u)); bottom: auto; height: calc(838 * var(--u)); margin-left: calc(-478.5 * var(--u)); }
-  .mp { touch-action: pan-y; cursor: grab; user-select: none; }
+  /* the frame scrolls sideways over a picture twice its width, from the left edge; it settles from its centre */
+  .mp-bg { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; user-select: none; }
+  .mp-bg::-webkit-scrollbar { display: none; }
+  .mp-bg.is-dragging { cursor: grabbing; }
+  .mp-img { right: auto; width: 200%; transform-origin: 50% 50%; }
   .mp-img img { -webkit-user-drag: none; }
   .mp-over { height: calc(160 * var(--u)); }
   .r-a img { height: calc(300 * var(--u)); }
   .r-b img, .r-c img { height: calc(240 * var(--u)); }
   .cloud-row { top: calc(-64 * var(--u)); }
   .mp-desc { display: none; }
-  .mp::after { content: 'Drag to look around'; position: absolute; left: 0; right: 0; top: calc(657 * var(--u)); z-index: 7; text-align: center; font-family: var(--sans); font-size: calc(11 * var(--u)); line-height: calc(16 * var(--u)); font-weight: 700; letter-spacing: 0.048em; text-transform: uppercase; pointer-events: none; }
+  /* the hint sits on the picture between two small chevrons */
+  .mp::after { content: 'Drag to look around'; position: absolute; left: 50%; transform: translateX(-50%); width: max-content; padding: 0 calc(21 * var(--u)); top: calc(657 * var(--u));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M5 1 1 5l4 4' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") left center / calc(6 * var(--u)) calc(10 * var(--u)) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='m1 1 4 4-4 4' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") right center / calc(6 * var(--u)) calc(10 * var(--u)) no-repeat; z-index: 7; text-align: center; font-family: var(--sans); font-size: calc(11 * var(--u)); line-height: calc(16 * var(--u)); font-weight: 700; letter-spacing: 0.048em; text-transform: uppercase; pointer-events: none; }
   .mp-decor { height: calc(24 * var(--u)); clip-path: polygon(calc(24 * var(--u)) 0, calc(100% - 24 * var(--u)) 0, 100% 100%, 0 100%); }
 
   /* ---------- apartment types ---------- */

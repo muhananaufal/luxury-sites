@@ -12,6 +12,9 @@ const WIPE = bezier(0.72, 0.1, 0.34, 0.9);
 const DRAW = bezier(0.56, 0.34, 0.2, 0.7);
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const SETTLE = bezier(0.28, 0.12, 0.24, 0.92);
+// the master plan picture settles from 1.15x over one section height after the section comes in (reference,
+// 1440x900 and 390x844 on the same curve)
+const MP_SETTLE = bezier(0.26, 0.12, 0.24, 0.98);
 const AM_ZOOM = bezier(0.4, 0.02, 0.72, 0);
 const OPEN = bezier(0.75, 0, 0.25, 1);
 const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
@@ -280,11 +283,16 @@ export const initHome = (main, lenis) => {
   let titleShown = false;
   document.fonts.ready.then(() => { if (!titleShown) hideChars(archiTitle); });
   const intr = main.querySelector('.intr'), intrF = intr.querySelector('.intr-f');
+  const intrImgs = intr.querySelector('.intr-imgs'), intrL = intr.querySelector('.intr-l'), intrR = intr.querySelector('.intr-r');
   const amItems = amArea.querySelector('.am-items'), amW = amArea.querySelector('.am-w');
+  const amPics = [...amArea.querySelectorAll('.am-img img')];
+  // a style is written only when its value changes, so pictures at rest cost nothing while the page scrolls
+  const put = (el, v) => { if (el._tf !== v) { el._tf = v; el.style.transform = v; } };
   let tops = {};
   const measure = () => {
     clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
-    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev) };
+    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev),
+      quoteImgH: quoteImg.offsetHeight, mpBgH: mpBg.offsetHeight, amPicH: amPics[0] ? amPics[0].offsetHeight : 0, imgsTop: docTop(intrImgs), imgsH: intrImgs.offsetHeight };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
   // on a phone the strip is a plain column: nothing travels, so every scrubbed style is dropped once
@@ -348,13 +356,16 @@ export const initHome = (main, lenis) => {
     heroBg.style.transform = `translate3d(0, ${-440 * U * e}px, 0) scale(${1 + z})`;
     arcLayout((isMob() ? 48 : 160) * U * clamp((y - (tops.arch - vh)) / (vh + tops.archH)));
     const q = Math.max(0, y - (tops.quote + tops.quoteH - vh));
-    quoteImg.style.transform = q > 0 ? `translate3d(0, ${q * 0.24}px, 0)` : '';
+    // the quote picture sinks by a fifth of its height while the section leaves, then stays
+    put(quoteImg, q > 0 ? `translate3d(0, ${0.2 * tops.quoteImgH * clamp(q / vh)}px, 0)` : '');
     if (sDown) sDown.style.opacity = String(1 - clamp(y / (0.2 * vh)));
     runLoc(y, vh, U);
-    // master plan: the picture drifts through, settles from 1.15x, and three cloud bands slide at their own rates
+    // master plan: the picture drifts through by 15% of its height each way, settles from 1.15x, and three cloud
+    // bands slide at their own rates
     if (y > tops.mp - vh * 1.5 && y < tops.mp + tops.mpH) {
-      mpBg.style.transform = `translate3d(0, ${(-210 + 420 * span(y, tops.mp - vh, tops.mp + tops.mpH)) * U}px, 0)`;
-      mpImg.style.transform = `scale(${1.15 - 0.15 * SETTLE(span(y, tops.mp - vh, tops.mp + 318 * U))})`;
+      const A = 0.15 * tops.mpBgH;
+      mpBg.style.transform = `translate3d(0, ${-A + 2 * A * span(y, tops.mp - vh, tops.mp + tops.mpH)}px, 0)`;
+      mpImg.style.transform = `scale(${1.15 - 0.15 * MP_SETTLE(span(y, tops.mp - vh, tops.mp - vh + tops.mpH))})`;
       clouds.forEach((c) => { c.el.style.transform = `translate3d(${-((c.k * y) % c.w)}px, 0, 0)`; });
     }
     // amenities: while the arch climbs over the pinned screen, the picture grows to 2x and the whole screen fades
@@ -362,7 +373,19 @@ export const initHome = (main, lenis) => {
     const az = AM_ZOOM(span(y, tops.am + 0.1875 * innerWidth, tops.am + 1.5 * vh + innerWidth / 2));
     amItems.style.transform = az > 0 ? `scale(${1 + az})` : '';
     amW.style.opacity = az > 0 ? String(1 - az) : '';
+    // the amenities picture (140% tall) rises from a fifth of its height above to rest while the screen comes in
+    const ap = -0.2 * tops.amPicH * (1 - clamp((y - (tops.am - vh)) / vh));
+    amPics.forEach((p) => put(p, `translate3d(0, ${ap}px, 0)`));
     runArchi(y, vh);
+    // interiors: the two columns drift past each other by a tenth of the block's height each way. Measured on the
+    // reference at 1440x900 and 1600x1100: each runs over the block's height plus 1.5 screens, centred where the block
+    // meets the middle of the screen, shifted by its own starting offset. A phone keeps them still.
+    if (isMob()) { put(intrL, ''); put(intrR, ''); }
+    else {
+      const A = 0.1 * tops.imgsH, R = tops.imgsH + 1.5 * vh, c = tops.imgsTop + tops.imgsH / 2 - vh / 2 - R / 2;
+      put(intrL, `translate3d(0, ${-A + 2 * A * clamp((y - (c - A)) / R)}px, 0)`);
+      put(intrR, `translate3d(0, ${A - 2 * A * clamp((y - (c + A)) / R)}px, 0)`);
+    }
     devF.style.transform = `translate3d(0, ${(-80 + 160 * span(y, tops.dev - 300 * U, tops.dev + 2400 * U)) * U}px, 0)`;
     intrF.style.transform = `translate3d(0, ${(64 - 128 * span(y, tops.intr - 201 * U, tops.intr + 1940 * U)) * U}px, 0)`;
   };
@@ -373,24 +396,37 @@ export const initHome = (main, lenis) => {
   addEventListener('resize', onResize);
   document.fonts.ready.then(() => { measure(); run(); });
 
-  // soft snap: when the scroll comes to rest near the slider, it settles onto it
+  // soft snap: when the scroll comes to rest near the slider, it settles onto it. "At rest" is counted from the moment
+  // the page is within half a pixel of where it is going: Lenis keeps easing the last fraction of a pixel for about
+  // 0.4s more, and the reference starts its snap 0.3s after the visible scroll stops. The glide was timed on the
+  // reference: 1.17s on cubic-bezier(0.28, 0.08, 0.24, 0.96).
   const snaps = [...main.querySelectorAll('[data-snap]')];
-  let idle = 0, snapping = false;
-  const offSnap = lenis.on('scroll', () => {
-    clearTimeout(idle);
-    if (snapping) return;
-    idle = setTimeout(() => {
-      const y = lenis.scroll, vh = innerHeight;
-      for (const s of snaps) {
-        const t = docTop(s);
-        if (Math.abs(t - y) > 2 && Math.abs(t - y) < 0.6 * vh) {
-          snapping = true;
-          setTimeout(() => { snapping = false; }, 1250);
-          lenis.scrollTo(t, { duration: 1.1, easing: EASE.inOut });
-          break;
-        }
+  const SNAP_EASE = bezier(0.28, 0.08, 0.24, 0.96);
+  // restAt: where the page came to rest and the countdown started (a jump to a new resting place starts it again).
+  // A native scroll (scroll bar, keys) is only settled by Lenis 0.4s after it stops, and that settling cancels any
+  // glide already running, so the snap waits for it.
+  let idle = 0, snapping = false, restAt = null;
+  const snapNow = () => {
+    if (lenis.isScrolling === 'native') { idle = setTimeout(snapNow, 50); return; }
+    const y = lenis.scroll, vh = innerHeight;
+    for (const s of snaps) {
+      const t = docTop(s);
+      if (Math.abs(t - y) > 2 && Math.abs(t - y) < 0.6 * vh) {
+        snapping = true;
+        setTimeout(() => { snapping = false; restAt = null; }, 1250);
+        lenis.scrollTo(t, { duration: 1.17, easing: SNAP_EASE });
+        break;
       }
-    }, 160);
+    }
+  };
+  const offSnap = lenis.on('scroll', () => {
+    if (snapping) return;
+    const resting = Math.abs(lenis.targetScroll - lenis.scroll) < 0.5;
+    const at = Math.round(lenis.targetScroll);
+    if (resting && restAt === at) return;
+    clearTimeout(idle);
+    restAt = resting ? at : null;
+    if (resting) idle = setTimeout(snapNow, 300);
   });
 
   const stops = [
@@ -400,7 +436,7 @@ export const initHome = (main, lenis) => {
     gallery(main.querySelector('.gal')),
   ];
   magnetic(main);
-  stops.push(dragPicture(mp, mp.querySelector('.mp-img img')));
+  stops.push(dragPicture(mpBg));
   // developer facts open and close one by one; the page below moves, so positions are measured again
   const devOff = [];
   dev.querySelectorAll('.dev-card').forEach((card) => {
@@ -419,23 +455,20 @@ export const initHome = (main, lenis) => {
   return () => { offScroll(); offSnap(); clearTimeout(idle); removeEventListener('resize', onResize); stops.forEach((f) => f()); devOff.forEach((f) => f()); if (sDown) sDown.style.opacity = ''; };
 };
 
-/* ---------- master plan on a phone: the wide picture is dragged sideways ---------- */
-// the whole section takes the drag, since gradients and clouds lie over the picture
-const dragPicture = (sec, img) => {
-  if (!img) return () => {};
-  let x = 0, start = 0, from = 0, id = null;
-  const limit = () => Math.max(0, (img.offsetWidth - sec.offsetWidth) / 2);
-  const set = (v) => { x = Math.max(-limit(), Math.min(limit(), v)); img.style.translate = isMob() ? `${x}px 0` : ''; };
-  const down = (e) => { if (!isMob()) return; id = e.pointerId; start = e.clientX; from = x; sec.setPointerCapture(id); };
-  const move = (e) => { if (e.pointerId === id) set(from + e.clientX - start); };
-  const up = (e) => { if (e.pointerId === id) id = null; };
-  const fit = () => set(x);
-  sec.addEventListener('pointerdown', down);
-  sec.addEventListener('pointermove', move);
-  sec.addEventListener('pointerup', up);
-  sec.addEventListener('pointercancel', up);
-  addEventListener('resize', fit);
-  return () => { sec.removeEventListener('pointerdown', down); sec.removeEventListener('pointermove', move); sec.removeEventListener('pointerup', up); sec.removeEventListener('pointercancel', up); removeEventListener('resize', fit); };
+/* ---------- master plan on a phone: the picture is twice the screen wide and scrolls sideways ---------- */
+// As on the reference, the frame is a native sideways scroller starting at its left edge, so a finger swipes it
+// with the browser's own momentum. A mouse cannot swipe, so a mouse drag moves the same scroll position.
+const dragPicture = (frame) => {
+  if (!frame) return () => {};
+  let start = 0, from = 0, id = null;
+  const down = (e) => { if (!isMob() || e.pointerType !== 'mouse' || e.button !== 0) return; id = e.pointerId; start = e.clientX; from = frame.scrollLeft; frame.setPointerCapture(id); frame.classList.add('is-dragging'); };
+  const move = (e) => { if (e.pointerId === id) frame.scrollLeft = from - (e.clientX - start); };
+  const up = (e) => { if (e.pointerId === id) { id = null; frame.classList.remove('is-dragging'); } };
+  frame.addEventListener('pointerdown', down);
+  frame.addEventListener('pointermove', move);
+  frame.addEventListener('pointerup', up);
+  frame.addEventListener('pointercancel', up);
+  return () => { frame.removeEventListener('pointerdown', down); frame.removeEventListener('pointermove', move); frame.removeEventListener('pointerup', up); frame.removeEventListener('pointercancel', up); };
 };
 
 /* ---------- the purple close and the footer, shared by both pages ---------- */
@@ -443,12 +476,13 @@ export const initClose = (main, lenis) => {
   const cta = main.querySelector('.cta'), foot = main.querySelector('.foot');
   if (!cta || !foot) return () => {};
   const ctaC = cta.querySelector('.cta-c'), ctaImg = cta.querySelector('.cta-bg img'), footS = foot.querySelector('.foot-s');
-  let ctaTop = 0, footTop = 0;
-  const measure = () => { ctaTop = docTop(cta); footTop = docTop(foot); };
+  let ctaTop = 0, ctaH = 0, ctaImgH = 0, footTop = 0;
+  const measure = () => { ctaTop = docTop(cta); ctaH = cta.offsetHeight; ctaImgH = ctaImg.offsetHeight; footTop = docTop(foot); };
   const run = () => {
     const y = lenis.scroll, vh = innerHeight;
     if (y < ctaTop - 1.2 * vh) return;
-    ctaImg.style.transform = `translate3d(0, ${0.245 * (y - (ctaTop + 0.32 * vh))}px, 0)`;
+    // the picture runs from 15% of its height up to 15% down while the section crosses the screen
+    ctaImg.style.transform = `translate3d(0, ${ctaImgH * (-0.15 + 0.3 * clamp((y - (ctaTop - vh)) / (vh + ctaH)))}px, 0)`;
     // the close folds into a card while the footer settles in from three quarters
     const f = EASE.inOut(span(y, footTop - vh / 3, footTop));
     ctaC.style.clipPath = f > 0 ? `inset(${8 * f}% ${22 * f}%)` : '';
