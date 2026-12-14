@@ -57,7 +57,8 @@
   .study-note { font-size: 8px; right: 6px; bottom: 4px; }
 
   /* ---------- hero ---------- */
-  .hero-bg { height: calc(100vh + 440 * var(--u)); }
+  /* the reference pins a screen-high picture on phones and tablets and only zooms it (home.js) */
+  .hero-bg { height: 100%; }
   .hero-title { top: calc(152 * var(--u)); }
   .hero-script { left: 50%; top: calc(352 * var(--u)); font-size: calc(72 * var(--u)); }
   .hero-sub { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(408 * var(--u)); }
@@ -259,4 +260,9 @@
   .ap-c { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(40 * var(--u)); }
   .ap-img { width: calc(320 * var(--u)); height: calc(320 * var(--u)); }
   .ap-perk-in { left: calc(24 * var(--u)); right: calc(24 * var(--u)); bottom: calc(24 * var(--u)); }
+}
+
+/* portrait tablets hold the hero for two more screens before the arch rises, as the reference does from 768px */
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-spacer { height: 300vh; }
 }

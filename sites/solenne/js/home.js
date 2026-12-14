@@ -341,7 +341,7 @@ export const initHome = (main, lenis) => {
   let tops = {};
   const measure = () => {
     clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
-    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev),
+    tops = { areaEnd: docTop(area) + area.offsetHeight - innerHeight, mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev),
       quoteImgH: quoteImg.offsetHeight, foot: footEl ? docTop(footEl) : Infinity, mpBgH: mpBg.offsetHeight, amPicH: amPics[0] ? amPics[0].offsetHeight : 0, imgsTop: docTop(intrImgs), imgsH: intrImgs.offsetHeight };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
@@ -400,10 +400,20 @@ export const initHome = (main, lenis) => {
 
   const run = () => {
     const y = lenis.scroll, vh = innerHeight, U = u();
-    const e = HERO_OUT(clamp(y / (3 * vh)));
-    const z = HERO_ZOOM(clamp((y - (tops.arch - (5 / 3) * vh)) / ((8 / 3) * vh)));
-    heroS.style.transform = `translate3d(0, ${-800 * U * e}px, 0)`;
-    heroBg.style.transform = `translate3d(0, ${-440 * U * e}px, 0) scale(${1 + z})`;
+    if (isMob()) {
+      // phones and tablets (reference): the hero holds still for 2vh + 208u (4vh + 208u from 768px) while its
+      // picture zooms to twice its size on a quartic in, then leaves with the page; the sticky hold is cut short
+      // by moving it up, and only until the sticky itself lets go
+      const P = (innerWidth <= 767 ? 2 : 4) * vh + 208 * U;
+      const off = Math.max(0, Math.min(y, tops.areaEnd) - P);
+      heroS.style.transform = off ? `translate3d(0, ${-off}px, 0)` : '';
+      heroBg.style.transform = `translate3d(0, ${-off}px, 0) scale(${1 + clamp(y / P) ** 4})`;
+    } else {
+      const e = HERO_OUT(clamp(y / (3 * vh)));
+      const z = HERO_ZOOM(clamp((y - (tops.arch - (5 / 3) * vh)) / ((8 / 3) * vh)));
+      heroS.style.transform = `translate3d(0, ${-800 * U * e}px, 0)`;
+      heroBg.style.transform = `translate3d(0, ${-440 * U * e}px, 0) scale(${1 + z})`;
+    }
     arcLayout((isMob() ? 48 : 160) * U * clamp((y - (tops.arch - vh)) / (vh + tops.archH)));
     const q = Math.max(0, y - (tops.quote + tops.quoteH - vh));
     // the quote picture sinks by a fifth of its height while the section leaves, then stays
