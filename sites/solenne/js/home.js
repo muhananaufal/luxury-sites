@@ -13,6 +13,7 @@ const DRAW = bezier(0.56, 0.34, 0.2, 0.7);
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const SETTLE = bezier(0.28, 0.12, 0.24, 0.92);
 const AM_ZOOM = bezier(0.4, 0.02, 0.72, 0);
+const OPEN = bezier(0.75, 0, 0.25, 1);
 const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 
 /* ---------- the title round the arch: every letter placed on the circle and turned to face out ---------- */
@@ -271,12 +272,18 @@ export const initHome = (main, lenis) => {
   const mpBg = mp.querySelector('.mp-bg'), mpImg = mp.querySelector('.mp-img');
   const clouds = [...mp.querySelectorAll('.cloud-track')].map((el, i) => ({ el, k: [0.147, 0.126, 0.106][i] }));
   const amArea = main.querySelector('.am-area');
+  const archi = main.querySelector('.archi');
+  const mg = archi.querySelector('.archi-mg'), [mkL, mkR] = archi.querySelectorAll('.mk');
+  const archiW = archi.querySelector('.archi-w'), archiImg = archi.querySelector('.archi-bg img');
+  const archiTitle = archi.querySelector('.archi-title');
+  let titleShown = false;
+  document.fonts.ready.then(() => { if (!titleShown) hideChars(archiTitle); });
   const intr = main.querySelector('.intr'), intrF = intr.querySelector('.intr-f');
   const amItems = amArea.querySelector('.am-items'), amW = amArea.querySelector('.am-w');
   let tops = {};
   const measure = () => {
     clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
-    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr) };
+    tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi) };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
   const runLoc = (y, vh, U) => {
@@ -297,6 +304,29 @@ export const initHome = (main, lenis) => {
     f1.style.transform = `translate3d(0, ${(-80 + 160 * span(y, tops.loc - 1.427 * vh, tops.loc + 0.882 * vh)) * U}px, 0)`;
     f2.style.transform = `translate3d(0, ${(-80 + 160 * span(t, 0, 0.5)) * U}px, 0)`;
     f3.style.transform = `translate3d(0, ${(-80 + 160 * span(t, 0.55, 1)) * U}px, 0)`;
+  };
+
+  // architecture: two windows slide level, the seam between them closes, then the frame opens past the screen
+  const frame = (el, a, b, inner, d, left) => {
+    const t = 18.519 + d, bt = 81.481 + d;
+    el.style.clipPath = left
+      ? `polygon(0% 0%, 100% 0%, 100% 100%, ${a}% 100%, ${a}% ${bt}%, ${inner}% ${bt}%, ${inner}% ${t}%, ${a}% ${t}%, ${a}% 100%, 0% 100%)`
+      : `polygon(0% 0%, 100% 0%, 100% 100%, ${inner}% 100%, ${inner}% ${bt}%, ${b}% ${bt}%, ${b}% ${t}%, ${inner}% ${t}%, ${inner}% 100%, 0% 100%)`;
+  };
+  const runArchi = (y, vh) => {
+    const T = tops.archi;
+    if (y < T - 1.5 * vh || y > T + 4 * vh) return;
+    const d = 11.73 * clamp((T + 0.5 * vh - y) / vh, 0, 1.5);
+    const seam = span(y, T + 0.5 * vh, T + 0.8 * vh);
+    frame(mkL, 44.444, 0, 98.889 + 1.111 * seam, d, true);
+    frame(mkR, 0, 55.556, 1.111 * (1 - seam), -d, false);
+    const p = OPEN(span(y, T + 0.8 * vh, T + 2 * vh));
+    mg.style.transform = `scale(${1 + 0.84 * p})`;
+    // the title turns in once, as the frame starts to open
+    if (p > 0.02 && !titleShown) { titleShown = true; charsIn(archiTitle, { clock: performance.now(), at: 0, stagger: 50 }); }
+    mg.style.visibility = p >= 1 ? 'hidden' : '';
+    archiW.style.transform = `scale(${0.75 + 0.25 * p})`;
+    archiImg.style.transform = `translate3d(0, ${0.26 * Math.max(0, y - (T + 2 * vh))}px, 0)`;
   };
 
   const run = () => {
@@ -320,6 +350,7 @@ export const initHome = (main, lenis) => {
     const az = AM_ZOOM(span(y, tops.am + 300 * U, tops.am + 1.5 * vh + 800 * U));
     amItems.style.transform = az > 0 ? `scale(${1 + az})` : '';
     amW.style.opacity = az > 0 ? String(1 - az) : '';
+    runArchi(y, vh);
     intrF.style.transform = `translate3d(0, ${(64 - 128 * span(y, tops.intr - 201 * U, tops.intr + 1940 * U)) * U}px, 0)`;
   };
   measure();
