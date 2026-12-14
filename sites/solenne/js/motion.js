@@ -43,10 +43,10 @@ export const splitLines = (el) => {
 export const resplitLines = (scope) => {
   for (const el of scope.querySelectorAll('[data-lines-done]')) {
     const first = el.querySelector('.ln > span');
-    const hidden = first && first.style.transform === 'translateY(100%)';
+    const hidden = first && first.style.transform === 'translateY(110%)';
     el.textContent = el.getAttribute('aria-label') || el.textContent;
     delete el.dataset.linesDone;
-    splitLines(el).forEach((l) => { l.style.transform = hidden ? 'translateY(100%)' : ''; });
+    splitLines(el).forEach((l) => { l.style.transform = hidden ? 'translateY(110%)' : ''; });
   }
 };
 
@@ -59,7 +59,7 @@ const prepare = (el) => {
   // rise moves through the separate translate property, so a transform the element already has (a centring shift,
   // a tilt) stays in place while it comes up
   if (kind === 'rise') { el.style.opacity = '0'; el.style.translate = `0 ${48 * u()}px`; }
-  else if (kind === 'lines') splitLines(el).forEach((s) => { s.style.transform = 'translateY(100%)'; });
+  else if (kind === 'lines') splitLines(el).forEach((s) => { s.style.transform = 'translateY(110%)'; });
   else if (kind === 'chars') hideChars(el);
   else if (kind === 'img') { el.style.clipPath = 'inset(100% 0% 0% 0%)'; const img = el.querySelector('img'); if (img) img.style.transform = 'scale(1.5)'; }
   else if (kind === 'line-v') el.style.clipPath = 'inset(0% 0% 100% 0%)';
@@ -76,7 +76,7 @@ export const play = (el, delay = Number(el.dataset.delay || 0)) => {
   const kind = el.dataset.reveal;
   const clock = performance.now();
   if (kind === 'rise') return tween({ clock, at: delay, dur: 1000, ease: EASE.char, update: (p) => { el.style.opacity = String(p); el.style.translate = `0 ${(1 - p) * 48 * u()}px`; } }).then(() => { el.style.translate = ''; el.style.opacity = ''; });
-  if (kind === 'lines') return Promise.all(splitLines(el).map((s, i) => tween({ clock, at: delay + i * 80, dur: 1000, ease: EASE.char, update: (p) => { s.style.transform = `translateY(${(1 - p) * 100}%)`; } })));
+  if (kind === 'lines') return Promise.all(splitLines(el).map((s, i) => tween({ clock, at: delay + i * 100, dur: 1000, ease: EASE.char, update: (p) => { s.style.transform = `translateY(${(1 - p) * 110}%)`; } })));
   if (kind === 'chars') return charsIn(el, { clock, at: delay, stagger: 50 });
   if (kind === 'img') {
     const img = el.querySelector('img');
@@ -87,6 +87,7 @@ export const play = (el, delay = Number(el.dataset.delay || 0)) => {
   if (kind === 'slant') return tween({ clock, at: delay, dur: 1200, ease: EASE.inOut, update: (p) => slantAt(el, p) }).then(() => { el.style.clipPath = ''; const img = el.querySelector('img'); if (img) img.style.transform = ''; });
   return Promise.resolve();
 };
+const PICTURES = new Set(['img', 'slant', 'wipe-x']);
 export const setupReveals = (scope) => {
   const els = [...scope.querySelectorAll('[data-reveal]')];
   if (reduced) return () => {};
@@ -107,7 +108,10 @@ export const setupReveals = (scope) => {
     if (dead) return;
     resplitLines(scope);
     els.forEach(prepare);
-    const hit = (entries, obs) => { for (const e of entries) if (e.isIntersecting) { obs.unobserve(e.target); play(e.target); } };
+    // On the reference, text and rules start 0.3s after they come into view (0.26s here plus the observer's own frame or two) and lines follow each other by 0.1s
+    // (timed after small jumps, so the page is not busy); pictures start at once.
+    const lag = (el) => (PICTURES.has(el.dataset.reveal) ? 0 : 260) + Number(el.dataset.delay || 0);
+    const hit = (entries, obs) => { for (const e of entries) if (e.isIntersecting) { obs.unobserve(e.target); play(e.target, lag(e.target)); } };
     // a rising element starts 48u low, so it is watched against the full viewport
     io = [new IntersectionObserver(hit, { rootMargin: '0px 0px -5% 0px' }), new IntersectionObserver(hit)];
     els.forEach((el) => io[el.dataset.reveal === 'rise' ? 1 : 0].observe(el));

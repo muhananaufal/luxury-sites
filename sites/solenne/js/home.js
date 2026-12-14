@@ -15,6 +15,7 @@ const SETTLE = bezier(0.28, 0.12, 0.24, 0.92);
 // the master plan picture settles from 1.15x over one section height after the section comes in (reference,
 // 1440x900 and 390x844 on the same curve)
 const MP_SETTLE = bezier(0.26, 0.12, 0.24, 0.98);
+const HINT_FADE = bezier(0.74, 0, 0.26, 1);
 const AM_ZOOM = bezier(0.4, 0.02, 0.72, 0);
 const OPEN = bezier(0.75, 0, 0.25, 1);
 const docTop = (el) => el.getBoundingClientRect().top + window.scrollY;
@@ -79,13 +80,13 @@ const slider = (sec, { slide, title, img, inDelay }) => {
   const rises = (s) => [...s.querySelectorAll('[data-rise]')];
   const hideIn = (s) => {
     hideChars(s.querySelector(title));
-    s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l) => { l.style.transform = 'translateY(100%)'; }));
+    s.querySelectorAll('[data-lines]').forEach((p) => splitLines(p).forEach((l) => { l.style.transform = 'translateY(110%)'; }));
     rises(s).forEach((r) => { r.style.opacity = '0'; r.style.transform = `translateY(${48 * u()}px)`; });
   };
-  const playIn = (s, clock, at) => {
-    charsIn(s.querySelector(title), { clock, at, stagger: 50 });
+  const playIn = (s, clock, at, withTitle = true) => {
+    if (withTitle) charsIn(s.querySelector(title), { clock, at, stagger: 50 });
     s.querySelectorAll('[data-lines]').forEach((p, k) => splitLines(p).forEach((l, i) => {
-      tween({ clock, at: at + 40 + k * 60 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 100}%)`; } });
+      tween({ clock, at: at + 40 + k * 60 + i * 80, dur: 1000, ease: EASE.char, update: (q) => { l.style.transform = `translateY(${(1 - q) * 110}%)`; } });
     }));
     rises(s).forEach((r) => tween({ clock, at: at + 350, dur: 1000, ease: EASE.char, update: (q) => { r.style.opacity = String(q); r.style.transform = `translateY(${(1 - q) * 48 * u()}px)`; } })
       .then(() => { r.style.transform = ''; r.style.opacity = ''; }));
@@ -130,24 +131,33 @@ const slider = (sec, { slide, title, img, inDelay }) => {
   sec.querySelector('.pag-next').addEventListener('click', () => go(cur + 1));
   // first entry: the title turns in, the picture is wiped in from the right, then the timer starts
   const first = slides[0];
-  document.fonts.ready.then(() => { if (!started) hideIn(first); });
+  document.fonts.ready.then(() => { if (!started && !titleShown) hideIn(first); });
   clip(first.querySelector(img), 100, 'r');
+  // the first title has its own trigger: on the reference it turns in 0.3s after its top comes over the bottom of the
+  // screen, well before the rest of the slide
+  const firstTitle = first.querySelector(title);
+  let titleShown = false;
+  const tio = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || titleShown) return;
+    titleShown = true; tio.disconnect();
+    charsIn(firstTitle, { clock: performance.now(), at: 300, stagger: 50 });
+  });
+  tio.observe(firstTitle);
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible && !started) {
       started = true;
       const clock = performance.now();
-      hideIn(first);
       tween({ clock, at: 100, dur: 1100, ease: EASE.inOut, update: (p) => clip(first.querySelector(img), 100 - 100 * p, 'r') })
         .then(() => { first.querySelector(img).style.clipPath = ''; });
-      playIn(first, clock, 0);
+      playIn(first, clock, 0, false);
       restart();
     } else if (visible) restart();
     else cancelAnimationFrame(raf);
   }, { threshold: 0.35 });
   io.observe(sec);
   label();
-  return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  return () => { io.disconnect(); tio.disconnect(); cancelAnimationFrame(raf); };
 };
 
 /* ---------- amenities: a list of five; the chosen picture is wiped in over the last one ---------- */
@@ -260,7 +270,7 @@ export const initHome = (main, lenis) => {
   const arch = main.querySelector('.arch-intro');
   const quote = main.querySelector('.quote');
   const quoteImg = quote.querySelector('.quote-img img');
-  const sDown = document.querySelector('.s-down');
+  const sDown = document.querySelector('.s-down'), footEl = document.querySelector('.foot');
   main.querySelectorAll('[data-mark]').forEach((m) => { if (!m.firstChild) m.innerHTML = markSVG(); });
   const arcLayout = arcText(main.querySelector('[data-arc-text]'));
   const loc = main.querySelector('.loc');
@@ -292,7 +302,7 @@ export const initHome = (main, lenis) => {
   const measure = () => {
     clouds.forEach((c) => { c.w = c.el.firstElementChild.offsetWidth * 2; });
     tops = { mp: docTop(mp), mpH: mp.offsetHeight, arch: docTop(arch), archH: arch.offsetHeight, quote: docTop(quote), quoteH: quote.offsetHeight, loc: docTop(loc), locH: loc.offsetHeight, trackW: track.offsetWidth, am: docTop(amArea), intr: docTop(intr), archi: docTop(archi), dev: docTop(dev),
-      quoteImgH: quoteImg.offsetHeight, mpBgH: mpBg.offsetHeight, amPicH: amPics[0] ? amPics[0].offsetHeight : 0, imgsTop: docTop(intrImgs), imgsH: intrImgs.offsetHeight };
+      quoteImgH: quoteImg.offsetHeight, foot: footEl ? docTop(footEl) : Infinity, mpBgH: mpBg.offsetHeight, amPicH: amPics[0] ? amPics[0].offsetHeight : 0, imgsTop: docTop(intrImgs), imgsH: intrImgs.offsetHeight };
   };
   // the sideways strip: every value below follows the raw progress t through the pinned stretch
   // on a phone the strip is a plain column: nothing travels, so every scrubbed style is dropped once
@@ -358,7 +368,9 @@ export const initHome = (main, lenis) => {
     const q = Math.max(0, y - (tops.quote + tops.quoteH - vh));
     // the quote picture sinks by a fifth of its height while the section leaves, then stays
     put(quoteImg, q > 0 ? `translate3d(0, ${0.2 * tops.quoteImgH * clamp(q / vh)}px, 0)` : '');
-    if (sDown) sDown.style.opacity = String(1 - clamp(y / (0.2 * vh)));
+    // the scroll hint stays for the whole page and fades over half a screen once the footer comes in
+    // (reference at 1440x900 and 1600x1100)
+    if (sDown) sDown.style.opacity = String(1 - HINT_FADE(span(y, tops.foot - vh, tops.foot - vh / 2)));
     runLoc(y, vh, U);
     // master plan: the picture drifts through by 15% of its height each way, settles from 1.15x, and three cloud
     // bands slide at their own rates
