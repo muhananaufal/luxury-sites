@@ -17,7 +17,7 @@ const gallery = [
 document.getElementById('sd-gallery').innerHTML = gallery.map(([shape, side, img, cap, alt], i) => `
   <figure class="g-item ${shape} ${side}">
     <div class="g-fig">
-      <div class="g-img" data-drift data-radius="all"><div class="par"><img src="${photo(img)}" alt="${alt}"${i ? ' loading="lazy"' : ''}></div></div>
+      <div class="g-img" data-drift data-radius><div class="par"><img src="${photo(img)}" alt="${alt}"${i ? ' loading="lazy"' : ''}></div></div>
       <figcaption class="g-cap"><b>${cap}</b><i>${i + 1} <span>/ ${gallery.length}</span></i></figcaption>
     </div>
   </figure>`).join('');

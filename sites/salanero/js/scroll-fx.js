@@ -117,10 +117,11 @@ export const update = () => {
   pimgs.forEach(({ sec, frame, img }) => {
     const r = sec.getBoundingClientRect();
     if (r.bottom < -H || r.top > 2 * H) return;
-    // desktop: grows from half size with round corners over one screen; phone: from 0.9 over its own 300 px, square
-    const s = isPhone() ? 1 - 0.1 * (1 - clamp01((H - r.top) / r.height)) : 1 - 0.5 * clamp01(r.top / H);
+    // desktop: grows from half size with round corners over one screen; phone: from 0.9 and a 60 px radius over its own height
+    const left = 1 - clamp01((H - r.top) / r.height);
+    const s = isPhone() ? 1 - 0.1 * left : 1 - 0.5 * clamp01(r.top / H);
     frame.style.transform = `scale(${s.toFixed(4)})`;
-    frame.style.borderRadius = isPhone() ? '' : `${((r.width / 2) * (1 - s)).toFixed(2)}px`;
+    frame.style.borderRadius = `${(isPhone() ? 0.2 * r.height * left : (r.width / 2) * (1 - s)).toFixed(2)}px`;
     // the photo, 130 % of the frame, slides from -15 % to +15 % while the frame crosses the screen
     const p = clamp01((H - r.top) / (H + r.height));
     img.style.transform = `translateY(${(-0.15 * r.height + 0.3 * r.height * p).toFixed(2)}px)`;
@@ -135,9 +136,8 @@ export const update = () => {
   });
 
   radii.forEach((el) => {
-    // phones: only the suite gallery rounds, from 0.2 of the short side to 0 while the photo comes in;
+    // phones: from 0.2 of the short side to 0 while the photo comes in;
     // wider screens: from 0.4 of the short side to 0 over the lower half of the screen
-    if (isPhone() && el.dataset.radius !== 'all') { el.style.borderRadius = ''; return; }
     const r = el.getBoundingClientRect();
     const short = Math.min(r.width, r.height);
     const radius = isPhone() ? 0.2 * short * clamp01((r.bottom - H) / r.height) : 0.4 * short * clamp01((r.top - H / 2) / (H / 2));
