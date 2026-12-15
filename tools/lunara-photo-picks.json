@@ -1,0 +1,23 @@
+{
+  "gal-1": { "from": "gal-1", "i": 7, "max": 1600 },
+  "gal-2": { "from": "gal-2", "i": 1, "max": 1600 },
+  "gal-3": { "from": "gal-3", "i": 1, "max": 1600 },
+  "gal-4": { "from": "gal-4", "i": 1, "max": 1600 },
+  "gal-5": { "from": "gal-5", "i": 3, "max": 1600 },
+  "gal-6": { "from": "gal-4", "i": 0, "max": 1600 },
+  "gal-7": { "from": "trust-full", "i": 1, "max": 1600 },
+  "home-full": { "from": "cta-full", "i": 3, "max": 2400 },
+  "care-side": { "from": "care-side", "i": 3, "max": 1200 },
+  "trust-full": { "from": "trust-full", "i": 0, "max": 2400 },
+  "free-small": { "from": "free-small", "i": 0, "max": 1200 },
+  "free-big": { "from": "free-small", "i": 1, "max": 1800 },
+  "dine-1": { "from": "dine-1", "i": 2, "max": 1200 },
+  "dine-2": { "from": "dine-1", "i": 5, "max": 1200 },
+  "dine-3": { "from": "dine-3", "i": 0, "max": 1200 },
+  "dine-4": { "from": "dine-1", "i": 4, "max": 1200 },
+  "news-1": { "from": "news-2", "i": 1, "max": 1200 },
+  "news-2": { "from": "news-2", "i": 3, "max": 1200 },
+  "news-3": { "from": "news-3", "i": 3, "max": 1200 },
+  "news-4": { "from": "news-4", "i": 2, "max": 1200 },
+  "cta-full": { "from": "cta-full", "i": 4, "max": 2400 }
+}

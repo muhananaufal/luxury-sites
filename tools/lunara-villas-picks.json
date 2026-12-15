@@ -1,0 +1,21 @@
+{
+  "v-hero": { "from": "v-hero", "i": 2, "max": 1600 },
+  "v-villa-1": { "from": "v-villa-2", "i": 1, "max": 1600 },
+  "v-villa-2": { "from": "v-villa-2", "i": 2, "max": 1600 },
+  "v-villa-3": { "from": "v-villa-2", "i": 0, "max": 1600 },
+  "v-villa-4": { "from": "v-villa-4", "i": 2, "max": 1600 },
+  "v-house-1": { "from": "v-villa-4", "i": 1, "max": 1600 },
+  "v-house-2": { "from": "v-house-2", "i": 3, "max": 1600 },
+  "v-res-1": { "from": "v-hero", "i": 1, "max": 1600 },
+  "v-res-2": { "from": "v-res-2", "i": 3, "max": 1600 },
+  "v-res-3": { "from": "v-res-3", "i": 1, "max": 1600 },
+  "v-res-4": { "from": "v-res-1", "i": 5, "max": 1600 },
+  "v-res-5": { "from": "v-res-5", "i": 2, "max": 1600 },
+  "v-slide-1": { "from": "v-slide-1", "i": 0, "max": 1600 },
+  "v-slide-2": { "from": "v-slide-2", "i": 0, "max": 1600 },
+  "v-slide-3": { "from": "v-slide-3", "i": 1, "max": 1600 },
+  "v-slide-4": { "from": "v-slide-4", "i": 1, "max": 1600 },
+  "v-slide-5": { "from": "v-slide-5", "i": 2, "max": 1600 },
+  "v-slide-6": { "from": "v-slide-1", "i": 3, "max": 1600 },
+  "v-cta": { "from": "v-cta", "i": 0, "max": 1600 }
+}
