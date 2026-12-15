@@ -232,7 +232,7 @@
   .cta-title { width: calc(368 * var(--u)); margin-top: calc(120 * var(--u)); }
   .cta-sub { margin: calc(24 * var(--u)) calc(24 * var(--u)) 0; }
   .cta-btn { margin-top: calc(96 * var(--u)); }
-  .foot-s { padding-top: calc(360 * var(--u)); }
+  .foot-s { padding-top: calc(50vh - 97 * var(--u)); }
   .foot-mark { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
   .foot-phone { margin-top: calc(24 * var(--u)); }
   .foot-addr { width: calc(208 * var(--u)); margin-top: calc(24 * var(--u)); }
