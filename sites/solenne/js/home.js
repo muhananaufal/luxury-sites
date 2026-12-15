@@ -39,9 +39,14 @@ const arcText = (box) => {
     metrics = chars.map(({ s, b }) => ({ w: s.offsetWidth, base: b.offsetTop }));
   };
   const layout = (wordGap) => {
-    if (!metrics) measure();
     const W = box.offsetWidth;
-    const r = (isMob() ? 0.455 : 676 / 1600) * W;
+    // the reference draws this title in an SVG 416 units wide, so on phones and tablets the letters grow once more with the width:
+    // 40 units times width/416 (35 px at 390, 136 px at 768)
+    const fs = isMob() ? `${((40 * W) / 416) * (W / 416)}px` : '';
+    if (box.style.fontSize !== fs) { box.style.fontSize = fs; metrics = null; }
+    if (!metrics) measure();
+    // the baseline rides a circle of 160 of the 416 units on small screens (the reference's textPath), 676 of 1600 on desktop
+    const r = (isMob() ? 160 / 416 : 676 / 1600) * W;
     const cx = W / 2, cy = W / 2;
     const adv = metrics.map((m, i) => m.w * 0.64 + (chars[i].space ? wordGap : 0));
     const total = adv.reduce((a, b) => a + b, 0);

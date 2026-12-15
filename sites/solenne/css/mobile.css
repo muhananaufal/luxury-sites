@@ -73,7 +73,7 @@
   /* ---------- arch ---------- */
   .arch-intro { height: calc(536 * var(--u)); border-radius: calc(208 * var(--u)) calc(208 * var(--u)) 0 0; }
   .arc-title { height: calc(416 * var(--u)); }
-  .arch-c { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(168 * var(--u)); }
+  .arch-c { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(152 * var(--u)); }
   .logo-row { column-gap: calc(24 * var(--u)); }
   .line-v { height: calc(176 * var(--u)); margin: calc(32 * var(--u)) auto; }
   .arch-sub { width: calc(208 * var(--u)); }
