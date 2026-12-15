@@ -40,17 +40,17 @@
 .loc .host-text .t28 { max-width: calc(599 * var(--f)); }
 .host-img { position: relative; flex: 1; aspect-ratio: 666 / 871; overflow: hidden; }
 .host-img.sq { aspect-ratio: 1; }
-.host-img .par { position: absolute; left: 0; right: 0; top: 0; height: 116%; will-change: transform; }
+.host-img .par { position: absolute; left: 0; right: 0; top: -8%; height: 116%; will-change: transform; }
 .host-img img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- tunnel: objects fly past while a sentence assembles ---------- */
-.tunnel { position: relative; height: 4500px; }
+.tunnel { position: relative; height: 500vh; }
 .tunnel-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .tunnel-lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .tunnel-items { position: absolute; inset: 0; }
 .t-item { position: absolute; left: 50%; top: 50%; border-radius: 2px; overflow: hidden; opacity: 0; will-change: transform, opacity; }
 .t-item img, .t-item svg { width: 100%; height: 100%; object-fit: cover; }
-.tunnel-title { position: absolute; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 0 calc(57.6 * var(--s)); }
+.tunnel-title { position: absolute; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 0 calc(57.6 * var(--s)); mix-blend-mode: difference; }
 .tunnel-title h2 { text-align: center; }
 
 .trigger-cream { height: 1px; }
@@ -113,9 +113,9 @@
 .pimg-frame { position: relative; transform-origin: 50% 50%; }
 .pimg-frame img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; }
 
-/* tunnel line drawing, scaled about its centre */
-.tunnel-art { position: absolute; left: 0; top: 0; width: calc(137 * var(--f)); height: calc(194 * var(--f)); margin: calc(-97 * var(--f)) 0 0 calc(-68.5 * var(--f)); will-change: transform; }
-.tunnel-art svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 240, 202, 0.35); stroke-width: 1; }
+/* tunnel line drawing: size and place come from the scroll script */
+.tunnel-art { position: absolute; left: 0; top: 0; }
+.tunnel-art svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--cream); stroke-width: 1; }
 .tunnel-art path { vector-effect: non-scaling-stroke; }
 
 
