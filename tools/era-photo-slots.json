@@ -1,0 +1,98 @@
+{
+  "e-hero-day": {
+    "q": "villa pool",
+    "shape": "wide"
+  },
+  "e-hero-night": {
+    "q": "villa pool night",
+    "shape": "wide"
+  },
+  "e-terrace": {
+    "q": "terrace",
+    "shape": "tall"
+  },
+  "e-garden": {
+    "q": "garden villa",
+    "shape": "wide"
+  },
+  "e-white-house": {
+    "q": "white house mediterranean",
+    "shape": "wide"
+  },
+  "e-santorini": {
+    "q": "santorini",
+    "shape": "tall"
+  },
+  "e-pool": {
+    "q": "infinity pool",
+    "shape": "wide"
+  },
+  "e-gated": {
+    "q": "white houses",
+    "shape": "wide"
+  },
+  "e-parking": {
+    "q": "parking garage",
+    "shape": "square"
+  },
+  "e-spa": {
+    "q": "spa interior",
+    "shape": "wide"
+  },
+  "e-gym": {
+    "q": "gym interior",
+    "shape": "wide"
+  },
+  "e-landscape": {
+    "q": "olive tree garden",
+    "shape": "tall"
+  },
+  "e-kitchen": {
+    "q": "modern kitchen white",
+    "shape": "wide"
+  },
+  "e-living": {
+    "q": "modern living room white",
+    "shape": "wide"
+  },
+  "e-bedroom": {
+    "q": "bedroom",
+    "shape": "tall"
+  },
+  "e-patio": {
+    "q": "courtyard",
+    "shape": "tall"
+  },
+  "e-architecture": {
+    "q": "white modern architecture facade",
+    "shape": "tall"
+  },
+  "e-aerial": {
+    "q": "aerial village",
+    "shape": "wide"
+  },
+  "e-clouds": {
+    "q": "white clouds blue sky",
+    "shape": "wide"
+  },
+  "e-sea": {
+    "q": "mediterranean sea coast",
+    "shape": "wide"
+  },
+  "e-bougainvillea": {
+    "q": "bougainvillea",
+    "shape": "square"
+  },
+  "e-bougainvillea-wall": {
+    "q": "bougainvillea flowers",
+    "shape": "square"
+  },
+  "e-palm": {
+    "q": "palm trees blue sky",
+    "shape": "tall"
+  },
+  "e-sunset-terrace": {
+    "q": "terrace sunset",
+    "shape": "wide"
+  }
+}

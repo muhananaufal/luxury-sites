@@ -65,7 +65,7 @@ const page = await browser.newPage({ viewport: { width, height: 900 } });
 if (click) {
   await page.goto(url, { waitUntil: 'load', timeout: 90000 });
   await page.waitForTimeout(Number(opt('--wait', 3500)));
-  if (scroll) { await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll); await page.waitForTimeout(1500); }
+  if (scroll) { await page.evaluate((y) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), scroll); await page.waitForTimeout(1500); }
   if (pre) { await page.locator(pre).first().click(); await page.waitForTimeout(2000); }
   await page.addInitScript(recorder, ms);
   await page.evaluate(recorder, ms);

@@ -95,7 +95,7 @@ async function snapshot(browser, url, width, menu, side) {
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.mouse.move(width / 2, 450);
     for (let y = 0; y < h; y += 600) {
-      await page.evaluate((y) => (window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), y);
+      await page.evaluate((y) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y)), y);
       await page.mouse.wheel(0, 1);
       await page.waitForTimeout(1400);
       for (const b of await page.evaluate(collect, [false, true])) {

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solenne Residence — design study</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta name="description" content="Solenne Residence is a fictional brand, built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Imperial+Script&family=Noto+Serif+Display:wdth,wght@62.5,500&display=block">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/apartments.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+  <script>
+    // a typed URL or a reload plays the preloader; arriving from another Solenne page skips it
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      if (nav && nav.type !== 'reload' && same) document.documentElement.classList.remove('is-loading');
+    })();
+  </script>
+</head>
+<body>
+  <div id="chrome-slot"></div>
+
+  <main class="page" data-page="home" data-theme="dark" data-title="Solenne Residence — design study">
+    <div class="hero-area">
+    <section class="hero" data-mode="day" data-header="dark">
+      <div class="hero-bg">
+        <div class="master">
+          <img class="img-day" src="./img/photos/e-hero-day.jpg" alt="A long pool between white villas under a clear sky">
+          <img class="img-night" src="./img/photos/e-hero-night.jpg" alt="The pool and palms lit at dusk" loading="lazy">
+          <div class="pins" aria-hidden="true">
+            <span class="pin" style="left: 57.5%; top: 62.5%"><span class="pin-dot"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span></span>
+            <span class="pin" style="left: 26.9%; top: 58.3%"><span class="pin-dot"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span></span>
+            <span class="pin" style="left: 76.6%; top: 73.2%"><span class="pin-dot"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></span></span>
+          </div>
+        </div>
+        <div class="grad-top"></div>
+        <div class="grad-bot"></div>
+        <div class="hero-b">
+          <div class="hero-btn" data-reveal="rise">
+          <div class="btn-circle" data-magnetic>
+            <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true">
+              <circle class="base" cx="104" cy="104" r="103.5"></circle>
+              <circle class="arc a" cx="104" cy="104" r="103.5"></circle>
+              <circle class="arc b" cx="104" cy="104" r="103.5"></circle>
+            </svg>
+            <a class="btn-circle-label t-l1" href="./apartments.html" data-magnetic-inner><span class="roll"><span>View available apartments</span><span aria-hidden="true">View available apartments</span></span></a>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-s">
+        <h1 class="hero-title t-serif t-h1" data-split data-page-title>
+          <span class="split-line"><span class="sx">Solenne</span></span>
+          <span class="split-line"><span class="sx">Residence</span></span>
+        </h1>
+        <p class="hero-script t-script" data-split="x" data-split-sign="-1">Altea</p>
+        <div class="hero-sub">
+          <p class="left t-serif t-h5" data-split><span class="sx">A home</span></p>
+          <div class="hero-tabs t-l2">
+            <button class="tab is-active" type="button" data-mode="day"><span class="roll"><span>by day</span><span aria-hidden="true">by day</span></span></button>
+            <span class="divider"></span>
+            <button class="tab" type="button" data-mode="night"><span class="roll"><span>by night</span><span aria-hidden="true">by night</span></span></button>
+          </div>
+          <p class="right t-serif t-h5" data-split><span class="sx">for slow summers</span></p>
+        </div>
+      </div>
+      <div class="tips" aria-hidden="true">
+        <div class="tip"><div class="tip-card"><span class="tip-frame"></span><p class="tip-t t-serif t-h5"><span class="sx">Built to weather</span></p><p class="tip-b t-p1">Local limestone and lime render were chosen to age slowly, shrug off the salt air and ask for little more than a wash each spring.</p></div></div>
+        <div class="tip"><div class="tip-card"><span class="tip-frame"></span><p class="tip-t t-serif t-h5"><span class="sx">Light on every side</span></p><p class="tip-b t-p1">Deep terraces, roof solariums and tall openings let the day in from morning to evening and blur the line between room and garden.</p></div></div>
+        <div class="tip"><div class="tip-card"><span class="tip-frame"></span><p class="tip-t t-serif t-h5"><span class="sx">A village, not a block</span></p><p class="tip-b t-p1">Shaded paths and small squares join the homes instead of corridors, so coming home feels like walking down a quiet lane.</p></div></div>
+      </div>
+    </section>
+    <div class="hero-spacer"></div>
+
+    <section class="arch-intro" data-header="skip">
+      <div class="arc-title t-serif t-h4" data-arc-text aria-label="Three reasons to live here">Three reasons to live here</div>
+      <div class="arch-c">
+        <div class="logo-row t-l1">
+          <span class="l">Costa</span>
+          <span class="mark" data-reveal="rise" data-mark></span>
+          <span class="r">Blanca</span>
+        </div>
+        <div class="line-v" data-reveal="line-v"></div>
+        <p class="arch-sub t-l1" data-reveal="lines">Made for long summers — and every one after</p>
+      </div>
+    </section>
+
+    <section class="benefits" data-header="light" data-snap>
+      <div class="ben-slides">
+        <article class="ben-slide is-active">
+          <h3 class="ben-title t-serif t-h1" data-split data-own><span class="sx">Close to everything</span></h3>
+          <div class="ben-img"><img src="./img/photos/e-ext-1.jpg" alt="White houses with flat roofs and shaded terraces"></div>
+          <div class="ben-b">
+            <p class="ben-desc t-p1" data-lines>Ten minutes from the old town of Altea and the beaches of the Costa Blanca, Solenne sits where village life, sea and hills meet — near enough for an evening walk, far enough for quiet nights.</p>
+            <p class="ben-sub t-l1" data-lines>A neighbourhood, not a block of flats</p>
+          </div>
+        </article>
+        <article class="ben-slide">
+          <h3 class="ben-title t-serif t-h1" data-split data-own><span class="sx">Made to last</span></h3>
+          <div class="ben-img"><img src="./img/photos/e-pool.jpg" alt="An infinity pool facing the sea" loading="lazy"></div>
+          <div class="ben-b">
+            <p class="ben-desc t-p1" data-lines>Stone, lime render and oiled timber were chosen to weather slowly. Every home is insulated, shaded and cross-ventilated, so summers stay cool and winters stay mild.</p>
+            <p class="ben-sub t-l1" data-lines>Quiet materials, honest details</p>
+          </div>
+        </article>
+        <article class="ben-slide">
+          <h3 class="ben-title t-serif t-h1" data-split data-own><span class="sx">Only twenty-five homes</span></h3>
+          <div class="ben-img"><img src="./img/photos/e-gated.jpg" alt="A whitewashed house behind a low garden wall" loading="lazy"></div>
+          <div class="ben-b">
+            <p class="ben-desc t-p1" data-lines>With twenty-five residences around one garden, neighbours learn each other's names. Shared spaces stay calm, the paths stay shaded and the gate stays closed.</p>
+            <p class="ben-sub t-l1" data-lines>Small by choice, private by design</p>
+          </div>
+        </article>
+      </div>
+      <div class="pag" data-reveal="rise">
+        <button class="pag-prev" type="button" aria-label="Previous reason"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg><span class="t-l1 n">1</span></button>
+        <span class="pag-track"><span class="pag-fill"></span></span>
+        <button class="pag-next" type="button" aria-label="Next reason"><span class="t-l1 n">2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></button>
+      </div>
+    </section>
+    </div>
+
+    <section class="quote" data-header="dark">
+      <div class="quote-img"><img src="./img/photos/e-ext-2.jpg" alt="A white house with blue shutters against the sky" loading="lazy"></div>
+      <div class="quote-c">
+        <div class="quote-ico" data-reveal="rise"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 13c-7 2.5-11 7.6-11 14.6 0 4.4 2.6 7.4 6.3 7.4 3.2 0 5.6-2.3 5.6-5.4 0-3-2.2-5.2-5.1-5.2-.6 0-1.1.1-1.5.2.8-3.9 3.4-6.9 7.4-8.8L21 13Zm17 0c-7 2.5-11 7.6-11 14.6 0 4.4 2.6 7.4 6.3 7.4 3.2 0 5.6-2.3 5.6-5.4 0-3-2.2-5.2-5.1-5.2-.6 0-1.1.1-1.5.2.8-3.9 3.4-6.9 7.4-8.8L38 13Z"></path></svg></div>
+        <blockquote class="quote-text t-serif t-h5"><span class="sxb" data-reveal="lines">We left out the corridors. Garden paths lead to every door, so coming home feels like crossing a quiet village square instead of walking down a hallway.</span></blockquote>
+        <div class="quote-by t-l1"><p data-reveal="lines">Studio Ardèn</p><p class="reg" data-reveal="lines">Landscape and masterplan</p></div>
+      </div>
+    </section>
+
+    <section class="loc" data-header="light">
+      <div class="loc-pin">
+        <div class="loc-track">
+          <div class="loc-p1">
+            <div class="flower loc-f1" data-flower="2"></div>
+            <div class="loc-info">
+              <h2 class="loc-kicker t-l1" data-reveal="lines">The concept</h2>
+              <p class="loc-lead t-serif t-h4"><span class="sxb" data-reveal="lines">Solenne Residence is a small gated village of twenty-five homes, shaped around privacy, slow mornings and Mediterranean light</span></p>
+              <p class="loc-body t-p1" data-reveal="lines">Drawn from the white villages of the Marina Alta, the project pairs clean contemporary lines with lime, stone, timber and a garden planted for shade.</p>
+              <span class="loc-mark" data-reveal="rise" data-mark></span>
+            </div>
+          </div>
+          <div class="loc-p2">
+            <p class="loc-region t-serif t-c1" data-reveal="rise"><span class="sx">Alicante</span></p>
+            <h3 class="loc-title t-serif t-h1">
+              <span class="ln-x l1"><span class="sx">The</span></span>
+              <span class="ln-x l2"><span class="sx">White</span></span>
+              <span class="ln-x l3"><span class="sx">Coast</span></span>
+            </h3>
+            <div class="flower loc-f2" data-flower="3"></div>
+            <div class="loc-img"><img src="./img/photos/e-terrace.jpg" alt="A shaded terrace with a long table above the sea" loading="lazy"></div>
+            <div class="loc-txt">
+              <h3 class="t-serif t-h5"><span class="sx" data-reveal="lines">Between Altea and Calpe</span></h3>
+              <p class="t-p1" data-reveal="lines">Beaches, coves, hill villages and two marinas sit within a short drive, with Alicante airport under an hour away. A place made not for passing through, but for coming back to.</p>
+            </div>
+            <div class="loc-btn" data-reveal="rise">
+              <div class="btn-circle on-light" data-magnetic>
+                <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true">
+                  <circle class="base" cx="104" cy="104" r="103.5"></circle>
+                  <circle class="arc a" cx="104" cy="104" r="103.5"></circle>
+                  <circle class="arc b" cx="104" cy="104" r="103.5"></circle>
+                </svg>
+                <a class="btn-circle-label t-l1" href="./apartments.html" data-magnetic-inner><span class="roll"><span>View available apartments</span><span aria-hidden="true">View available apartments</span></span></a>
+              </div>
+            </div>
+          </div>
+          <div class="loc-p3">
+            <h3 class="loc-title2 t-serif t-h3">
+              <span class="row r1"><span class="sx">The light you came for</span></span>
+              <span class="script t-script">stays</span>
+              <span class="row r2"><span class="sx">all year</span></span>
+            </h3>
+            <div class="loc-path">
+              <svg viewBox="0 0 1200 233" preserveAspectRatio="none" aria-hidden="true"><path d="M0,222 C10,220.3,35,219.3,60,212 C85,204.7,121.7,182.3,150,178 C178.3,173.7,205,190.7,230,186 C255,181.3,268.3,154.3,300,150 C331.7,145.7,383.3,163.7,420,160 C456.7,156.3,490,131.3,520,128 C550,124.7,570,135,600,140 C630,145,668.3,160.3,700,158 C731.7,155.7,760,127.3,790,126 C820,124.7,851.7,142.7,880,150 C908.3,157.3,933.3,173,960,170 C986.7,167,1013.3,140.7,1040,132 C1066.7,123.3,1093.3,122.7,1120,118 C1146.7,113.3,1186.7,106.3,1200,104"></path></svg>
+              <ul class="stops">
+              <li class="stop" style="left:5.000%;top:90.987%" data-reveal="rise"><span class="t-l2">Alicante airport</span><span class="t-l2 reg">50 min</span><i></i></li>
+              <li class="stop" style="left:19.167%;top:79.828%" data-reveal="rise"><span class="t-l2">Benidorm</span><span class="t-l2 reg">15 min</span><i></i></li>
+              <li class="stop" style="left:35.000%;top:68.670%" data-reveal="rise"><span class="t-l2">Altea old town</span><span class="t-l2 reg">5 min</span><i></i></li>
+              <li class="stop home" style="left:50.000%;top:60.086%" data-reveal="rise"><span class="mark" data-mark></span><i></i></li>
+              <li class="stop" style="left:65.833%;top:54.077%" data-reveal="rise"><span class="t-l2">Calpe</span><span class="t-l2 reg">15 min</span><i></i></li>
+              <li class="stop" style="left:80.000%;top:72.961%" data-reveal="rise"><span class="t-l2">Moraira</span><span class="t-l2 reg">25 min</span><i></i></li>
+              <li class="stop" style="left:93.333%;top:50.644%" data-reveal="rise"><span class="t-l2">Jávea</span><span class="t-l2 reg">35 min</span><i></i></li>
+              </ul>
+            </div>
+            <div class="flower loc-f3" data-flower="4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp" data-header="dark">
+      <div class="mp-bg">
+        <div class="mp-img">
+          <img src="./img/photos/e-ext-4.jpg" alt="A coastal town between hills and a calm bay" loading="lazy">
+          <div class="mp-grad"></div>
+        </div>
+      </div>
+      <div class="mp-over"></div>
+      <div class="mp-over"></div>
+      <div class="cloud-row r-a" aria-hidden="true"><div class="cloud-track"><img src="./img/clouds-a.svg" alt="" style="width:calc(1073 * var(--u))"><img src="./img/clouds-a.svg" alt="" style="width:calc(1073 * var(--u))"><img src="./img/clouds-a.svg" alt="" style="width:calc(1073 * var(--u))"><img src="./img/clouds-a.svg" alt="" style="width:calc(1073 * var(--u))"></div></div>
+      <div class="cloud-row r-b" aria-hidden="true"><div class="cloud-track"><img src="./img/clouds-b.svg" alt="" style="width:calc(921 * var(--u))"><img src="./img/clouds-b.svg" alt="" style="width:calc(921 * var(--u))"><img src="./img/clouds-b.svg" alt="" style="width:calc(921 * var(--u))"><img src="./img/clouds-b.svg" alt="" style="width:calc(921 * var(--u))"></div></div>
+      <div class="cloud-row r-c" aria-hidden="true"><div class="cloud-track"><img src="./img/clouds-c.svg" alt="" style="width:calc(773 * var(--u))"><img src="./img/clouds-c.svg" alt="" style="width:calc(773 * var(--u))"><img src="./img/clouds-c.svg" alt="" style="width:calc(773 * var(--u))"><img src="./img/clouds-c.svg" alt="" style="width:calc(773 * var(--u))"></div></div>
+      <div class="mp-desc">
+        <div class="line-v" data-reveal="line-v"></div>
+        <h3 class="t-l1" data-reveal="lines">Altea Hills, Calpe road</h3>
+        <p class="t-p1" data-reveal="lines">Costa Blanca</p>
+        <p class="t-p1" data-reveal="lines">Spain</p>
+      </div>
+      <div class="mp-decor"></div>
+    </section>
+
+    <section class="types" data-header="light" data-snap>
+      <div class="at-slides">
+        <article class="at-slide is-active">
+          <div class="at-img"><img src="./img/photos/e-garden.jpg" alt="A white courtyard garden with an olive tree" loading="lazy"></div>
+          <dl class="at-data">
+            <div><dt class="t-l1 reg" data-lines>Bedrooms</dt><dd class="t-serif t-h5" data-lines>3</dd></div>
+            <div><dt class="t-l1 reg" data-lines>Area up to</dt><dd class="t-serif t-h5" data-lines>172 — 198 m²</dd></div>
+          </dl>
+          <div class="at-desc">
+            <p class="t-p1" data-lines>A private lower level, a walled garden of its own and a door that opens straight onto the paths.</p>
+            <div class="at-btn" data-rise><a class="btn-pill t-l1" href="./apartments.html"><span class="roll"><span>Explore garden + lower level</span><span aria-hidden="true">Explore garden + lower level</span></span></a></div>
+          </div>
+          <h3 class="at-title t-serif t-h2" data-split data-own><span class="sx">Garden + lower level</span></h3>
+        </article>
+        <article class="at-slide">
+          <div class="at-img"><img src="./img/photos/e-bedroom.jpg" alt="A calm bedroom with pale linen" loading="lazy"></div>
+          <dl class="at-data">
+            <div><dt class="t-l1 reg" data-lines>Bedrooms</dt><dd class="t-serif t-h5" data-lines>2</dd></div>
+            <div><dt class="t-l1 reg" data-lines>Area up to</dt><dd class="t-serif t-h5" data-lines>104 — 126 m²</dd></div>
+          </dl>
+          <div class="at-desc">
+            <p class="t-p1" data-lines>One level with wide terraces and a garden edge, every room turned towards the light.</p>
+            <div class="at-btn" data-rise><a class="btn-pill t-l1" href="./apartments.html"><span class="roll"><span>Explore ground floor</span><span aria-hidden="true">Explore ground floor</span></span></a></div>
+          </div>
+          <h3 class="at-title t-serif t-h2" data-split data-own><span class="sx">Ground floor</span></h3>
+        </article>
+        <article class="at-slide">
+          <div class="at-img"><img src="./img/photos/e-ext-3.jpg" alt="A white ribbed facade against the sky" loading="lazy"></div>
+          <dl class="at-data">
+            <div><dt class="t-l1 reg" data-lines>Bedrooms</dt><dd class="t-serif t-h5" data-lines>3</dd></div>
+            <div><dt class="t-l1 reg" data-lines>Area up to</dt><dd class="t-serif t-h5" data-lines>148 — 166 m²</dd></div>
+          </dl>
+          <div class="at-desc">
+            <p class="t-p1" data-lines>Two floors under the sky, with a roof terrace for long evenings and a view down to the sea.</p>
+            <div class="at-btn" data-rise><a class="btn-pill t-l1" href="./apartments.html"><span class="roll"><span>Explore penthouses</span><span aria-hidden="true">Explore penthouses</span></span></a></div>
+          </div>
+          <h3 class="at-title t-serif t-h2" data-split data-own><span class="sx">Penthouse duplex</span></h3>
+        </article>
+      </div>
+      <div class="pag" data-reveal="rise">
+        <button class="pag-prev" type="button" aria-label="Previous apartment type"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg><span class="t-l1 n">1</span></button>
+        <span class="pag-track"><span class="pag-fill"></span></span>
+        <button class="pag-next" type="button" aria-label="Next apartment type"><span class="t-l1 n">2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></button>
+      </div>
+    </section>
+
+    <section class="info" data-header="light">
+      <div class="line-v" data-reveal="line-v"></div>
+      <p class="info-k t-l1" data-reveal="lines">A home to keep — and to return to every year</p>
+      <h3 class="info-lead t-serif t-h4"><span class="sxb" data-reveal="lines">Homes range from 104 to 244 m², each with a private garden or roof terrace, deep storage and room for family visits that last all summer.</span></h3>
+      <span class="info-mark" data-reveal="rise" data-mark></span>
+      <div class="flower info-f" data-flower="5"></div>
+    </section>
+
+    <div class="am-area">
+      <section class="am" data-header="dark">
+        <div class="am-w">
+          <div class="am-items">
+              <article class="am-item is-active">
+                <div class="am-img"><img src="./img/photos/e-gated.jpg" alt="White village houses along a quiet lane" loading="lazy"><i class="grad-top"></i><i class="grad-bot"></i></div>
+                <div class="am-b">
+                  <h3 class="am-title t-l1" data-lines>Gated village</h3>
+                  <p class="am-desc t-serif t-h5"><span class="sxb" data-lines>Paths instead of corridors: every home opens onto a shaded garden walk, and the whole village sits behind one quiet, watched gate.</span></p>
+                </div>
+              </article>
+              <article class="am-item">
+                <div class="am-img"><img src="./img/photos/e-pool.jpg" alt="A long pool looking out to the sea" loading="lazy"><i class="grad-top"></i><i class="grad-bot"></i></div>
+                <div class="am-b">
+                  <h3 class="am-title t-l1" data-lines>Swimming pool</h3>
+                  <p class="am-desc t-serif t-h5"><span class="sxb" data-lines>A long saltwater pool among the olive trees, warm from April to November.</span></p>
+                </div>
+              </article>
+              <article class="am-item">
+                <div class="am-img"><img src="./img/photos/e-parking.jpg" alt="A calm covered parking hall" loading="lazy"><i class="grad-top"></i><i class="grad-bot"></i></div>
+                <div class="am-b">
+                  <h3 class="am-title t-l1" data-lines>Parking</h3>
+                  <p class="am-desc t-serif t-h5"><span class="sxb" data-lines>Two covered spaces for every home, with chargers for electric cars.</span></p>
+                </div>
+              </article>
+              <article class="am-item">
+                <div class="am-img"><img src="./img/photos/e-spa.jpg" alt="A quiet spa room with warm light" loading="lazy"><i class="grad-top"></i><i class="grad-bot"></i></div>
+                <div class="am-b">
+                  <h3 class="am-title t-l1" data-lines>Spa & gym</h3>
+                  <p class="am-desc t-serif t-h5"><span class="sxb" data-lines>A small spa with a sauna and steam room, and a gym with garden views, so the daily routine never has to leave the gate.</span></p>
+                </div>
+              </article>
+              <article class="am-item">
+                <div class="am-img"><img src="./img/photos/e-landscape.jpg" alt="An old olive tree in a garden" loading="lazy"><i class="grad-top"></i><i class="grad-bot"></i></div>
+                <div class="am-b">
+                  <h3 class="am-title t-l1" data-lines>Gardens</h3>
+                  <p class="am-desc t-serif t-h5"><span class="sxb" data-lines>Native planting that thrives on little water: olives, lavender, rosemary and bougainvillea, cared for all year by a gardener who knows each corner.</span></p>
+                </div>
+              </article>
+          </div>
+          <div class="am-tabs" data-reveal="rise">
+            <i class="am-tabs-line" data-reveal="line-v"><i class="am-tabs-hl"></i></i>
+            <button class="am-tab t-serif t-h5 is-active" type="button"><span class="sx">Gated village</span></button>
+            <button class="am-tab t-serif t-h5" type="button"><span class="sx">Swimming pool</span></button>
+            <button class="am-tab t-serif t-h5" type="button"><span class="sx">Parking</span></button>
+            <button class="am-tab t-serif t-h5" type="button"><span class="sx">Spa & gym</span></button>
+            <button class="am-tab t-serif t-h5" type="button"><span class="sx">Gardens</span></button>
+          </div>
+          <div class="am-btn" data-reveal="rise">
+            <div class="btn-circle" data-magnetic>
+                <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true"><circle class="base" cx="104" cy="104" r="103.5"></circle><circle class="arc a" cx="104" cy="104" r="103.5"></circle><circle class="arc b" cx="104" cy="104" r="103.5"></circle></svg>
+                <a class="btn-circle-label t-l1" href="#book" data-magnetic-inner><span class="roll"><span>Book a call now</span><span aria-hidden="true">Book a call now</span></span></a>
+              </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="intr" data-header="light">
+      <div class="intr-title">
+        <h2 class="t-serif t-h1"><span class="sxb" data-reveal="lines">Rooms made for</span></h2>
+        <p class="intr-script t-script" data-reveal="rise">Living</p>
+      </div>
+      <div class="intr-imgs">
+        <div class="intr-l">
+          <div class="intr-box">
+            <div class="intr-pic" data-reveal="slant"><img src="./img/photos/e-living.jpg" alt="A calm living room with low furniture" loading="lazy"></div>
+            <div class="flower intr-f" data-flower="6"></div>
+          </div>
+          <p class="intr-note t-l1" data-reveal="lines">Optional extras on request:<br>• Outdoor summer kitchen<br>• Wine room<br>• Garden sauna</p>
+        </div>
+        <div class="intr-r">
+          <div class="intr-pic2" data-reveal="slant"><img src="./img/photos/e-kitchen.jpg" alt="An open kitchen with a long island" loading="lazy"></div>
+          <h4 class="intr-lead t-serif t-h5"><span class="sxb" data-reveal="lines">Every finish was chosen so the homes feel calm, warm and easy to live in, in every season.</span></h4>
+          <p class="intr-desc t-p1" data-reveal="lines">Underfloor heating in every room and quiet climate control. Oak floors, lime plaster walls and stone from local quarries. Kitchens fitted by hand, and wide glass doors that open the living room.</p>
+          <div class="intr-btn" data-reveal="rise">
+            <div class="btn-circle on-light" data-magnetic>
+              <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true"><circle class="base" cx="104" cy="104" r="103.5"></circle><circle class="arc a" cx="104" cy="104" r="103.5"></circle><circle class="arc b" cx="104" cy="104" r="103.5"></circle></svg>
+              <a class="btn-circle-label t-l1" href="./apartments.html" data-magnetic-inner><span class="roll"><span>View available apartments</span><span aria-hidden="true">View available apartments</span></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gal">
+        <div class="gal-slides">
+          <div class="gal-slide is-active" data-reveal="slant"><img src="./img/photos/e-ext-1.jpg" alt="A white house with a shaded doorway" loading="lazy"></div>
+          <div class="gal-slide"><img src="./img/photos/e-garden.jpg" alt="A small walled garden with an olive tree" loading="lazy"></div>
+          <div class="gal-slide"><img src="./img/photos/e-gym.jpg" alt="A bright gym with tall windows" loading="lazy"></div>
+          <div class="gal-slide"><img src="./img/photos/e-terrace.jpg" alt="A terrace by the pool at dusk" loading="lazy"></div>
+        </div>
+        <div class="pag" data-reveal="rise">
+          <button class="pag-prev" type="button" aria-label="Previous picture"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"></path></svg><span class="t-l1 n">1</span></button>
+          <span class="pag-track"><span class="pag-fill"></span></span>
+          <button class="pag-next" type="button" aria-label="Next picture"><span class="t-l1 n">2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="archi" data-header="light">
+      <div class="archi-area">
+        <div class="archi-masks" aria-hidden="true">
+          <div class="archi-mg">
+            <div class="mk mk-l"></div>
+            <div class="mk mk-r"></div>
+            <div class="flower archi-fl" data-flower="7"></div>
+            <div class="flower archi-fr" data-flower="8"></div>
+          </div>
+        </div>
+        <div class="archi-dark" data-header="dark"></div>
+        <div class="archi-w">
+          <div class="archi-bg"><img src="./img/photos/e-hero-day.jpg" alt="Low white houses around a long pool under a blue sky" loading="lazy"><i></i></div>
+          <h2 class="archi-title t-serif" data-split data-own><span class="sx">Architecture</span></h2>
+          <div class="archi-b">
+            <blockquote class="archi-quote t-serif t-h5"><span class="sxb" data-reveal="lines">Solenne pairs clean, modern lines with the warmth and texture of the old Mediterranean villages around it.</span></blockquote>
+            <div class="archi-by t-l1">
+              <p data-reveal="lines">By Casa Ondra Architects</p>
+              <p class="reg" data-reveal="lines">Architecture and interiors</p>
+            </div>
+            <div class="archi-btn" data-reveal="rise">
+              <div class="btn-circle" data-magnetic>
+                <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true"><circle class="base" cx="104" cy="104" r="103.5"></circle><circle class="arc a" cx="104" cy="104" r="103.5"></circle><circle class="arc b" cx="104" cy="104" r="103.5"></circle></svg>
+                <a class="btn-circle-label t-l1" href="#book" data-magnetic-inner><span class="roll"><span>Book a call now</span><span aria-hidden="true">Book a call now</span></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dev" data-header="light">
+      <p class="dev-k t-l1" data-reveal="lines">A home to keep — and to return to every year</p>
+      <div class="line-v" data-reveal="line-v"></div>
+      <div class="dev-list">
+        <div class="dev-card">
+          <button class="dev-name" type="button" aria-expanded="false"><span class="dev-label t-serif t-h3" data-reveal="rise"><span class="sx">Developer<i class="dev-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg></i></span></span></button>
+          <div class="dev-info"><div class="dev-in"><p class="t-p1">Casa Ondra Developments S.L.</p><i class="dev-rule"></i></div></div>
+        </div>
+        <div class="dev-card">
+          <button class="dev-name" type="button" aria-expanded="false"><span class="dev-label t-serif t-h3" data-reveal="rise"><span class="sx">Sales & marketing<i class="dev-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg></i></span></span></button>
+          <div class="dev-info"><div class="dev-in"><p class="t-p1">Ondra Living, sales office in Altea</p><i class="dev-rule"></i></div></div>
+        </div>
+        <div class="dev-card">
+          <button class="dev-name" type="button" aria-expanded="false"><span class="dev-label t-serif t-h3" data-reveal="rise"><span class="sx">Licence granted<i class="dev-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg></i></span></span></button>
+          <div class="dev-info"><div class="dev-in"><p class="t-p1">Building licence granted by the town council</p><i class="dev-rule"></i></div></div>
+        </div>
+        <div class="dev-card">
+          <button class="dev-name" type="button" aria-expanded="false"><span class="dev-label t-serif t-h3" data-reveal="rise"><span class="sx">2026<i class="dev-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg></i></span></span></button>
+          <div class="dev-info"><div class="dev-in"><p class="t-p1">First homes handed over in spring 2026</p><i class="dev-rule"></i></div></div>
+        </div>
+      </div>
+      <div class="flower dev-f" data-flower="9"></div>
+    </section>
+
+    <section class="cta" data-header="dark">
+      <div class="cta-c">
+        <div class="cta-bg"><img src="./img/photos/e-cta.jpg" alt="A white house in the evening light" loading="lazy"><i class="g1"></i><i class="g2"></i></div>
+        <p class="cta-k t-l1" data-reveal="lines">One short call is enough to see which home suits the way you live — a second home by the sea, long summers with the family, or a place to come back to every year.</p>
+        <h2 class="cta-title t-serif t-h1"><span class="sxb" data-reveal="lines">Endless sea views</span></h2>
+        <p class="cta-sub t-serif t-c1" data-reveal="rise"><span class="sx">From the roof terraces</span></p>
+        <div class="cta-btn" data-reveal="rise">
+          <div class="btn-circle" data-magnetic>
+            <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true"><circle class="base" cx="104" cy="104" r="103.5"></circle><circle class="arc a" cx="104" cy="104" r="103.5"></circle><circle class="arc b" cx="104" cy="104" r="103.5"></circle></svg>
+            <a class="btn-circle-label t-l1" href="./apartments.html" data-magnetic-inner><span class="roll"><span>View available apartments</span><span aria-hidden="true">View available apartments</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot" data-header="dark">
+      <div class="foot-s">
+        <span class="foot-mark" data-mark></span>
+        <a class="foot-phone t-serif t-h2" href="#book"><span class="sx">+34 (555) 010-125</span></a>
+        <div class="foot-addr t-l1">
+          <p class="reg">Sales office</p>
+          <p><span class="roll" data-letters><span>Partida Solenne 1, 03590 Altea, Alicante, Spain</span><span aria-hidden="true">Partida Solenne 1, 03590 Altea, Alicante, Spain</span></span></p>
+        </div>
+        <div class="foot-b t-l1">
+          <div class="foot-info">
+            <p>Solenne Residence.</p>
+            <p class="reg">©2026 A design study, not a real company</p>
+            <p class="foot-legal reg"><a href="#"><span class="roll" data-letters><span>Privacy</span><span aria-hidden="true">Privacy</span></span></a>, <a href="#"><span class="roll" data-letters><span>Terms of use</span><span aria-hidden="true">Terms of use</span></span></a></p>
+          </div>
+          <div class="foot-credit">
+            <p class="reg">Made as</p>
+            <p><span class="roll" data-letters><span>A portfolio study</span><span aria-hidden="true">A portfolio study</span></span></p>
+          </div>
+        </div>
+      </div>
+      <a class="foot-top t-l2" href="#top"><span class="word">To top</span><svg viewBox="0 0 12 48" aria-hidden="true"><path d="M6 47V1M1 6l5-5 5 5"></path></svg></a>
+    </footer>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

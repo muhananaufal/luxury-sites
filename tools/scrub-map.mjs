@@ -19,7 +19,7 @@ const wait = Number(opt('--wait', 6000)); const skip = opt('--skip', ''); const 
 
 const browser = await chromium.launch({ channel: 'msedge' });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
-await page.goto(url, { waitUntil: 'load', timeout: 90000 });
+await page.goto(url, { waitUntil: process.env.GOTO || 'load', timeout: 90000 });
 await page.waitForTimeout(wait);
 const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
 await page.evaluate((skipSel) => {
@@ -30,7 +30,7 @@ await page.evaluate((skipSel) => {
   window.__sm = { els, props, seen: els.map(() => props.map(() => [])) };
 }, skip);
 for (let y = 0; y <= max; y += step) {
-  await page.evaluate((yy) => (window.lenis ? window.lenis.scrollTo(yy, { immediate: true }) : scrollTo(0, yy)), y);
+  await page.evaluate((yy) => (typeof window.lenis?.scrollTo === "function" ? window.lenis.scrollTo(yy, { immediate: true }) : scrollTo(0, yy)), y);
   await page.waitForTimeout(settle);
   await page.evaluate((yy) => {
     const { els, props, seen } = window.__sm;

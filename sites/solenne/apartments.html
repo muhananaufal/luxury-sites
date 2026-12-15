@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apartments — Solenne Residence (design study)</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta name="description" content="The apartments of Solenne Residence, a fictional brand built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Imperial+Script&family=Noto+Serif+Display:wdth,wght@62.5,500&display=block">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/apartments.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+  <script>
+    // a typed URL or a reload plays the preloader; arriving from another Solenne page skips it
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      if (nav && nav.type !== 'reload' && same) document.documentElement.classList.remove('is-loading');
+    })();
+  </script>
+</head>
+<body>
+  <div id="chrome-slot"></div>
+
+  <main class="page" data-page="apartments" data-theme="light" data-title="Apartments — Solenne Residence (design study)">
+    <section class="apts">
+      <div class="flower apart" data-flower="1" aria-hidden="true"></div>
+      <div class="apts-title">
+        <h1 class="t-serif t-h1" data-split data-page-title><span class="split-line"><span class="sx">Apartments</span></span></h1>
+        <p class="count t-serif t-h1" data-split><span class="split-line"><span class="sx">25</span></span></p>
+      </div>
+      <div class="apts-body">
+        <div class="ap-filter"></div>
+        <div class="ap-list"></div>
+      </div>
+    </section>
+
+    <section class="cta" data-header="dark">
+      <div class="cta-c">
+        <div class="cta-bg"><img src="./img/photos/e-cta.jpg" alt="A white house in the evening light" loading="lazy"><i class="g1"></i><i class="g2"></i></div>
+        <p class="cta-k t-l1" data-reveal="lines">One short call is enough to see which home suits the way you live — a second home by the sea, long summers with the family, or a place to come back to every year.</p>
+        <h2 class="cta-title t-serif t-h1"><span class="sxb" data-reveal="lines">Endless sea views</span></h2>
+        <p class="cta-sub t-serif t-c1" data-reveal="rise"><span class="sx">From the roof terraces</span></p>
+        <div class="cta-btn" data-reveal="rise">
+          <div class="btn-circle" data-magnetic>
+            <svg class="btn-circle-bg" viewBox="0 0 208 208" aria-hidden="true"><circle class="base" cx="104" cy="104" r="103.5"></circle><circle class="arc a" cx="104" cy="104" r="103.5"></circle><circle class="arc b" cx="104" cy="104" r="103.5"></circle></svg>
+            <a class="btn-circle-label t-l1" href="./apartments.html" data-magnetic-inner><span class="roll"><span>View available apartments</span><span aria-hidden="true">View available apartments</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot" data-header="dark">
+      <div class="foot-s">
+        <span class="foot-mark" data-mark></span>
+        <a class="foot-phone t-serif t-h2" href="#book"><span class="sx">+34 (555) 010-125</span></a>
+        <div class="foot-addr t-l1">
+          <p class="reg">Sales office</p>
+          <p><span class="roll" data-letters><span>Partida Solenne 1, 03590 Altea, Alicante, Spain</span><span aria-hidden="true">Partida Solenne 1, 03590 Altea, Alicante, Spain</span></span></p>
+        </div>
+        <div class="foot-b t-l1">
+          <div class="foot-info">
+            <p>Solenne Residence.</p>
+            <p class="reg">©2026 A design study, not a real company</p>
+            <p class="foot-legal reg"><a href="#"><span class="roll" data-letters><span>Privacy</span><span aria-hidden="true">Privacy</span></span></a>, <a href="#"><span class="roll" data-letters><span>Terms of use</span><span aria-hidden="true">Terms of use</span></span></a></p>
+          </div>
+          <div class="foot-credit">
+            <p class="reg">Made as</p>
+            <p><span class="roll" data-letters><span>A portfolio study</span><span aria-hidden="true">A portfolio study</span></span></p>
+          </div>
+        </div>
+      </div>
+      <a class="foot-top t-l2" href="#top"><span class="word">To top</span><svg viewBox="0 0 12 48" aria-hidden="true"><path d="M6 47V1M1 6l5-5 5 5"></path></svg></a>
+    </footer>
+    <nav class="crumbs t-l2" aria-label="Breadcrumb"><a href="./index.html"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a><span>/</span><span aria-current="page">Choose a residence</span></nav>
+
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

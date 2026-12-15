@@ -1,0 +1,82 @@
+[
+  {
+    "name": "header big link",
+    "orig": ".header-nav_list.f-desk a.link",
+    "clone": ".h-nav a.big"
+  },
+  {
+    "name": "header book",
+    "orig": ".header-nav_list.f-desk a.nav-item >> nth=0",
+    "clone": ".h-nav a.small >> nth=0"
+  },
+  {
+    "name": "hero circle",
+    "orig": ".hero-s_btn a.btn-circle_link",
+    "clone": ".hero-btn a.btn-circle-label"
+  },
+  {
+    "name": "explore pill",
+    "orig": ".apart-type-slide_btn a.btn >> nth=0",
+    "clone": ".at-slide.is-active a.btn-pill"
+  },
+  {
+    "name": "amen circle",
+    "orig": ".amm-s_cms_btn a.btn-circle_link",
+    "clone": ".am-btn a.btn-circle-label"
+  },
+  {
+    "name": "archi circle",
+    "orig": ".arch-s_btn.b-desk a.btn-circle_link",
+    "clone": ".archi-btn a.btn-circle-label"
+  },
+  {
+    "name": "pag next",
+    "orig": ".benefits-s_cms .pag_next",
+    "clone": ".benefits .pag-next"
+  },
+  {
+    "name": "dev card",
+    "orig": ".other-card >> nth=1",
+    "clone": ".dev-name >> nth=1"
+  },
+  {
+    "name": "foot phone",
+    "orig": ".contact-cms a.nav-item",
+    "clone": "a.foot-phone"
+  },
+  {
+    "name": "foot address",
+    "orig": ".loc-cms a.nav-item",
+    "clone": ".foot-addr .roll"
+  },
+  {
+    "name": "foot legal",
+    "orig": ".legal-cms_list a.nav-item >> nth=0",
+    "clone": ".foot-legal a >> nth=0"
+  },
+  {
+    "name": "foot credits",
+    "orig": "a.credits_link",
+    "clone": ".foot-credit .roll"
+  },
+  {
+    "name": "foot top",
+    "orig": "a.footer-s_s-top",
+    "clone": "a.foot-top"
+  },
+  {
+    "name": "logo",
+    "orig": "a.header-logo",
+    "clone": "a.h-logo"
+  },
+  {
+    "name": "hero tab night",
+    "orig": ".hero-s_tabs a.nav-item >> nth=1",
+    "clone": ".hero-tabs .tab >> nth=1"
+  },
+  {
+    "name": "hero pin",
+    "orig": ".pins-cms.b-desk .pin >> nth=0",
+    "clone": ".pin >> nth=0"
+  }
+]
