@@ -23,15 +23,22 @@ export const createScrubs = (lenis) => {
 export const docTop = (el) => { let y = 0; let e = el; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
 
 /* ---------- lines: a paragraph cut into lines that rise out of their own masks ---------- */
+const BREAK = '\u00b6';
 export const splitLines = (el) => {
   if (el.dataset.linesDone) return [...el.querySelectorAll('.ln > span')];
-  const text = el.textContent.trim().replace(/\s+/g, ' ');
-  el.setAttribute('aria-label', text);
-  el.innerHTML = text.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+  // a <br> is a forced line break; it is kept as a marker word so a later re-split keeps it too
+  if (!el.dataset.linesSrc) el.dataset.linesSrc = [...el.childNodes].map((n) => (n.nodeName === 'BR' ? ` ${BREAK} ` : n.textContent)).join('').trim().replace(/\s+/g, ' ');
+  const text = el.dataset.linesSrc;
+  el.setAttribute('aria-label', text.split(` ${BREAK} `).join(' '));
+  el.innerHTML = text.split(' ').map((w) => (w === BREAK ? '<br>' : `<span class="w">${w}</span>`)).join(' ');
   const rows = [];
-  for (const w of el.querySelectorAll('.w')) {
+  let cut = false;
+  for (const w of el.childNodes) {
+    if (w.nodeName === 'BR') { cut = true; continue; }
+    if (w.nodeType !== 1) continue;
     const top = w.offsetTop;
-    if (!rows.length || Math.abs(rows[rows.length - 1].top - top) > 2) rows.push({ top, words: [] });
+    if (cut || !rows.length || Math.abs(rows[rows.length - 1].top - top) > 2) rows.push({ top, words: [] });
+    cut = false;
     rows[rows.length - 1].words.push(w.textContent);
   }
   el.innerHTML = rows.map((r) => `<span class="ln" aria-hidden="true"><span>${r.words.join(' ')}</span></span>`).join('');
@@ -44,7 +51,6 @@ export const resplitLines = (scope) => {
   for (const el of scope.querySelectorAll('[data-lines-done]')) {
     const first = el.querySelector('.ln > span');
     const hidden = first && first.style.transform === 'translateY(110%)';
-    el.textContent = el.getAttribute('aria-label') || el.textContent;
     delete el.dataset.linesDone;
     splitLines(el).forEach((l) => { l.style.transform = hidden ? 'translateY(110%)' : ''; });
   }
