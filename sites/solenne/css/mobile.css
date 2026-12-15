@@ -266,3 +266,8 @@
 @media (min-width: 768px) and (max-width: 991px) {
   .hero-spacer { height: 300vh; }
 }
+
+/* the reference shows the hero pins and their cards on desktop only */
+@media (max-width: 991px) {
+  .pins, .tips { display: none; }
+}

@@ -287,6 +287,27 @@ const gallery = (sec) => {
   return () => { io.disconnect(); cancelAnimationFrame(raf); };
 };
 
+/* ---------- hero pins: hovering a pin opens it and shows its card beside it, centred on the pin ---------- */
+const pinCards = (main) => {
+  const hero = main.querySelector('.hero');
+  const pins = hero ? [...hero.querySelectorAll('.pin')] : [];
+  const tips = hero ? [...hero.querySelectorAll('.tip')] : [];
+  const offs = pins.map((pin, i) => {
+    const tip = tips[i];
+    if (!tip) return () => {};
+    const open = () => {
+      const p = pin.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      tip.style.transform = `translate(${p.left + p.width / 2 - h.left}px, ${p.top + p.height / 2 - h.top}px)`;
+      pin.classList.add('is-open'); tip.classList.add('is-open');
+    };
+    const close = () => { pin.classList.remove('is-open'); tip.classList.remove('is-open'); };
+    pin.addEventListener('pointerenter', open);
+    pin.addEventListener('pointerleave', close);
+    return () => { pin.removeEventListener('pointerenter', open); pin.removeEventListener('pointerleave', close); };
+  });
+  return () => offs.forEach((f) => f());
+};
+
 /* ---------- magnetic circle buttons: the label leans toward the pointer ---------- */
 const magnetic = (scope) => scope.querySelectorAll('[data-magnetic]').forEach((btn) => {
   const inner = btn.querySelector('[data-magnetic-inner]');
@@ -499,6 +520,7 @@ export const initHome = (main, lenis) => {
     gallery(main.querySelector('.gal')),
   ];
   magnetic(main);
+  stops.push(pinCards(main));
   stops.push(dragPicture(mpBg));
   // developer facts open and close one by one; the page below moves, so positions are measured again
   const devOff = [];

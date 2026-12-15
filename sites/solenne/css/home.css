@@ -330,3 +330,40 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 /* the tab already showing keeps its label still under the pointer */
 .hero-tabs .tab.is-active:hover > .roll > span:first-child { transform: none; opacity: 1; }
 .hero-tabs .tab.is-active:hover > .roll > span + span { transform: translateY(100%); opacity: 0; }
+
+/* ---------- hero pins: the dot opens into a white button with a cross, and a card about that spot scales in beside it ---------- */
+.pin { cursor: pointer; }
+.pin::before { content: none; }
+.pin-dot { position: absolute; left: 50%; top: 50%; width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: #fff; transform: translate(-50%, -50%); display: grid; place-items: center; color: var(--navy); transition: width 0.8s var(--ease-nav), height 0.8s var(--ease-nav); }
+.pin-dot svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.4; flex: none; transform: rotate(45deg) scale(0); transition: transform 0.8s var(--ease-nav); }
+.pin.is-open .pin-dot { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
+.pin.is-open .pin-dot svg { transform: rotate(225deg); }
+.tips { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.tip { position: absolute; left: 0; top: 0; }
+/* closing runs on the reference's quicker ease-in; opening on its 0.8 s nav curve */
+.tip-card {
+  position: absolute; left: calc(32 * var(--u)); top: 0; width: calc(304 * var(--u)); height: calc(376 * var(--u)); padding: calc(24 * var(--u));
+  display: flex; flex-direction: column; justify-content: space-between; background: var(--cream); color: var(--navy); border-radius: calc(4 * var(--u));
+  transform: translateY(-50%) scale(0.75); opacity: 0; visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.5, 0, 0.75, 0), transform 0.4s cubic-bezier(0.5, 0, 0.75, 0), visibility 0s 0.4s;
+}
+.tip.is-open .tip-card { opacity: 1; transform: translateY(-50%); visibility: visible; transition: opacity 0.8s var(--ease-nav), transform 0.8s var(--ease-nav), visibility 0s; }
+.tip-t, .tip-b { position: relative; margin: 0; }
+.tip-t .sx { white-space: normal; transform-origin: 0 0; width: calc(100% / 0.64); }
+/* a hairline frame 8 units in, its corners cut by 16-unit diagonals */
+.tip-frame {
+  --c: rgba(23, 35, 59, 0.1); --k: calc(16 * var(--u));
+  position: absolute; inset: calc(8 * var(--u)); pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) var(--k) 0 / calc(100% - 2 * var(--k)) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) var(--k) 100% / calc(100% - 2 * var(--k)) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 var(--k) / 1px calc(100% - 2 * var(--k)) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% var(--k) / 1px calc(100% - 2 * var(--k)) no-repeat,
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--c) calc(50% - 0.5px), var(--c) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 0 0 / var(--k) var(--k) no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--c) calc(50% - 0.5px), var(--c) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 100% 0 / var(--k) var(--k) no-repeat,
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--c) calc(50% - 0.5px), var(--c) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 100% 100% / var(--k) var(--k) no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--c) calc(50% - 0.5px), var(--c) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 0 100% / var(--k) var(--k) no-repeat;
+}
+/* the text layer and the shading lie over the picture; only their links and tabs catch the pointer, so the pins stay reachable */
+.hero-s, .hero-bg .grad-top, .hero-bg .grad-bot { pointer-events: none; }
+.hero-s :is(a, button) { pointer-events: auto; }

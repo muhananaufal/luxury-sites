@@ -73,5 +73,10 @@
     "name": "hero tab night",
     "orig": ".hero-s_tabs a.nav-item >> nth=1",
     "clone": ".hero-tabs .tab >> nth=1"
+  },
+  {
+    "name": "hero pin",
+    "orig": ".pins-cms.b-desk .pin >> nth=0",
+    "clone": ".pin >> nth=0"
   }
 ]
