@@ -57,13 +57,14 @@ const intro = () => {
   window.lenis?.stop();
   scrollTo(0, 0);
   const EASE_LETTER = 'cubic-bezier(.42, .08, .01, 1)';
-  const EASE_MOVE = 'cubic-bezier(.91, -.04, .09, .91)';
+  const EASE_X = 'cubic-bezier(.7, .1, 0, .9)';
+  const EASE_Y = 'cubic-bezier(.8, .05, .05, .95)';
   const EASE_WORD = 'cubic-bezier(.01, .65, .16, 1)';
   const EASE_FADE = 'cubic-bezier(.25, .46, .45, .94)';
-  const T = { letter: 970, stagger: 33, word2: 250, x: 2400, clip: 2550, nav: 2900, move: 1560 };
-  T.y = T.x + T.move;
-  T.tag = T.y + 1430;
-  T.btn = T.y + 1500;
+  // one timeline for every width: the photo opens together with the vertical move (two light traces agree within 0.1 s;
+  // the wait before the horizontal move varies with loading on the reference, 1.4 s is the middle of it)
+  const T = { letter: 970, stagger: 33, word2: 250, x: 1400, moveX: 1100, y: 2650, moveY: 1400 };
+  Object.assign(T, { clip: T.y + 80, fade: T.y + 45, nav: T.y + 50, tag: T.y + 1250, btn: T.y + 1330 });
   const anims = [];
   const run = (el, frames, opt) => { if (el) anims.push(el.animate(frames, { fill: 'both', ...opt })); };
 
@@ -81,26 +82,28 @@ const intro = () => {
   const gap = 0.378 * parseFloat(getComputedStyle(w1).fontSize);
   const left = (innerWidth - r1.width - gap - r2.width) / 2;
   const top = (innerHeight - r1.height) / 2;
-  const end = T.y + T.move;
+  const end = T.y + T.moveY;
   [[w1, left - r1.left, top - r1.top], [w2, left + r1.width + gap - r2.left, top - r2.top]].forEach(([el, dx, dy]) => run(el, [
     { offset: 0, transform: `translate(${dx}px, ${dy}px)` },
-    { offset: T.x / end, transform: `translate(${dx}px, ${dy}px)`, easing: EASE_MOVE },
-    { offset: T.y / end, transform: `translate(0px, ${dy}px)`, easing: EASE_MOVE },
+    { offset: T.x / end, transform: `translate(${dx}px, ${dy}px)`, easing: EASE_X },
+    { offset: (T.x + T.moveX) / end, transform: `translate(0px, ${dy}px)` },
+    { offset: T.y / end, transform: `translate(0px, ${dy}px)`, easing: EASE_Y },
     { offset: 1, transform: 'translate(0px, 0px)' },
   ], { duration: end }));
 
   const clip = document.querySelector('.hero-clip');
-  run(clip, [{ clipPath: 'inset(50% round 2000px)' }, { clipPath: 'inset(0% round 0px)' }], { duration: T.move, delay: T.clip, easing: EASE_MOVE });
-  run(clip, [{ opacity: 0 }, { opacity: 1 }], { duration: 1750, delay: T.clip + 100, easing: 'cubic-bezier(.45, 0, .55, 1)' });
+  run(clip, [{ '--shut': 1 }, { '--shut': 0 }], { duration: T.moveY, delay: T.clip, easing: EASE_Y });
+  run(clip, [{ opacity: 0 }, { opacity: 1 }], { duration: 1750, delay: T.fade, easing: 'cubic-bezier(.45, 0, .55, 1)' });
 
   const enter = [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }];
   run(document.querySelector('.nav-pill'), enter, { duration: 1000, delay: T.nav, easing: EASE_FADE });
+  run(document.querySelector('.bar-menu'), [{ opacity: 0 }, { opacity: 1 }], { duration: 1000, delay: T.nav, easing: EASE_FADE });
   run(document.querySelector('.bar .btn'), enter, { duration: 1000, delay: T.nav + 100, easing: EASE_FADE });
 
   document.querySelectorAll('.hero-tag .w').forEach((w, i) => run(w, [
     { transform: 'translateY(100px) rotate(8deg)' }, { transform: 'none' },
   ], { duration: 1140, delay: T.tag + i * 20, easing: EASE_WORD }));
-  run(document.querySelector('.hero-tag .btn'), enter, { duration: 806, delay: T.btn, easing: 'cubic-bezier(.7, 1, .85, .83)' });
+  run(document.querySelector('.hero-tag .btn'), enter, { duration: 1000, delay: T.btn, easing: EASE_FADE });
 
   Promise.all(anims.map((a) => a.finished)).then(() => {
     html.classList.remove('is-intro', 'intro-run');
