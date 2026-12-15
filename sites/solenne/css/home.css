@@ -372,3 +372,5 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 /* the text layer and the shading lie over the picture; only their links and tabs catch the pointer, so the pins stay reachable */
 .hero-s, .hero-bg .grad-top, .hero-bg .grad-bot { pointer-events: none; }
 .hero-s :is(a, button) { pointer-events: auto; }
+/* our quote photo is a white wall where the reference has dark pool water, so a shade under the words keeps them readable */
+.quote-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.5) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.15) 100%); }
