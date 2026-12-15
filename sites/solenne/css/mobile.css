@@ -85,11 +85,12 @@
   .ben-title, .at-title, .cta-sub { display: block; }
   .ben-title .sx, .at-title .sx, .loc-title2 .row .sx, .cta-sub .sx { display: block; white-space: normal; width: calc(100% / 0.64); text-align: center; transform-origin: 0 50%; }
   .ben-img { top: calc(312 * var(--u)); width: calc(368 * var(--u)); height: calc(184 * var(--u)); transform: translateX(-50%); }
-  .benefits .pag { top: calc(608 * var(--u)); }
+  .benefits .pag { top: calc(558 * var(--u)); }
   .ben-b { bottom: calc(32 * var(--u)); }
   .ben-desc { width: 100%; }
   .ben-sub { width: calc(208 * var(--u)); margin-top: calc(32 * var(--u)); }
-  .pag { height: calc(48 * var(--u)); }
+  .pag { height: calc(32 * var(--u)); }
+  .pag button { width: calc(56 * var(--u)); }
   .pag-track { width: calc(120 * var(--u)); margin: 0 calc(24 * var(--u)); }
 
   /* ---------- quote: the picture alone ---------- */
@@ -113,7 +114,8 @@
   .loc-body { width: calc(276 * var(--u)); margin-top: calc(48 * var(--u)); }
   .loc-mark { display: block; width: calc(36 * var(--u)); height: calc(36 * var(--u)); margin-top: calc(48 * var(--u)); }
   .loc-region { left: calc(24 * var(--u)); top: calc(896 * var(--u)); width: calc(176 * var(--u)); }
-  .t-c1 .sx { letter-spacing: calc(14 * var(--u)); }
+  /* the reference spaces c1 at 0.8em on phones too; ours sits inside the 0.64 squeeze, so 15.2u / 0.64 */
+  .t-c1 .sx { letter-spacing: calc(23.75 * var(--u)); }
   .loc-title { left: calc(120 * var(--u)); top: calc(776 * var(--u)); width: calc(272 * var(--u)); }
   .loc-title .l1 { padding-left: calc(88 * var(--u)); }
   .loc-title .l2 { padding-left: calc(16 * var(--u)); }
@@ -160,7 +162,7 @@
   .at-data dd .ln > span { transform: scaleX(0.64); transform-origin: 50% 50%; }
   .at-desc { left: calc(24 * var(--u)); top: calc(639 * var(--u)); width: calc(368 * var(--u)); text-align: center; }
   .at-btn { margin-top: calc(24 * var(--u)); display: flex; justify-content: center; }
-  .types .pag { top: calc(779 * var(--u)); }
+  .types .pag { top: calc(763 * var(--u)); }
 
   /* ---------- info ---------- */
   .info { height: calc(808 * var(--u)); padding: calc(32 * var(--u)) 0 0; overflow: visible; }
@@ -183,7 +185,7 @@
   .am-btn { display: none; }
 
   /* ---------- interiors ---------- */
-  .intr { border-radius: calc(208 * var(--u)) calc(208 * var(--u)) 0 0; padding: calc(120 * var(--u)) 0 calc(56 * var(--u)); }
+  .intr { border-radius: calc(208 * var(--u)) calc(208 * var(--u)) 0 0; padding: calc(120 * var(--u)) 0 calc(64 * var(--u)); }
   .intr-title { height: calc(440 * var(--u)); }
   .intr-title h2 { width: calc(272 * var(--u)); }
   .intr-script { top: calc(223 * var(--u)); font-size: calc(96 * var(--u)); line-height: calc(96 * var(--u)); }
@@ -193,13 +195,13 @@
   .intr-pic { left: calc(83 * var(--u)); top: calc(111 * var(--u)); width: calc(225 * var(--u)); height: calc(301 * var(--u)); }
   .intr-f { left: 0; top: calc(-25 * var(--u)); width: calc(392 * var(--u)); height: calc(392 * var(--u)); }
   .intr-note { margin: calc(16 * var(--u)) 0 0 calc(120 * var(--u)); width: calc(272 * var(--u)); }
-  .intr-pic2 { margin: calc(40 * var(--u)) 0 0 calc(120 * var(--u)); width: calc(296 * var(--u)); height: calc(222 * var(--u)); }
-  .intr-lead { margin: calc(72 * var(--u)) 0 0 calc(24 * var(--u)); width: calc(368 * var(--u)); }
+  .intr-pic2 { margin: calc(96 * var(--u)) 0 0 calc(120 * var(--u)); width: calc(296 * var(--u)); height: calc(222 * var(--u)); }
+  .intr-lead { margin: calc(16 * var(--u)) 0 0 calc(24 * var(--u)); width: calc(368 * var(--u)); }
   .intr-lead .sxb .ln:first-child, .intr-lead .sxb:not([data-lines-done]) { text-indent: calc(96 * var(--u) / 0.64); }
   .intr-desc { margin: calc(48 * var(--u)) 0 0 calc(120 * var(--u)); width: calc(272 * var(--u)); }
-  .intr-btn { margin: calc(112 * var(--u)) 0 0 calc(120 * var(--u)); }
-  .gal { margin: calc(72 * var(--u)) 0 0 calc(24 * var(--u)); width: calc(368 * var(--u)); }
-  .gal-slides { height: calc(293 * var(--u)); }
+  .intr-btn { margin: calc(64 * var(--u)) 0 0 calc(120 * var(--u)); }
+  .gal { margin: calc(120 * var(--u)) 0 0 calc(24 * var(--u)); width: calc(368 * var(--u)); }
+  .gal-slides { width: calc(392 * var(--u)); height: calc(293 * var(--u)); }
 
   /* ---------- architecture: one tall picture ---------- */
   .archi-area { height: calc(1104 * var(--u)); }
@@ -224,11 +226,12 @@
   .dev-f { left: calc(29 * var(--u)); top: calc(-123 * var(--u)); width: calc(565 * var(--u)); height: calc(565 * var(--u)); }
 
   /* ---------- call to action and footer ---------- */
-  .cta { height: calc(100vh + 208 * var(--u)); margin-bottom: calc(-208 * var(--u)); }
+  /* a fixed 1104 units on phones, whatever the screen height; the footer starts 903.5 units down it (reference at 390x844, 390x700, 360x844) */
+  .cta { height: calc(1104 * var(--u)); margin-bottom: calc(-200.5 * var(--u)); }
   .cta-k { width: calc(368 * var(--u)); margin-top: calc(32 * var(--u)); }
-  .cta-title { width: calc(368 * var(--u)); margin-top: calc(103 * var(--u)); }
-  .cta-sub { margin-top: calc(24 * var(--u)); }
-  .cta-btn { margin-top: calc(128 * var(--u)); }
+  .cta-title { width: calc(368 * var(--u)); margin-top: calc(120 * var(--u)); }
+  .cta-sub { margin: calc(24 * var(--u)) calc(24 * var(--u)) 0; }
+  .cta-btn { margin-top: calc(96 * var(--u)); }
   .foot-s { padding-top: calc(360 * var(--u)); }
   .foot-mark { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
   .foot-phone { margin-top: calc(24 * var(--u)); }
