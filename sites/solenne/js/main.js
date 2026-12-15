@@ -105,7 +105,8 @@ const playPreloader = async () => {
   charsIn(sideR, { clock, at: 2400, stagger: 50 });
   charsIn(plTitle, { clock, at: 2290, stagger: 50, lineGap: 150 });
   charsIn(plScript, { clock, at: 2170, stagger: 100 });
-  const fadeIns = [[pre.querySelector('.pl-frame'), 1], [pre.querySelector('.pl-watermark'), 0.035], [pre.querySelector('.pl-bottom'), 1]];
+  // the watermark stays a whisper: 0.012 gives the same mean lift over the purple as the reference's faint drawing (about 6 of 765)
+  const fadeIns = [[pre.querySelector('.pl-frame'), 1], [pre.querySelector('.pl-watermark'), 0.012], [pre.querySelector('.pl-bottom'), 1]];
   tween({ clock, at: 3227, dur: 870, update: (p) => fadeIns.forEach(([el, to]) => { el.style.opacity = String(p * to); }) });
   const track = pre.querySelector('.pl-progress i');
   tween({ clock, at: 3870, dur: 2100, update: (p) => { track.style.transform = `translateY(${-100 + 55 * p}%)`; } });
