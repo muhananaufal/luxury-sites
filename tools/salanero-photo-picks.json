@@ -1,0 +1,132 @@
+{
+  "hero": {
+    "from": "w-bar-interior",
+    "i": 0,
+    "max": 2048
+  },
+  "lounge": {
+    "from": "w-cafe-interior",
+    "i": 7,
+    "max": 2048
+  },
+  "bar": {
+    "from": "w-restaurant-interior",
+    "i": 5,
+    "max": 2048
+  },
+  "host": {
+    "from": "w-bartender",
+    "i": 0,
+    "max": 1400
+  },
+  "facade": {
+    "from": "w-pub",
+    "i": 4,
+    "max": 1400
+  },
+  "suite-1": {
+    "from": "x-hotel-room",
+    "i": 1,
+    "max": 1400
+  },
+  "suite-2": {
+    "from": "x-bedroom",
+    "i": 1,
+    "max": 1400
+  },
+  "suite-3": {
+    "from": "x-armchair",
+    "i": 4,
+    "max": 1400
+  },
+  "suite-4": {
+    "from": "x-hotel-room",
+    "i": 4,
+    "max": 1400
+  },
+  "suite-5": {
+    "from": "x-bedroom",
+    "i": 3,
+    "max": 1400
+  },
+  "suite-6": {
+    "from": "x-hotel-room",
+    "i": 0,
+    "max": 1400
+  },
+  "suite-7": {
+    "from": "x-armchair",
+    "i": 7,
+    "max": 1400
+  },
+  "suite-8": {
+    "from": "x-hotel-room",
+    "i": 2,
+    "max": 1400
+  },
+  "suite-9": {
+    "from": "x-wood-interior",
+    "i": 5,
+    "max": 1400
+  },
+  "obj-candle": {
+    "from": "x-candle",
+    "i": 6,
+    "max": 700
+  },
+  "obj-whisky": {
+    "from": "x-whisky",
+    "i": 0,
+    "max": 700
+  },
+  "obj-lamp": {
+    "from": "x-lamp",
+    "i": 1,
+    "max": 700
+  },
+  "obj-chandelier": {
+    "from": "x-chandelier",
+    "i": 4,
+    "max": 700
+  },
+  "obj-vinyl": {
+    "from": "x-vintage",
+    "i": 1,
+    "max": 700
+  },
+  "obj-gin": {
+    "from": "x-cocktail",
+    "i": 5,
+    "max": 700
+  },
+  "obj-bulb": {
+    "from": "x-lamp",
+    "i": 6,
+    "max": 700
+  },
+  "obj-stair": {
+    "from": "x-staircase",
+    "i": 6,
+    "max": 700
+  },
+  "room-fire": {
+    "from": "x-fireplace",
+    "i": 0,
+    "max": 1800
+  },
+  "room-bath": {
+    "from": "x-bathroom",
+    "i": 6,
+    "max": 1800
+  },
+  "room-candles": {
+    "from": "x-candle",
+    "i": 3,
+    "max": 1800
+  },
+  "room-books": {
+    "from": "x-library",
+    "i": 2,
+    "max": 1800
+  }
+}

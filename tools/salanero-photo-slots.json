@@ -1,0 +1,22 @@
+{
+  "s-hero": { "q": "dark lounge lamp", "shape": "wide" },
+  "s-hero2": { "q": "dim bar interior evening", "shape": "wide" },
+  "s-lounge": { "q": "fireplace armchairs living room", "shape": "wide" },
+  "s-lounge2": { "q": "wood paneled library room", "shape": "wide" },
+  "s-bar": { "q": "bar bottles shelves", "shape": "wide" },
+  "s-bar2": { "q": "cocktail bar counter", "shape": "wide" },
+  "s-host": { "q": "bartender back pouring", "shape": "tall" },
+  "s-host2": { "q": "woman from behind window", "shape": "tall" },
+  "s-facade": { "q": "old townhouse facade windows", "shape": "square" },
+  "s-facade2": { "q": "historic building facade", "shape": "tall" },
+  "s-bed": { "q": "vintage bedroom", "shape": "square" },
+  "s-bed2": { "q": "hotel suite bedroom", "shape": "wide" },
+  "s-room": { "q": "vintage interior armchair", "shape": "square" },
+  "s-room2": { "q": "living room interior", "shape": "wide" },
+  "s-dining": { "q": "dining room chandelier", "shape": "wide" },
+  "s-billiard": { "q": "billiard room", "shape": "wide" },
+  "s-study": { "q": "study desk lamp books", "shape": "square" },
+  "s-bath": { "q": "vintage bathroom", "shape": "square" },
+  "s-reading": { "q": "reading chair lamp", "shape": "tall" },
+  "s-garden": { "q": "courtyard garden table", "shape": "wide" }
+}
