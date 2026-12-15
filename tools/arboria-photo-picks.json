@@ -1,0 +1,20 @@
+{
+  "a-intro": { "from": "a-intro", "i": 5, "max": 1800 },
+  "a-wellness": { "from": "a-wellness", "i": 4, "max": 1400 },
+  "a-inn-0": { "from": "a-inn-1", "i": 7, "max": 1800 },
+  "a-inn-1": { "from": "a-inn-2", "i": 7, "max": 1800 },
+  "a-inn-2": { "from": "a-innc-4", "i": 4, "max": 1800 },
+  "a-inn-3": { "from": "a-innc-2", "i": 4, "max": 1800 },
+  "a-inn-4": { "from": "a-inn-4", "i": 7, "max": 1800 },
+  "a-innc-0": { "from": "a-innc-0", "i": 0, "max": 1000 },
+  "a-innc-4": { "from": "a-innc-4", "i": 7, "max": 1000 },
+  "a-story-1": { "from": "a-story-1", "i": 6, "max": 1400 },
+  "a-sus-0": { "from": "a-sus-0", "i": 0, "max": 900 },
+  "a-sus-1": { "from": "a-sus-1", "i": 4, "max": 900 },
+  "a-sus-2": { "from": "a-sus-2", "i": 6, "max": 900 },
+  "a-sus-3": { "from": "a-sus-3", "i": 1, "max": 900 },
+  "a-sus-4": { "from": "a-sus-4", "i": 3, "max": 900 },
+  "d-asia": { "from": "d-asia", "i": 0, "max": 2000 },
+  "d-americas": { "from": "d-americas", "i": 1, "max": 2000 },
+  "d-australia": { "from": "d-australia", "i": 4, "max": 2000 }
+}

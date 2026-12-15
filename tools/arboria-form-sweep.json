@@ -1,0 +1,8 @@
+[
+  { "name": "phone label", "sel": ".form-select .label|.form-select .label", "nth": 0, "prop": "top", "rel": "form|form" },
+  { "name": "phone wrap", "sel": ".form-select .input-wrapper|.form-select .input-wrapper", "nth": 0, "prop": "top", "rel": "form|form" },
+  { "name": "phone wrap h", "sel": ".form-select .input-wrapper|.form-select .input-wrapper", "nth": 0, "prop": "height" },
+  { "name": "country select", "sel": ".form-select|.form-select", "nth": 1, "prop": "top", "rel": "form|form" },
+  { "name": "country label txt", "sel": ".form-select .label|.form-select .label", "nth": 1, "prop": "text-top", "rel": "form|form" },
+  { "name": "form-select1 h", "sel": ".form-select|.form-select", "nth": 0, "prop": "height" }
+]

@@ -23,3 +23,6 @@ Thumbs.db
 
 # Comparison output (regenerated)
 compare/out/
+
+# throwaway measuring scripts
+tools/_tmp-*

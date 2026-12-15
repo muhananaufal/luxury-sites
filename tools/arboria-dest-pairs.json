@@ -1,0 +1,123 @@
+[
+ {
+  "name": "header nav",
+  "orig": "header .nav",
+  "clone": ".site-header .nav"
+ },
+ {
+  "name": "section",
+  "orig": ".wellness-slideshow",
+  "clone": ".wellness-slideshow"
+ },
+ {
+  "name": "content",
+  "orig": ".wellness-slideshow .content",
+  "clone": ".wellness-slideshow .content"
+ },
+ {
+  "name": "title wrap",
+  "orig": ".wellness-slideshow .title-wrapper",
+  "clone": ".wellness-slideshow .title-wrapper"
+ },
+ {
+  "name": "title",
+  "orig": ".wellness-slideshow .title-0",
+  "clone": ".wellness-slideshow .title-0",
+  "text": true
+ },
+ {
+  "name": "border1",
+  "orig": ".wellness-slideshow .border",
+  "clone": ".wellness-slideshow .border"
+ },
+ {
+  "name": "center",
+  "orig": ".wellness-slideshow .center",
+  "clone": ".wellness-slideshow .center"
+ },
+ {
+  "name": "explore",
+  "orig": ".wellness-slideshow .explore",
+  "clone": ".wellness-slideshow .explore"
+ },
+ {
+  "name": "explore text",
+  "orig": ".wellness-slideshow .explore .title",
+  "clone": ".wellness-slideshow .explore .text",
+  "text": true
+ },
+ {
+  "name": "number",
+  "orig": ".wellness-slideshow .number",
+  "clone": ".wellness-slideshow .number"
+ },
+ {
+  "name": "number cur",
+  "orig": ".wellness-slideshow .number .total",
+  "clone": ".wellness-slideshow .number .total",
+  "text": true
+ },
+ {
+  "name": "location",
+  "orig": ".location-wrapper",
+  "clone": ".location-wrapper"
+ },
+ {
+  "name": "location0",
+  "orig": ".location-0",
+  "clone": ".location-0",
+  "text": true
+ },
+ {
+  "name": "footer",
+  "orig": ".wellness-slideshow .footer",
+  "clone": ".wellness-slideshow .footer"
+ },
+ {
+  "name": "desc wrap",
+  "orig": ".wellness-slideshow .desc-wrapper",
+  "clone": ".wellness-slideshow .desc-wrapper"
+ },
+ {
+  "name": "desc0",
+  "orig": ".wellness-slideshow .desc-0",
+  "clone": ".wellness-slideshow .desc-0",
+  "text": true
+ },
+ {
+  "name": "preview",
+  "orig": ".wellness-slideshow .preview",
+  "clone": ".wellness-slideshow .preview"
+ },
+ {
+  "name": "preview item0",
+  "orig": ".preview__item-0",
+  "clone": ".preview__item-0"
+ },
+ {
+  "name": "preview item1",
+  "orig": ".preview__item-1",
+  "clone": ".preview__item-1"
+ },
+ {
+  "name": "preview num",
+  "orig": ".preview__item-1 .preview__number",
+  "clone": ".preview__item-1 .preview__number",
+  "text": true
+ },
+ {
+  "name": "preview img",
+  "orig": ".preview__item-1 .preview__image",
+  "clone": ".preview__item-1 .preview__image"
+ },
+ {
+  "name": "loading",
+  "orig": ".preview__loading",
+  "clone": ".preview__loading"
+ },
+ {
+  "name": "bar",
+  "orig": ".preview__bar",
+  "clone": ".preview__bar"
+ }
+]

@@ -1,0 +1,10 @@
+[
+  { "name": "poster top", "sel": ".innovation .poster|.innovation .poster", "prop": "top", "rel": ".innovation|.innovation" },
+  { "name": "poster height", "sel": ".innovation .poster|.innovation .poster", "prop": "height" },
+  { "name": "title-wrapper top", "sel": ".innovation .title-wrapper|.innovation .title-wrapper", "prop": "top", "rel": ".innovation .poster|.innovation .poster" },
+  { "name": "title-wrapper h", "sel": ".innovation .title-wrapper|.innovation .title-wrapper", "prop": "height" },
+  { "name": "image top", "sel": ".innovation .image-wrapper|.innovation .image-wrapper", "prop": "top", "rel": ".innovation .poster|.innovation .poster" },
+  { "name": "image height", "sel": ".innovation .image-wrapper|.innovation .image-wrapper", "prop": "height" },
+  { "name": "desc top", "sel": ".innovation .desc-wrapper|.innovation .desc-wrapper", "prop": "top", "rel": ".innovation .poster|.innovation .poster" },
+  { "name": "desc h", "sel": ".innovation .desc-wrapper|.innovation .desc-wrapper", "prop": "height" }
+]

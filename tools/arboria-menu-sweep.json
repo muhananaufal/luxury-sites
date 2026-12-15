@@ -1,0 +1,127 @@
+[
+  {
+    "name": "subtitle top",
+    "sel": ".popup .content > .subtitle|.popup .content > .subtitle",
+    "prop": "top"
+  },
+  {
+    "name": "subtitle font",
+    "sel": ".popup .content > .subtitle|.popup .content > .subtitle",
+    "prop": "fontSize"
+  },
+  {
+    "name": "menu top",
+    "sel": ".popup .menu|.popup .menu",
+    "prop": "top"
+  },
+  {
+    "name": "item0 top",
+    "sel": ".popup .menu__item|.popup .menu__item",
+    "nth": 0,
+    "prop": "top"
+  },
+  {
+    "name": "item2 top",
+    "sel": ".popup .menu__item|.popup .menu__item",
+    "nth": 2,
+    "prop": "top"
+  },
+  {
+    "name": "item8 top",
+    "sel": ".popup .menu__item|.popup .menu__item",
+    "nth": 8,
+    "prop": "top"
+  },
+  {
+    "name": "item height",
+    "sel": ".popup .menu__item|.popup .menu__item",
+    "prop": "height"
+  },
+  {
+    "name": "item font",
+    "sel": ".popup .menu__item .text|.popup .menu__item .text",
+    "prop": "fontSize"
+  },
+  {
+    "name": "item1 left",
+    "sel": ".popup .menu__item|.popup .menu__item",
+    "nth": 1,
+    "prop": "left"
+  },
+  {
+    "name": "content left",
+    "sel": ".popup .content|.popup .content",
+    "prop": "left"
+  },
+  {
+    "name": "content width",
+    "sel": ".popup .content|.popup .content",
+    "prop": "width"
+  },
+  {
+    "name": "content top",
+    "sel": ".popup .content|.popup .content",
+    "prop": "top"
+  },
+  {
+    "name": "content height",
+    "sel": ".popup .content|.popup .content",
+    "prop": "height"
+  },
+  {
+    "name": "contact top",
+    "sel": ".popup .contact|.popup .contact",
+    "prop": "top"
+  },
+  {
+    "name": "contact sub font",
+    "sel": ".popup .contact .subtitle|.popup .contact .subtitle",
+    "prop": "fontSize"
+  },
+  {
+    "name": "row text top",
+    "sel": ".popup .contact a|.popup .contact a",
+    "prop": "text-top"
+  },
+  {
+    "name": "stay top",
+    "sel": ".popup .contact .subtitle|.popup .contact .subtitle",
+    "nth": 1,
+    "prop": "top"
+  },
+  {
+    "name": "social top",
+    "sel": ".popup .contact svg|.popup .contact svg",
+    "prop": "text-top"
+  },
+  {
+    "name": "social size",
+    "sel": ".popup .contact svg|.popup .contact svg",
+    "prop": "text-height"
+  },
+  {
+    "name": "policies top",
+    "sel": ".popup .policies|.popup .policies",
+    "prop": "top"
+  },
+  {
+    "name": "policies font",
+    "sel": ".popup .policies|.popup .policies",
+    "prop": "fontSize"
+  },
+  {
+    "name": "image width",
+    "sel": ".popup .images img|.popup .images img",
+    "prop": "width"
+  },
+  {
+    "name": "image height",
+    "sel": ".popup .images img|.popup .images img",
+    "prop": "height"
+  },
+  {
+    "name": "image left",
+    "sel": ".popup .images img|.popup .images img",
+    "prop": "left"
+  }
+]

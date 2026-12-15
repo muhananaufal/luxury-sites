@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations — Arboria Wellness Retreats (design study)</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta name="description" content="Destinations of Arboria Wellness Retreats, a fictional brand built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&display=swap">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/dest.css">
+  <script>
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      document.documentElement.classList.add(nav && nav.type !== 'reload' && same ? 'arrived' : 'fresh');
+      document.documentElement.dataset.page = 'dest';
+    })();
+  </script>
+</head>
+<body class="is-dest">
+  <div id="chrome-slot"></div>
+
+  <main>
+    <section class="wellness-slideshow" data-slideshow>
+      <h1 class="visually-hidden">Explore Destinations</h1>
+      <div class="image-wrapper image-gradient">
+        <div class="image image-0 is-current"><div class="image-scale"><img src="./img/photos/d-asia.jpg" alt="A coastline seen from above"></div></div>
+        <div class="image image-1"><div class="image-scale"><img src="./img/photos/d-americas.jpg" alt="Mountains at sunset"></div></div>
+        <div class="image image-2"><div class="image-scale"><img src="./img/photos/d-australia.jpg" alt="Red rock formations under a blue sky"></div></div>
+      </div>
+      <div class="overlay-gradient"></div>
+
+      <div class="content">
+        <div class="title-wrapper">
+          <h2 class="title title-0 font-heading1" data-chars>Coastal</h2>
+          <h2 class="title title-1 font-heading1" data-chars>Alpine</h2>
+          <h2 class="title title-2 font-heading1" data-chars>Desert</h2>
+        </div>
+        <div class="border"></div>
+        <div class="center">
+          <button class="explore text-label" type="button" data-drawer-open>
+            <span class="icon"><svg viewBox="0 0 13 16" aria-hidden="true"><rect y="-0.5" width="12.7" height="2" fill="currentColor"/><rect y="7" width="12.7" height="2" fill="currentColor"/><rect y="14" width="12.7" height="2" fill="currentColor"/></svg></span>
+            <span class="text font-body1">Explore Destinations</span>
+          </button>
+          <div class="number font-body2"><span class="current"><span class="current__inner"><span>01</span><span>02</span><span>03</span></span></span><span class="inactive">&nbsp;<span class="dash">—</span> <span class="total">03</span></span></div>
+          <div class="location-wrapper">
+            <p class="location location-0" data-lines>Coast | Opening 2027</p>
+            <p class="location location-1" data-lines>Alpine | Opening 2028</p>
+            <p class="location location-2" data-lines>Desert | In Planning</p>
+          </div>
+        </div>
+        <div class="border"></div>
+        <div class="footer">
+          <div class="desc-wrapper">
+            <p class="desc desc-0" data-lines>Sea air, long walks on the shore and quiet rooms that open to the sound of the tide.</p>
+            <p class="desc desc-1" data-lines>Cool mornings, high trails and warm evenings by the fire, under peaks that glow at dusk.</p>
+            <p class="desc desc-2" data-lines>Wide skies, red stone and deep night silence, made for slow mornings and clear thinking.</p>
+          </div>
+        </div>
+        <div class="preview font-body2">
+          <button class="preview__item preview__item-0 active" type="button" data-go="0" aria-label="Show Coastal"><span class="preview__number">01.</span><span class="preview__image"><span class="preview__image-wrapper"><img src="./img/photos/d-asia.jpg" alt=""></span></span></button>
+          <button class="preview__item preview__item-1" type="button" data-go="1" aria-label="Show Alpine"><span class="preview__number">02.</span><span class="preview__image"><span class="preview__image-wrapper"><img src="./img/photos/d-americas.jpg" alt=""></span></span></button>
+          <button class="preview__item preview__item-2" type="button" data-go="2" aria-label="Show Desert"><span class="preview__number">03.</span><span class="preview__image"><span class="preview__image-wrapper"><img src="./img/photos/d-australia.jpg" alt=""></span></span></button>
+          <div class="preview__loading"><div class="preview__bar"><div class="preview__fill"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- one drawer, filled from the slide that is showing -->
+    <aside class="drawer" aria-hidden="true" aria-label="Destination details">
+      <div class="drawer-overlay" data-drawer-close></div>
+      <div class="drawer-content" data-lenis-prevent>
+        <div class="drawer-scroll">
+          <div class="drawer-header font-body3">
+            <p class="destinations">Destinations</p>
+            <p class="name" data-drawer-name></p>
+            <button class="close-button" type="button" data-drawer-close><span class="text">Close</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor"/></svg></button>
+          </div>
+          <div class="drawer-body">
+            <template data-drawer-item="0">
+              <div class="drawer-image"><img src="./img/photos/a-sus-3.jpg" alt="A waterfall in green forest"></div>
+              <div class="drawer-title"><h3 class="font-heading3">Coastal <span>| Retreat</span></h3></div>
+              <div class="drawer-description font-body2">
+                <p>Our first seaside retreat is planned for a quiet stretch of coast where the forest runs right down to the shore. Rooms sit back among the trees, with wide verandas that catch the sea breeze and frame the water without crowding it. Paths of packed sand and timber link the houses to the beach, the bathhouse and the kitchen garden, so that most days can be lived barefoot and nothing ever feels far away. The nearest village is a short walk along the beach.</p>
+                <p>Days follow the tide rather than the clock. There is an early swim while the water is still glassy, breakfast picked from the garden, and a slow walk out to the point and back. Afternoons belong to reading in the shade, a long massage in the open pavilion or nothing at all, and evenings end around a fire on the sand with fish from the boats that came in that morning. Most guests stop checking the time by day two.</p>
+                <p>Every building is raised lightly above the ground so that roots, water and small creatures keep their paths, and the dunes in front of the houses are replanted with the native grasses that hold them together through the storms. In a few years the planted grasses will close over the paths around the houses.</p>
+                <p>We are still walking the site with our neighbours along this coast, and we will share the first drawings, dates and ways to visit with members of the Arboria Circle before anyone else hears of them. We would love you to walk it with us one day.</p>
+              </div>
+            </template>
+            <template data-drawer-item="1">
+              <div class="drawer-image"><img src="./img/photos/a-sus-0.jpg" alt="Stone steps on a forest path"></div>
+              <div class="drawer-title"><h3 class="font-heading3">Alpine <span>| Lodge</span></h3></div>
+              <div class="drawer-description font-body2">
+                <p>The mountain lodge is drawn as a cluster of small timber houses on a south-facing slope, sheltered from the north wind and open to the long view across the valley. Each one has a deep window seat, a stove and a covered porch for watching the weather move in. The houses are spaced so that each porch looks out over the valley and none looks into another.</p>
+                <p>Mornings start with breathing and stretching in the sun room while the valley is still in shadow, followed by guided walks that suit every pace, from an easy loop through the larches to a full day on the high trails with a packed lunch and a guide. Guides carry tea, maps and spare layers, and nobody is ever asked to keep up with anyone else.</p>
+                <p>Back at the lodge, the afternoons are slow on purpose. There is a cedar sauna and a cold plunge fed by the stream, a quiet library with blankets and long windows, and treatments that use mountain herbs gathered on the lower slopes. Meals are shared at one long table, cooked from what the nearby farms bring up each week, and nobody is rushed. The sauna stays warm until late, so many guests go back for a last round before bed.</p>
+                <p>Heat comes from the ground and the sun, water from the snowmelt that is filtered on site, and the buildings are wrapped in thick wool and timber so that very little energy is needed through the long winter. The trails are kept narrow and moved every few seasons, so that the meadows around the lodge can rest, flower and seed again between the busier months. Waste from the kitchen is composted for the lodge garden and for the farms that supply it.</p>
+                <p>In winter the lodge becomes a place for snowshoe walks under clear skies, evenings by the fire and long nights of deep sleep. In summer the same slopes are covered in wild flowers, and the lakes higher up are warm enough for a brave morning swim before breakfast. In spring and autumn the lodge closes for a few quiet weeks, so that the staff can rest and the valley can be still.</p>
+                <p>We are working with the valley's families, guides and farmers on every part of the plan, from the routes of the paths to the food on the table, so that the lodge gives as much to the mountain as it takes. Members of the Arboria Circle will hear first when the drawings are final, when building begins and when the first rooms are ready to welcome guests. Until then, the Circle newsletter shares sketches, photographs from the site and short notes from the people building it, season by season.</p>
+              </div>
+            </template>
+            <template data-drawer-item="2">
+              <div class="drawer-image"><img src="./img/photos/a-sus-2.jpg" alt="Tall green bamboo"></div>
+              <div class="drawer-title"><h3 class="font-heading3">Desert <span>| Camp</span></h3></div>
+              <div class="drawer-description font-body2">
+                <p>The canyon camp is still being planned with people who know the land well. It will be small, with low earthen walls that stay cool by day and hold warmth through the night. Rooms will face away from the afternoon sun.</p>
+                <p>Guests will wake early for the light on the rock, rest through the heat of the day and gather again at dusk to watch the stars appear. Midday is for shade, cool water and sleep, as it has always been in this country.</p>
+                <p>Water is the most precious thing here, so every drop is collected, cleaned and used again, and the gardens are planted only with what grows here naturally. Shade comes from deep courtyards and woven screens rather than machines, and the paths between the rooms follow the old dry creek beds so that rain can still find its way.</p>
+                <p>Days will be shaped around walks with local guides, quiet hours in the cool of the courtyards and long evenings outside under one of the darkest skies we know. Members of the Arboria Circle will be the first to hear when the first nights under the canyon stars can be booked. Until then, we will share news from the site with members, a few times a year and never more.</p>
+              </div>
+            </template>
+            <div class="drawer-fill"></div>
+            <div class="drawer-cta"><a class="discover font-button3" href="./index.html#join"><span>Join to Hear First</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0.7 10 0 9.3 8.3 1H2V0h8v8H9V1.7Z" fill="currentColor"/></svg></a></div>
+          </div>
+          <div class="drawer-footer font-body3"><div class="overlay-gradient"></div><p>Scroll</p><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 3v6H3" fill="none" stroke="currentColor"/></svg></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/dest.js"></script>
+</body>
+</html>

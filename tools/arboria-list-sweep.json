@@ -1,0 +1,7 @@
+[
+  { "name": "row height", "sel": ".sustainability-page .buttons-section .button-link|.sustainability-page .buttonlist-directional", "nth": 0, "prop": "height" },
+  { "name": "row2 height", "sel": ".sustainability-page .buttons-section .button-link|.sustainability-page .buttonlist-directional", "nth": 2, "prop": "height" },
+  { "name": "last row height", "sel": ".sustainability-page .buttons-section .button-link|.sustainability-page .buttonlist-directional", "nth": 4, "prop": "height" },
+  { "name": "label top", "sel": ".sustainability-page .buttons-section .button-link .text|.sustainability-page .buttonlist-directional .text", "nth": 2, "prop": "text-top" },
+  { "name": "border top", "sel": ".sustainability-page .buttons-section .button-link|.sustainability-page .buttonlist-directional", "nth": 0, "prop": "borderTopWidth" }
+]

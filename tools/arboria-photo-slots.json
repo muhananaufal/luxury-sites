@@ -1,0 +1,92 @@
+{
+  "a-intro": {
+    "q": "modern house",
+    "shape": "wide"
+  },
+  "a-wellness": {
+    "q": "yoga",
+    "shape": "tall"
+  },
+  "a-inn-0": {
+    "q": "wooden house interior",
+    "shape": "wide"
+  },
+  "a-inn-1": {
+    "q": "wood wall texture interior",
+    "shape": "wide"
+  },
+  "a-inn-2": {
+    "q": "glass house terrace",
+    "shape": "wide"
+  },
+  "a-inn-3": {
+    "q": "terrace",
+    "shape": "wide"
+  },
+  "a-inn-4": {
+    "q": "modern living room design",
+    "shape": "wide"
+  },
+  "a-innc-0": {
+    "q": "wooden lounge interior",
+    "shape": "wide"
+  },
+  "a-innc-1": {
+    "q": "timber construction detail",
+    "shape": "wide"
+  },
+  "a-innc-2": {
+    "q": "glass window garden view",
+    "shape": "wide"
+  },
+  "a-innc-3": {
+    "q": "balcony view",
+    "shape": "wide"
+  },
+  "a-innc-4": {
+    "q": "kitchen interior",
+    "shape": "wide"
+  },
+  "a-story-1": {
+    "q": "swimming pool night"
+  },
+  "a-story-2": {
+    "q": "resort garden"
+  },
+  "a-sus-0": {
+    "q": "forest path",
+    "shape": "tall"
+  },
+  "a-sus-1": {
+    "q": "fern leaves",
+    "shape": "tall"
+  },
+  "a-sus-2": {
+    "q": "bamboo forest",
+    "shape": "tall"
+  },
+  "a-sus-3": {
+    "q": "jungle river",
+    "shape": "tall"
+  },
+  "a-sus-4": {
+    "q": "tropical leaves",
+    "shape": "tall"
+  },
+  "a-form": {
+    "q": "friends sitting nature",
+    "shape": "tall"
+  },
+  "d-asia": {
+    "q": "aerial coastline",
+    "shape": "wide"
+  },
+  "d-americas": {
+    "q": "mountain sunset",
+    "shape": "wide"
+  },
+  "d-australia": {
+    "q": "red rock formation blue sky",
+    "shape": "wide"
+  }
+}

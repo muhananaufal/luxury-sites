@@ -15,19 +15,33 @@ const pick = (r) => ({
   license: r.license, source: r.source, creator: r.creator, landing: r.foreign_landing_url,
 });
 
-const out = {};
+const prevFile = path.join(outDir, 'candidates.json');
+const out = fs.existsSync(prevFile) ? JSON.parse(fs.readFileSync(prevFile, 'utf8')) : {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const [slot, { q, shape }] of Object.entries(slots)) {
+  if (out[slot]?.length) continue;
   await sleep(4000);
   const params = new URLSearchParams({ q, license: 'cc0,pdm', page_size: '12' });
   // optional: restrict to providers, e.g. SOURCES=stocksnap,wordpress for CC0 stock photography
   if (process.env.SOURCES) params.set('source', process.env.SOURCES);
   if (shape) params.set('aspect_ratio', shape);
-  const res = await fetch(`${api}?${params}`, { headers: { 'User-Agent': 'luxury-clones-study/1.0' } });
-  if (!res.ok) { console.log(`${slot}: openverse ${res.status}, skipped`); out[slot] = []; continue; }
+  // Openverse answers 504 under load; retry a few times before giving up on the slot
+  let res;
+  for (let tryNo = 0; tryNo < 4; tryNo++) {
+    try {
+      res = await fetch(`${api}?${params}`, { headers: { 'User-Agent': 'luxury-clones-study/1.0' } });
+    } catch (err) {
+      console.log(`${slot}: ${err.cause?.code || err.message}, retrying`);
+      res = null;
+    }
+    if (res && res.status !== 504 && res.status !== 429) break;
+    await sleep(10000 * (tryNo + 1));
+  }
+  if (!res || !res.ok) { console.log(`${slot}: openverse ${res ? res.status : 'unreachable'}, skipped`); out[slot] = []; continue; }
   const body = await res.json();
   out[slot] = body.results.slice(0, 8).map(pick);
   console.log(`${slot}: ${body.result_count} results, kept ${out[slot].length}`);
+  fs.writeFileSync(prevFile, JSON.stringify(out, null, 2));
 }
 fs.writeFileSync(path.join(outDir, 'candidates.json'), JSON.stringify(out, null, 2));
 

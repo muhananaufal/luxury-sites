@@ -1,0 +1,86 @@
+/* apartments: title, count and the flowering corner */
+.apts { position: relative; min-height: 100vh; background: var(--cream); color: var(--navy); overflow: hidden; }
+.apts-title { position: relative; margin: 0 calc(48 * var(--u)) 0 calc(200 * var(--u)); padding-top: calc(320 * var(--u)); display: flex; justify-content: space-between; align-items: flex-start; }
+.apts-title .count { text-align: right; }
+.apts-title h1 .sx { transform-origin: 0 50%; }
+.apts-title .count .sx { transform-origin: 100% 50%; }
+.apts .flower.apart {
+  width: calc(800 * var(--u)); height: calc(800 * var(--u));
+  left: calc(1320 * var(--u) - 400 * var(--u)); top: calc(298 * var(--u) - 400 * var(--u));
+  transform: rotate(30deg); z-index: 2;
+}
+.apts-body { margin: calc(16 * var(--u)) calc(48 * var(--u)) 0 calc(200 * var(--u)); padding-bottom: calc(160 * var(--u)); }
+
+/* chamfered frame: a thin outline with cut corners, used on the filter bar and on every card */
+.ap-frame, .ap-card { --cut: calc(16 * var(--u)); }
+.ap-frame::before, .ap-card::before, .ap-frame::after, .ap-card::after {
+  content: ''; position: absolute; pointer-events: none;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
+.ap-frame::before, .ap-card::before { inset: 0; background: rgba(23, 35, 59, 0.1); }
+.ap-frame::after, .ap-card::after { inset: 1px; background: var(--cream); --cut: calc(16 * var(--u) - 0.4px); }
+
+.apts-body { margin: calc(16 * var(--u)) calc(48 * var(--u)) 0 calc(200 * var(--u)); padding-bottom: calc(176 * var(--u)); }
+.ap-filter { position: relative; z-index: 5; isolation: isolate; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: calc(16 * var(--u)); height: calc(80 * var(--u)); align-items: center; }
+.ap-filter { --cut: calc(16 * var(--u)); grid-template-columns: repeat(3, 1fr) 0; }
+.ap-filter::before, .ap-filter::after { content: ''; position: absolute; pointer-events: none; z-index: -1; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.ap-filter::before { inset: 0; background: rgba(23, 35, 59, 0.1); }
+.ap-filter::after { inset: 1px; background: var(--cream); }
+.ap-reset { position: absolute; right: calc(32 * var(--u)); top: 50%; transform: translateY(-50%); color: inherit; transition: opacity 0.4s var(--ease-nav); }
+.ap-reset.is-disabled { opacity: 0.3; pointer-events: none; }
+.ap-f-item { padding-left: calc(32 * var(--u)); }
+.sel { position: relative; display: inline-block; }
+.sel-btn { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); color: inherit; }
+.sel-val { min-width: calc(24 * var(--u)); text-align: left; }
+.sel-val .roll { white-space: nowrap; }
+.sel-btn svg { width: calc(12 * var(--u)); height: calc(12 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.2; transition: transform 0.4s var(--ease-nav); }
+/* the arrow dips 4 units while the pointer is on the button, as on the reference */
+.sel-btn:hover svg, .sel.is-open .sel-btn svg { transform: translateY(calc(4 * var(--u))); }
+.sel-drop { position: absolute; left: calc(-36 * var(--u)); top: calc(24 * var(--u)); width: calc(264 * var(--u)); margin: 0; padding: calc(8 * var(--u)); list-style: none; background: var(--cream); box-shadow: 0 0 0 1px rgba(23, 35, 59, 0.1); opacity: 0; visibility: hidden; transform: translateY(calc(32 * var(--u))); transition: opacity 0.4s var(--ease-out2), transform 0.6s var(--ease-out2), visibility 0s linear 0.6s; }
+.sel.is-open .sel-drop { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s var(--ease-out2), transform 0.6s var(--ease-out2), visibility 0s; }
+.sel-drop li { height: calc(44 * var(--u)); display: flex; align-items: center; padding: 0 calc(16 * var(--u)); cursor: pointer; transition: background 0.4s var(--ease-nav), color 0.4s var(--ease-nav); }
+.sel-drop li:hover { background: rgba(23, 35, 59, 0.05); }
+.sel-drop li.is-active { background: var(--navy); color: #fff; }
+
+.ap-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(16 * var(--u)); margin-top: calc(16 * var(--u)); }
+.ap-card { position: relative; display: block; height: calc(611 * var(--u)); color: var(--navy); isolation: isolate; }
+.ap-card::before, .ap-card::after { z-index: -1; }
+/* hovering lifts the card over its neighbours and lets a soft layered shadow grow under it (the reference keeps the frame as it is) */
+.ap-card:hover { z-index: 10; }
+.ap-shadow { position: absolute; inset: 0; z-index: -2; border-radius: calc(32 * var(--u)); pointer-events: none; opacity: 0; transition: opacity 1.6s var(--ease-nav); box-shadow: 0 224px 63px 0 rgba(0, 0, 0, 0), 0 143px 57px 0 rgba(0, 0, 0, 0.01), 0 81px 48px 0 rgba(0, 0, 0, 0.04), 0 36px 36px 0 rgba(0, 0, 0, 0.07), 0 9px 20px 0 rgba(0, 0, 0, 0.08); }
+.ap-card:hover .ap-shadow { opacity: 1; }
+.ap-c { position: absolute; left: calc(32 * var(--u)); right: calc(32 * var(--u)); top: calc(48 * var(--u)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ap-t { display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+.ap-img { display: block; width: calc(376 * var(--u)); height: calc(376 * var(--u)); margin: calc(16 * var(--u)) 0; }
+.ap-img .plan { width: 100%; height: 100%; display: block; color: var(--navy); }
+.ap-img .plan text { font-family: var(--sans); font-size: 4.6px; text-anchor: middle; fill: var(--navy); letter-spacing: 0.02em; }
+.ap-img .plan text.m { font-size: 4px; opacity: 0.7; }
+.ap-img .plan text.cap { text-anchor: start; font-size: 4.4px; letter-spacing: 0.06em; }
+.ap-data { display: flex; align-items: center; gap: calc(12 * var(--u)); }
+.ap-data i { width: 2px; height: 2px; background: var(--navy); }
+.ap-info { display: flex; justify-content: center; margin-top: calc(16 * var(--u)); white-space: nowrap; }
+.ap-info .sx { transform-origin: 50% 50%; }
+.ap-info .sl { margin: 0 calc(-12 * var(--u)); }
+.ap-add { margin-top: calc(16 * var(--u)); }
+
+.ap-perk { position: relative; height: calc(611 * var(--u)); overflow: hidden; color: #fff; background: var(--purple); }
+.ap-perk-bg, .ap-perk-bg img, .ap-perk-bg i { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ap-perk-bg img { object-fit: cover; }
+.ap-perk-bg i { background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5)); }
+.ap-perk-in { position: absolute; left: calc(32 * var(--u)); right: calc(32 * var(--u)); bottom: calc(32 * var(--u)); }
+.ap-perk-in h3 { margin: 0 0 calc(12 * var(--u)); }
+.ap-perk-in p { margin: 0; }
+
+/* the trail of where you are, standing in for the scroll hint */
+.crumbs { position: fixed; left: calc(48 * var(--u)); bottom: calc(48 * var(--u)); z-index: 1200; width: calc(136 * var(--u)); display: flex; flex-direction: column-reverse; align-items: center; gap: calc(8 * var(--u)); writing-mode: vertical-rl; transform: rotate(180deg); color: var(--navy); }
+.crumbs { flex-direction: row; justify-content: flex-start; }
+.crumbs a { opacity: 0.3; transition: opacity 0.4s var(--ease-nav); }
+.crumbs a:hover { opacity: 1; }
+/* the words run sideways, so Home rolls across the line: out to the left, the copy in from the right */
+.crumbs .roll > span + span { inset: 0; transform: translateX(-100%); }
+.crumbs a:hover > .roll > span:first-child { transform: translateX(100%); }
+.crumbs a:hover > .roll > span + span { transform: none; }
+.crumbs > span:nth-of-type(1) { opacity: 0.3; }
+html[data-theme='dark'] .crumbs { color: #fff; }
+/* the reference's apartments page has neither the scroll hint nor the scroll bar */
+main.page[data-page='apartments'] ~ .s-down, body:has(main.page[data-page='apartments']) :is(.s-down, .s-bar) { display: none; }

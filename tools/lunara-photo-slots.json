@@ -1,0 +1,23 @@
+{
+  "gal-1": { "q": "tropical beach palm", "shape": "tall" },
+  "gal-2": { "q": "candlelight dinner", "shape": "tall" },
+  "gal-3": { "q": "family living room", "shape": "tall" },
+  "gal-4": { "q": "airplane window", "shape": "tall" },
+  "gal-5": { "q": "boat sunset", "shape": "tall" },
+  "gal-6": { "q": "children reading", "shape": "tall" },
+  "gal-7": { "q": "overwater villa" },
+  "home-full": { "q": "father daughter beach", "shape": "wide" },
+  "care-side": { "q": "breakfast tray", "shape": "tall" },
+  "trust-full": { "q": "yacht sunset", "shape": "wide" },
+  "free-small": { "q": "scuba diving", "shape": "tall" },
+  "free-big": { "q": "tennis", "shape": "tall" },
+  "dine-1": { "q": "plated dessert", "shape": "tall" },
+  "dine-2": { "q": "chef fire", "shape": "tall" },
+  "dine-3": { "q": "sushi", "shape": "tall" },
+  "dine-4": { "q": "family restaurant", "shape": "tall" },
+  "news-1": { "q": "chef portrait", "shape": "wide" },
+  "news-2": { "q": "kitchen chef", "shape": "wide" },
+  "news-3": { "q": "champagne glasses", "shape": "wide" },
+  "news-4": { "q": "party lights", "shape": "wide" },
+  "cta-full": { "q": "white sand beach", "shape": "wide" }
+}

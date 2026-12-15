@@ -1,0 +1,12 @@
+[
+  { "name": "loc wrapper top", "sel": ".wellness-slideshow .location-wrapper|.wellness-slideshow .location-wrapper", "prop": "top", "rel": ".wellness-slideshow .explore .text|.wellness-slideshow .explore .text" },
+  { "name": "loc wrapper h", "sel": ".wellness-slideshow .location-wrapper|.wellness-slideshow .location-wrapper", "prop": "height" },
+  { "name": "loc font", "sel": ".wellness-slideshow .location|.wellness-slideshow .location", "prop": "fontSize" },
+  { "name": "loc lh", "sel": ".wellness-slideshow .location|.wellness-slideshow .location", "prop": "lineHeight" },
+  { "name": "loc top in wrapper", "sel": ".wellness-slideshow .location|.wellness-slideshow .location", "prop": "top", "rel": ".wellness-slideshow .location-wrapper|.wellness-slideshow .location-wrapper" },
+  { "name": "explore text top", "sel": ".wellness-slideshow .explore .text|.wellness-slideshow .explore .text", "prop": "text-top" },
+  { "name": "explore font", "sel": ".wellness-slideshow .explore .text|.wellness-slideshow .explore .text", "prop": "fontSize" },
+  { "name": "border top", "sel": ".wellness-slideshow .border|.wellness-slideshow .border", "prop": "top" },
+  { "name": "icon top", "sel": ".wellness-slideshow .explore .icon svg|.wellness-slideshow .explore .icon svg", "prop": "top", "rel": ".wellness-slideshow .explore .text|.wellness-slideshow .explore .text" },
+  { "name": "icon h", "sel": ".wellness-slideshow .explore .icon svg|.wellness-slideshow .explore .icon svg", "prop": "height" }
+]

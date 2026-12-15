@@ -24,6 +24,7 @@ for (const [slot, { from, i, max }] of Object.entries(picks)) {
   if (!ALLOWED.has(c.license)) { console.log(`${slot}: licence ${c.license} not allowed, skipped`); continue; }
   const raw = path.join(dlDir, `${slot}.bin`);
   if (!fs.existsSync(raw)) {
+    // rawpixel's larger renditions carry a watermark; only the 1024px preview is used
     const res = await fetch(c.url, { headers: { 'User-Agent': 'luxury-clones-study/1.0' } });
     if (!res.ok) { console.log(`${slot}: download ${res.status}, skipped`); continue; }
     const type = res.headers.get('content-type') || '';
@@ -43,14 +44,14 @@ for (const [slot, { from, i, max }] of Object.entries(picks)) {
   }, [dataUrl, max]);
   const file = path.join(outDir, `${slot}.jpg`);
   fs.writeFileSync(file, Buffer.from(jpeg[0], 'base64'));
-  console.log(`${slot}: ${jpeg[1]}x${jpeg[2]} ${(fs.statSync(file).size / 1024).toFixed(0)} KB  <- ${c.source} "${c.title}"`);
-  credits.push(`| ${slot}.jpg | ${c.title.replace(/\|/g, '/')} | ${c.creator || 'unknown'} | ${c.source} | ${c.license.toUpperCase()} | ${c.landing} |`);
+  console.log(`${slot}: ${jpeg[1]}x${jpeg[2]} ${(fs.statSync(file).size / 1024).toFixed(0)} KB  <- ${c.source} "${c.title || 'untitled'}"`);
+  credits.push(`| ${slot}.jpg | ${(c.title || 'untitled').replace(/\|/g, '/')} | ${c.creator || 'unknown'} | ${c.source} | ${c.license.toUpperCase()} | ${c.landing} |`);
 }
 await b.close();
 fs.writeFileSync(path.join(outDir, 'CREDITS.md'), [
   '# Photo credits',
   '',
-  'All photos are CC0 or public domain (Openverse search, providers StockSnap and WordPress Photo Directory),',
+  'All photos are CC0 or public domain (found through the Openverse search; the provider of each is listed below),',
   'scaled down for this design study. No attribution is required by the licences; it is given here anyway.',
   '',
   '| File | Title | Author | Provider | Licence | Source page |',
