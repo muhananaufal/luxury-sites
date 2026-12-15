@@ -32,6 +32,7 @@ const PERK_AT = [5, 9, 17];
 
 const pad = (v) => String(v).padStart(3, '0');
 const cardHTML = (h) => `<a class="ap-card" href="#visit" data-no="${h.no}">
+  <span class="ap-shadow" aria-hidden="true"></span>
   <span class="ap-c">
     <span class="ap-t">
       <span class="t-l2 ap-type">${h.type}</span>
@@ -50,8 +51,10 @@ const perkHTML = ([t, d, img, alt]) => `<div class="ap-perk">
 
 const SORTS = [['Number', (a, b) => a.no - b.no], ['Area: small first', (a, b) => a.area - b.area], ['Area: large first', (a, b) => b.area - a.area]];
 const chevron = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg>';
+// the chosen value rolls like the reference's nav labels when the pointer is on it
+const valHTML = (t) => `<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
 const selectHTML = (key, label, options) => `<div class="sel" data-key="${key}">
-  <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="t-l2 reg">${label}</span><span class="t-l2 sel-val">${options[0]}</span>${chevron}</button>
+  <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="t-l2 reg">${label}</span><span class="t-l2 sel-val">${valHTML(options[0])}</span>${chevron}</button>
   <ul class="sel-drop" role="listbox">${options.map((o, i) => `<li class="t-l1${i === 0 ? ' is-active' : ''}" role="option" data-i="${i}" aria-selected="${i === 0}">${o}</li>`).join('')}</ul>
 </div>`;
 
@@ -65,7 +68,7 @@ export const initApartments = (main) => {
     selectHTML('type', 'Typology', ['All', ...TYPES]),
     selectHTML('beds', 'Bedrooms', ['All', '2', '3']),
     selectHTML('sort', 'Sort by', SORTS.map(([n]) => n)),
-  ].map((s) => `<div class="ap-f-item">${s}</div>`).join('') + '<button class="ap-reset t-l2" type="button">Reset</button>';
+  ].map((s) => `<div class="ap-f-item">${s}</div>`).join('') + '<button class="ap-reset t-l2 is-disabled" type="button" disabled><span class="roll"><span>Reset</span><span aria-hidden="true">Reset</span></span></button>';
 
   const render = () => {
     const homes = HOMES
@@ -78,6 +81,11 @@ export const initApartments = (main) => {
     if (count) count.textContent = String(homes.length);
   };
   const swap = () => {
+    // reset only wakes up once something is chosen, as on the reference
+    const reset = bar.querySelector('.ap-reset');
+    const any = Boolean(state.type || state.beds || state.sort);
+    reset.classList.toggle('is-disabled', !any);
+    reset.disabled = !any;
     // the list fades down and comes back with the new order
     const clock = performance.now();
     tween({ clock, at: 0, dur: 250, ease: EASE.in2, update: (p) => { list.style.opacity = String(1 - p); list.style.transform = `translateY(${16 * p}px)`; } })
@@ -101,13 +109,13 @@ export const initApartments = (main) => {
     s.querySelectorAll('li').forEach((li) => li.addEventListener('click', () => {
       const i = Number(li.dataset.i);
       s.querySelectorAll('li').forEach((o) => { o.classList.toggle('is-active', o === li); o.setAttribute('aria-selected', String(o === li)); });
-      s.querySelector('.sel-val').textContent = li.textContent;
+      s.querySelector('.sel-val').innerHTML = valHTML(li.textContent);
       close();
       if (state[s.dataset.key] !== i) { state[s.dataset.key] = i; swap(); }
     }));
   });
   bar.querySelector('.ap-reset').addEventListener('click', () => {
-    sels.forEach((s) => { const first = s.querySelector('li'); s.querySelectorAll('li').forEach((o) => { o.classList.toggle('is-active', o === first); o.setAttribute('aria-selected', String(o === first)); }); s.querySelector('.sel-val').textContent = first.textContent; });
+    sels.forEach((s) => { const first = s.querySelector('li'); s.querySelectorAll('li').forEach((o) => { o.classList.toggle('is-active', o === first); o.setAttribute('aria-selected', String(o === first)); }); s.querySelector('.sel-val').innerHTML = valHTML(first.textContent); });
     close();
     if (state.type || state.beds || state.sort) { state.type = 0; state.beds = 0; state.sort = 0; swap(); }
   });

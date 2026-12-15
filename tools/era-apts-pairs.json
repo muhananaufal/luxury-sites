@@ -1,0 +1,5 @@
+[
+  { "name": "crumb home", "orig": ".header-cramps a.nav-item >> nth=0", "clone": ".crumbs a" },
+  { "name": "filter typology", "orig": "div.filter_select_btn >> nth=0", "clone": "button.sel-btn >> nth=0" },
+  { "name": "card", "orig": "a.apart-card >> nth=0", "clone": "a.ap-card >> nth=0" }
+]
