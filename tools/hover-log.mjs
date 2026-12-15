@@ -149,7 +149,7 @@ const openBrowser = () => chromium.launch({ channel: 'msedge' });
 const prepare = async (browser, url, pre, keepCookie = false) => {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(url, { waitUntil: process.env.GOTO || 'load', timeout: 90000 });
-  await page.waitForTimeout(6500); // past the intro on both sites
+  await page.waitForTimeout(Number(process.env.PREWAIT || 6500)); // past the intro on both sites
   await page.evaluate(PAGE_HELPERS);
   // the cookie note sits over the page corner on both; close it so it never catches the mouse
   if (!keepCookie) await page.evaluate(() => { for (const b of document.querySelectorAll('button, a, [role=button], span')) if (/^(okay|ok|accept)$/i.test((b.textContent || '').trim()) && b.closest('[class*=cookie]') && !b.children.length) { b.click(); break; } });
