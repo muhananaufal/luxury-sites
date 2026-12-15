@@ -74,6 +74,8 @@ const foot = document.getElementById('foot');
 const footIn = document.getElementById('foot-in');
 const footReveal = () => {
   if (!foot) return;
+  // phones show the footer as it is
+  if (isPhone()) { footIn.style.transform = ''; footIn.style.opacity = ''; return; }
   const r = foot.getBoundingClientRect();
   // measured: from the footer's top entering (p = 0) to the page end (p = 1) it rises from -270 px,
   // and its opacity runs 0 -> 1 between p = 0.138 and p = 1
@@ -84,6 +86,19 @@ const footReveal = () => {
 lenis.on('scroll', footReveal);
 addEventListener('resize', footReveal);
 footReveal();
+
+/* ---------- phone menu ---------- */
+const menuBtn = document.getElementById('menu-btn');
+const setMenu = (open) => {
+  document.documentElement.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  if (open) lenis.stop(); else lenis.start();
+};
+menuBtn.addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
+document.getElementById('menu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('resize', () => { if (!isPhone()) setMenu(false); });
 
 /* ---------- small bits ---------- */
 // booking and membership are part of the study only: nothing is sent anywhere

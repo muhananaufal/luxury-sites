@@ -16,7 +16,11 @@ export const header = () => `
     </div>
     <a class="btn light" href="#book" data-book><span class="roll" data-roll>Book Now</span>${arrow}</a>
   </nav>
-</header>`;
+  <button class="bar-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="bar-menu-in"><span>Menu</span><span>Close</span></span></button>
+</header>
+<div class="menu" id="menu"><nav aria-label="Menu">
+  ${[...nav, ['Book Now', '#book']].map(([t, h], i) => `<a href="${h}" style="--i:${i}"${h === '#book' ? ' data-book' : ''}><span>${t}</span></a>`).join('')}
+</nav></div>`;
 
 const title = (n, t) => `<div class="badge"><span class="badge-n">${n}</span><span class="badge-t">${t}</span></div>`;
 const flink = (t, h = '#') => `<a class="foot-link" href="${h}"><span class="roll" data-roll>${t}</span></a>`;

@@ -1,1 +1,105 @@
-/* Sala Nero: phone layout (below 810px), written from the reference at 390 x 844 and 375 x 667. */
+/* Sala Nero: phone layout (below 810px), written from the reference at 390 x 844 and 375 x 667.
+   Type and spacing are fixed pixels here; only the footer wordmark and the photos follow the width. */
+
+/* the phone menu only exists below 810px */
+.bar-menu, .menu { display: none; }
+
+@media (max-width: 809.98px) {
+  :root { --pad: 12px; }
+
+  /* ---------- type ---------- */
+  .t28 { font-size: 24px; }
+  .t18 { font-size: 15px; }
+  .t72 { font-size: 36px; }
+  .t100 { font-size: 44px; letter-spacing: -0.8px; }
+  .t135 { font-size: 56px; }
+  .btn { height: 32px; font-size: 15px; line-height: 18px; }
+
+  /* ---------- header ---------- */
+  .bar { height: 54px; }
+  .bar-logo { margin-top: 16px; width: 160px; height: 20px; }
+  .bar-nav { display: none; }
+  .bar-menu { display: block; margin-top: 12px; height: 30px; padding: 7px 12px 8px; border: 0; border-radius: 2px; background: rgba(255, 240, 202, 0.07); color: var(--cream); font: inherit; font-size: 15px; line-height: 15px; transition: color 0.65s var(--ease-out), background-color 0.65s var(--ease-out); }
+  html.cream .bar-menu { background: var(--tint); color: var(--dark); }
+  .bar-menu-in { display: block; height: 15px; overflow: clip; }
+  .bar-menu-in span { display: block; transition: transform 0.725s var(--ease-menu); }
+  html.menu-open .bar-menu-in span { transform: translateY(-100%); }
+
+  /* ---------- menu: the page fades away and four links rise one after another (measured) ---------- */
+  .menu { display: flex; align-items: center; position: fixed; inset: 0; z-index: 40; padding: 0 12px; color: var(--cream); opacity: 0; visibility: hidden; transition: opacity 0.725s var(--ease-menu), visibility 0s 0.725s; }
+  html.cream .menu { color: var(--dark); }
+  html.menu-open .menu { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .menu nav { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .menu a { font-size: 32px; line-height: 38.4px; overflow: clip; }
+  .menu a > span { display: block; transform: translateY(100%); transition: transform 0.725s var(--ease-menu); }
+  html.menu-open .menu a > span { transform: none; transition-delay: calc(var(--i) * 0.1s); }
+  .page { transition: opacity 0.6s var(--ease-menu); }
+  html.menu-open .page { opacity: 0; pointer-events: none; }
+
+  /* ---------- small labels ---------- */
+  .badge, .badge-n, .badge-t, .info span, .pill, .card-row { height: 28px; }
+  .badge-n, .badge-t, .info span, .pill { font-size: 13px; line-height: 13px; }
+  .badge-n { min-width: 28px; }
+  .ind { min-width: 28px; font-size: 13px; line-height: 13px; }
+
+  /* ---------- home ---------- */
+  .hero-word { font-size: 54px; line-height: 0.9; }
+  .hero-word.w2 { bottom: 10px; }
+  /* our hero photo is bright where the tagline sits: a soft shade keeps it readable (not in the reference) */
+  .hero-clip::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgba(14, 18, 1, 0.6), rgba(14, 18, 1, 0.5) 45%, transparent); }
+  .hero-tag { bottom: 89px; width: 320px; gap: 12px; }
+  .big-text { padding: 96px 0; font-size: 44px; line-height: 1; letter-spacing: -1.1px; }
+  .big-text.cream { padding-bottom: 48px; }
+  .pimg { height: 300px; }
+  .sec-head { padding-top: 96px; }
+  .suites { padding: 12px 12px 96px; }
+  .suite-list { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .card .card-img, .card.h .card-img { aspect-ratio: 1; }
+  .card-title { gap: 5px; font-size: 22px; align-self: flex-start; margin-top: 3px; }
+
+  .host { gap: 24px; padding: 96px 12px 48px; }
+  .host.loc { padding: 48px 12px 40px; }
+  .host-row { flex-direction: column-reverse; gap: 32px; }
+  .host-text { flex: none; gap: 32px; }
+  .host-text .t28, .loc .host-text .t28 { max-width: none; }
+  .host-img { flex: none; width: 100%; }
+
+  .tunnel { height: 450vh; }
+  .tunnel-title { padding: 0 12px; }
+  .tunnel-title h2 { max-width: 230px; }
+
+  .phil { padding: 12px 0 48px; }
+  .phil-row { flex-direction: column; }
+  .box { width: 100%; gap: 52px; padding: 20px; }
+  .box-top, .box-icon { height: 80px; }
+  .box-icon { width: 80px; }
+
+  .notes { padding: 62px 12px 48px; gap: 38px; }
+  .notes-head .mq-track { height: 36px; gap: 24px; align-items: flex-start; }
+  .nh-item { gap: 8px; }
+  .nh-item .ind { margin-top: 0; min-width: 20px; height: 20px; padding: 0; font-size: 11px; line-height: 8px; }
+  .note { width: 300px; min-height: 0; padding: 20px; }
+  .score { font-size: 13px; }
+  .note p.q { font-size: 18px; letter-spacing: -0.15px; }
+  .note-who { font-size: 15px; }
+  .stats { padding-top: 0; margin-top: -6px; gap: 7.5px; }
+  .stat { flex: 1; gap: 6px; padding: 24px 0; }
+  .stat-v { font-size: 28px; gap: 4px; }
+  .stat-v svg { width: 14px; height: 13px; }
+  .stat-l { font-size: 15px; }
+
+  /* ---------- footer: two columns, contact below, no reveal ---------- */
+  .foot { height: 704px; background: var(--terra); }
+  .foot-in { gap: 48px; padding: 72px 12px 12px; }
+  .foot-cols { flex-direction: column; gap: 32px; }
+  .foot-cols > div { flex: none; }
+  .foot-col { gap: 16px; }
+  .foot-col.right { align-items: flex-start; }
+  .foot-links { gap: 8px; }
+  .foot-link { font-size: 24px; }
+  .foot-logo { height: 150px; flex: none; }
+  .foot-logo svg { width: 1203px; height: 150px; }
+  .foot-legal { flex-direction: column; align-items: stretch; }
+  .foot-legal nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .foot-note { font-size: 13px; }
+}
