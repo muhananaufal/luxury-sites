@@ -458,7 +458,8 @@ export const initHome = (main, lenis) => {
   addEventListener('resize', onResize);
   document.fonts.ready.then(() => { measure(); run(); });
 
-  // soft snap: when the scroll comes to rest near the slider, it settles onto it. "At rest" is counted from the moment
+  // soft snap: when the scroll comes to rest within half a screen of a slider, it settles onto it (measured on the
+  // reference at 900 and 700 px tall: 450 / 345 px snap, 468 / 360 px stay). "At rest" is counted from the moment
   // the page is within half a pixel of where it is going: Lenis keeps easing the last fraction of a pixel for about
   // 0.4s more, and the reference starts its snap 0.3s after the visible scroll stops. The glide was timed on the
   // reference: 1.17s on cubic-bezier(0.28, 0.08, 0.24, 0.96).
@@ -473,7 +474,7 @@ export const initHome = (main, lenis) => {
     const y = lenis.scroll, vh = innerHeight;
     for (const s of snaps) {
       const t = docTop(s);
-      if (Math.abs(t - y) > 2 && Math.abs(t - y) < 0.6 * vh) {
+      if (Math.abs(t - y) > 2 && Math.abs(t - y) <= 0.5 * vh) {
         snapping = true;
         setTimeout(() => { snapping = false; restAt = null; }, 1250);
         lenis.scrollTo(t, { duration: 1.17, easing: SNAP_EASE });
