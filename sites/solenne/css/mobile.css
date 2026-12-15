@@ -63,7 +63,8 @@
   .hero-script { left: 50%; top: calc(352 * var(--u)); font-size: calc(72 * var(--u)); }
   .hero-sub { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(408 * var(--u)); }
   .hero-tabs { display: none; }
-  .hero-b { top: calc(669 * var(--u)); }
+  /* the button keeps 55.5 units above the bottom of the screen at any height (reference at 390x844, 390x700, 768x1024, 768x900) */
+  .hero-b { top: auto; bottom: calc(55.5 * var(--u)); }
   .hero-spacer { height: 100vh; }
   .btn-circle { width: calc(176 * var(--u)); height: calc(176 * var(--u)); }
   .btn-circle-label { width: calc(112 * var(--u)); }
