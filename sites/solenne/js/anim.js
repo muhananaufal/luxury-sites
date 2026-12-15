@@ -125,3 +125,49 @@ export const charsOut = (el, { at = 0, stagger = 25, dur = 330, ease = EASE.in3,
     c.style.opacity = String(1 - p);
   } })));
 };
+
+/* ---------- hover letters ---------- */
+// wraps every letter of el in its own span (spaces stay text, so a label still breaks only between words)
+export const wrapLetters = (el, cls) => {
+  const out = [];
+  const walk = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === 1) { walk(child); continue; }
+      if (child.nodeType !== 3) continue;
+      const frag = document.createDocumentFragment();
+      let word = null;
+      for (const ch of child.textContent) {
+        if (/\s/.test(ch)) { word = null; frag.append(document.createTextNode(ch)); continue; }
+        if (!word) { word = document.createElement('span'); word.className = `${cls}-w`; frag.append(word); }
+        const s = document.createElement('span');
+        s.className = cls;
+        s.textContent = ch;
+        word.append(s);
+        out.push(s);
+      }
+      child.replaceWith(frag);
+    }
+  };
+  walk(el);
+  return out;
+};
+// Buttons and footer lines roll letter by letter, as the reference does: every line starts together, and its
+// letters follow one another so that the longest line takes 0.2 s from first letter to last.
+const ROLL_SPREAD = 200;
+export const rollLetters = (scope) => scope.querySelectorAll('.btn-pill .roll, .btn-circle-label .roll, .roll[data-letters]').forEach((r) => {
+  if (r.classList.contains('by-letter')) return;
+  const [a, b] = r.children;
+  const la = wrapLetters(a, 'rl'), lb = wrapLetters(b, 'rl');
+  r.classList.add('by-letter');
+  // lines are only known once laid out, so the delays are worked out again whenever the pointer arrives
+  const lay = () => {
+    const lines = new Map();
+    la.forEach((c) => { const k = c.offsetTop; if (!lines.has(k)) lines.set(k, []); lines.get(k).push(c); });
+    const longest = Math.max(1, ...[...lines.values()].map((l) => l.length));
+    const each = longest > 1 ? ROLL_SPREAD / (longest - 1) : 0;
+    let n = 0;
+    for (const line of lines.values()) line.forEach((c, i) => { const d = `${(i * each).toFixed(1)}ms`; c.style.setProperty('--d', d); lb[n++].style.setProperty('--d', d); });
+  };
+  lay();
+  (r.closest('a, button') || r).addEventListener('pointerenter', lay);
+});

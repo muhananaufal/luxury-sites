@@ -1,6 +1,6 @@
 // Markup shared by both pages: header, scroll bar, preloader, and the drawn bougainvillea.
 // Every drawing here is our own: the rosette mark, the ring of letters and the flowering branch.
-import { tween, split, EASE, riseY, frameNow } from './anim.js';
+import { tween, split, EASE, riseY, frameNow, wrapLetters } from './anim.js';
 
 const petals = (cx, cy, r, ry) => [0, 45, 90, 135, 180, 225, 270, 315]
   .map((a) => `<ellipse cx="${cx}" cy="${cy - r}" rx="${ry * 0.49}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`).join('');
@@ -22,7 +22,7 @@ export const chromeHTML = () => `
     ${ringSVG()}
   </a>
   <nav class="h-nav" aria-label="Main">
-    <a class="big t-serif t-h6" href="./apartments.html"><span class="line"><span class="sx">Choose</span></span><span class="line"><span class="sx">a residence</span></span></a>
+    <a class="big t-serif t-h6" href="./apartments.html" aria-label="Choose a residence"><span class="flip"><span class="line"><span class="sx">Choose</span></span><span class="line"><span class="sx">a residence</span></span></span><span class="flip is-2" aria-hidden="true"><span class="line"><span class="sx">Choose</span></span><span class="line"><span class="sx">a residence</span></span></span></a>
     <span class="gap"></span>
     <a class="small t-l2" href="#visit">${roll('Book a visit')}</a>
     <span class="gap4"></span>
@@ -199,3 +199,9 @@ export const setupMenu = (lenis) => {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
   addEventListener('resize', () => { if (open && innerWidth > 991) set(false); });
 };
+
+// The header's big link turns its letters away edge-on one after another, 25 ms apart, and a second copy turns
+// in behind them 0.2 s later (the timing lives in site.css; each letter only needs its place in the label, --i).
+export const setupFlip = () => document.querySelectorAll('.h-nav .big .flip').forEach((copy) => {
+  wrapLetters(copy, 'fl').forEach((c, i) => c.style.setProperty('--i', String(i)));
+});

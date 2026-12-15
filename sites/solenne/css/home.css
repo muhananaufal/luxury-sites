@@ -20,7 +20,7 @@
 .hero-sub .right .sx { transform-origin: 100% 50%; }
 .hero-sub .right { position: absolute; right: 0; top: 0; }
 .hero-tabs { position: absolute; left: 50%; top: calc(14 * var(--u)); transform: translateX(-50%); display: flex; align-items: center; gap: calc(16 * var(--u)); }
-.hero-tabs .tab { opacity: 0.3; transition: opacity 0.4s var(--ease-out2); }
+.hero-tabs .tab { opacity: 0.3; transition: opacity 0.8s var(--ease-nav); }
 .hero-tabs .tab.is-active, .hero-tabs .tab:hover { opacity: 1; }
 .hero-tabs .divider { width: calc(64 * var(--u)); height: 1px; background: currentColor; }
 
@@ -46,7 +46,7 @@
 .btn-circle-bg circle { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .btn-circle-bg .base { stroke: rgba(255, 255, 255, 0.2); }
 html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { stroke: rgba(23, 35, 59, 0.2); }
-.btn-circle-bg .arc { stroke: currentColor; stroke-dasharray: 27.12 650.31; transform-origin: 104px 104px; transition: stroke-dasharray 0.8s var(--ease-out2); }
+.btn-circle-bg .arc { stroke: currentColor; stroke-dasharray: 27.12 650.31; transform-origin: 104px 104px; transition: stroke-dasharray 0.8s var(--ease-wipe); }
 .btn-circle-bg .arc.a { transform: rotate(210deg); }
 .btn-circle-bg .arc.b { transform: rotate(30deg); }
 .btn-circle:hover .btn-circle-bg .arc { stroke-dasharray: 325.16 650.31; }
@@ -81,7 +81,7 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .pag button { display: flex; align-items: center; gap: calc(16 * var(--u)); height: 100%; width: calc(64 * var(--u)); }
 .pag-prev { padding-left: calc(8 * var(--u)); }
 .pag-next { padding-right: calc(8 * var(--u)); justify-content: flex-end; }
-.pag svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.4s var(--ease-out2); }
+.pag svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.8s var(--ease-nav); }
 .pag .n { width: calc(24 * var(--u)); text-align: center; }
 .pag-prev svg { transform: translateX(calc(4 * var(--u))); }
 .pag-next svg { transform: translateX(calc(-4 * var(--u))); }
@@ -322,8 +322,11 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .foot-addr .reg { margin-bottom: calc(4 * var(--u)); }
 .foot-b { position: absolute; left: calc(352 * var(--u)); right: calc(352 * var(--u)); bottom: calc(48 * var(--u)); display: flex; justify-content: space-between; align-items: flex-end; text-align: left; }
 .foot-legal { margin-top: calc(12 * var(--u)) !important; }
-.foot-legal a:hover { text-decoration: underline; }
+.foot-legal a, .foot-legal .roll { display: inline-block; vertical-align: top; }
 .foot-credit { text-align: right; }
 .foot-top { position: absolute; left: calc(48 * var(--u)); bottom: calc(48 * var(--u)); width: calc(136 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); color: #fff; }
 .foot-top .word { writing-mode: vertical-rl; transform: rotate(180deg); }
 .foot-top svg { width: calc(12 * var(--u)); height: calc(48 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1; }
+/* the tab already showing keeps its label still under the pointer */
+.hero-tabs .tab.is-active:hover > .roll > span:first-child { transform: none; opacity: 1; }
+.hero-tabs .tab.is-active:hover > .roll > span + span { transform: translateY(100%); opacity: 0; }

@@ -16,6 +16,9 @@
   --ease-rise: cubic-bezier(0.22, 0.22, 0.14, 1.04);
   --ease-in2: cubic-bezier(0.55, 0.085, 0.68, 0.53);
   --ease-out2: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* the reference's nav items and arrows, and its button fills */
+  --ease-nav: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,21 +94,42 @@ html[data-theme='light'] .site-header { color: var(--navy); }
 .h-nav .big { display: block; position: relative; }
 .h-nav .big .line { display: block; white-space: nowrap; }
 .h-nav .big .sx { position: relative; transform-origin: 100% 50%; padding-bottom: calc(0.66 * var(--u)); }
-/* each line carries a hairline rule; it draws away to the right on hover or click and returns from the left */
+/* each line carries a hairline rule; it draws away to the right on hover or click and returns from the left,
+   the second line 0.1 s behind going and 0.08 s behind coming back */
 .h-nav .big .sx::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(0.66 * var(--u)); min-height: 0.5px;
-  background: currentColor; transform-origin: 100% 50%; transition: transform 0.6s var(--ease-out2);
+  background: currentColor; transform-origin: 0 50%; transition: transform 0.8s var(--ease-nav);
 }
-.h-nav .big:hover .sx::after, .h-nav .big.is-leaving .sx::after { transform: scaleX(0); }
+.h-nav .big .line + .line .sx::after { transition-delay: 80ms; }
+.h-nav .big:is(:hover, .is-leaving) .sx::after { transform: scaleX(0); transform-origin: 100% 50%; }
+.h-nav .big:is(:hover, .is-leaving) .line + .line .sx::after { transition-delay: 100ms; }
+/* the letters turn away edge-on, 25 ms apart, while a copy turns in 0.2 s behind them; leaving plays it backwards.
+   The words are drawn at 0.64 width, so a sideways step of 17.5 units shows as the reference's 11.2 */
+.h-nav .big .flip { display: block; }
+.h-nav .big .flip.is-2 { position: absolute; inset: 0; }
+.h-nav .big .is-2 .sx::after { content: none; }
+.fl-w { display: inline-block; white-space: nowrap; }
+.fl { display: inline-block; transition: transform 0.8s var(--ease-nav), opacity 0.8s var(--ease-nav); transition-delay: calc(200ms + var(--i) * 25ms); }
+.h-nav .big:is(:hover, .is-leaving) .flip:first-child .fl { transform: translate(calc(17.5 * var(--u)), calc(-7 * var(--u))) rotateY(-90deg); opacity: 0; transition-delay: calc(var(--i) * 25ms); }
+.h-nav .big .is-2 .fl { transform: translate(calc(-17.5 * var(--u)), calc(7 * var(--u))) rotateY(90deg); opacity: 0; transition-delay: calc(var(--i) * 25ms); }
+.h-nav .big:is(:hover, .is-leaving) .is-2 .fl { transform: none; opacity: 1; transition-delay: calc(200ms + var(--i) * 25ms); }
 .h-nav .gap { height: calc(24 * var(--u)); }
 .h-nav .gap4 { height: calc(4 * var(--u)); }
 
-/* text that rolls up to a copy of itself on hover */
+/* text that rolls up to a copy of itself on hover; header links and tabs roll as one block over 0.8 s */
 .roll { display: block; position: relative; overflow: hidden; }
-.roll > span { display: block; transition: transform 0.5s var(--ease-out2), opacity 0.5s var(--ease-out2); }
+.roll > span { display: block; transition: transform 0.8s var(--ease-nav), opacity 0.8s var(--ease-nav); }
 .roll > span + span { position: absolute; left: 0; right: 0; top: 0; transform: translateY(100%); opacity: 0; }
-a:hover > .roll > span:first-child, .roll:hover > span:first-child { transform: translateY(-100%); opacity: 0; }
-a:hover > .roll > span + span, .roll:hover > span + span { transform: translateY(0); opacity: 1; }
+:is(a, button):hover > .roll > span:first-child, .roll:hover > span:first-child { transform: translateY(-100%); opacity: 0; }
+:is(a, button):hover > .roll > span + span, .roll:hover > span + span { transform: translateY(0); opacity: 1; }
+/* buttons and footer lines roll letter by letter instead (rollLetters sets each letter's delay, --d) */
+.roll.by-letter { overflow: visible; }
+.roll.by-letter > span, :is(a, button):hover > .roll.by-letter > span, .roll.by-letter:hover > span { transform: none; opacity: 1; transition: none; }
+.rl-w { display: inline-block; white-space: nowrap; }
+.rl { display: inline-block; transition: transform 0.78s var(--ease-out2) var(--d, 0s), opacity 0.78s var(--ease-out2) var(--d, 0s); }
+.roll.by-letter > span + span .rl { transform: translateY(100%); opacity: 0; }
+:is(a, button):hover > .roll.by-letter > span:first-child .rl, .roll.by-letter:hover > span:first-child .rl { transform: translateY(-100%); opacity: 0; }
+:is(a, button):hover > .roll.by-letter > span + span .rl, .roll.by-letter:hover > span + span .rl { transform: none; opacity: 1; }
 
 /* scroll bar on the left and the turned "scroll" cue */
 .s-bar {
@@ -235,6 +259,8 @@ html:not(.is-loading) .preloader { display: none; }
 
 /* pill button: the outline fills from below on hover and the label rolls */
 .btn-pill { position: relative; display: inline-flex; align-items: center; height: calc(40 * var(--u)); padding: 0 calc(24 * var(--u)); border: 1px solid currentColor; border-radius: 999px; overflow: hidden; isolation: isolate; }
-.btn-pill::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: translateY(101%); border-radius: 999px; transition: transform 0.5s var(--ease-out2); }
-.btn-pill:hover::before { transform: none; }
-.btn-pill:hover { color: #fff; transition: color 0.3s var(--ease-out2); }
+/* the fill rises as an oval inside the outline and squares off as it settles; the outline itself keeps its colour */
+.btn-pill::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--navy); transform: translateY(100%); border-radius: 100%; transition: transform 0.8s var(--ease-wipe), border-radius 0.8s var(--ease-wipe); }
+.btn-pill:hover::before { transform: none; border-radius: 0; }
+.btn-pill .roll { transition: color 0.8s var(--ease-wipe); }
+.btn-pill:hover .roll { color: var(--cream); }

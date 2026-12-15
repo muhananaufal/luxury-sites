@@ -1,8 +1,8 @@
 // Solenne Residence: preloader with the arch reveal, fixed header, split-letter titles and the page swap.
 // Timings were measured on the reference page (ms after DOMContentLoaded) and are replayed from our own start.
 import Lenis from 'lenis';
-import { chromeHTML, preloaderHTML, flowerHTML, setupMenu } from './chrome.js';
-import { EASE, tween, wait, u, riseY, split, linesOf, hideChars, charsIn } from './anim.js';
+import { chromeHTML, preloaderHTML, flowerHTML, setupMenu, setupFlip } from './chrome.js';
+import { EASE, tween, wait, u, riseY, split, linesOf, hideChars, charsIn, rollLetters } from './anim.js';
 import { setupReveals } from './motion.js';
 import { initHome, initClose } from './home.js';
 import { initApartments } from './apartments.js';
@@ -28,6 +28,8 @@ const fillFlowers = (scope) => scope.querySelectorAll('[data-flower]').forEach((
 const lenis = new Lenis({ autoRaf: true });
 setupModal(lenis);
 setupMenu(lenis);
+setupFlip();
+rollLetters(document);
 const fill = document.querySelector('.s-bar .fill');
 const thumb = document.querySelector('.s-bar .thumb');
 const paintBar = () => {
@@ -59,6 +61,7 @@ let cleanups = [];
 const teardown = () => { cleanups.forEach((f) => f()); cleanups = []; };
 const initPage = (main) => {
   fillFlowers(main);
+  rollLetters(main);
   cleanups.push(initApartments(main), initHome(main, lenis), initClose(main, lenis), setupReveals(main));
   const hero = main.querySelector('.hero');
   if (hero) {
