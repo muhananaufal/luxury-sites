@@ -135,9 +135,13 @@ export const update = () => {
   });
 
   radii.forEach((el) => {
-    if (isPhone()) { el.style.borderRadius = ''; return; } // photos stay square on phones
+    // phones: only the suite gallery rounds, from 0.2 of the short side to 0 while the photo comes in;
+    // wider screens: from 0.4 of the short side to 0 over the lower half of the screen
+    if (isPhone() && el.dataset.radius !== 'all') { el.style.borderRadius = ''; return; }
     const r = el.getBoundingClientRect();
-    el.style.borderRadius = `${(266.5 * f * clamp01((r.top - H / 2) / (H / 2))).toFixed(2)}px`;
+    const short = Math.min(r.width, r.height);
+    const radius = isPhone() ? 0.2 * short * clamp01((r.bottom - H) / r.height) : 0.4 * short * clamp01((r.top - H / 2) / (H / 2));
+    el.style.borderRadius = `${radius.toFixed(2)}px`;
   });
 
   if (tunnel) {

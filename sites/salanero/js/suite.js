@@ -17,7 +17,7 @@ const gallery = [
 document.getElementById('sd-gallery').innerHTML = gallery.map(([shape, side, img, cap, alt], i) => `
   <figure class="g-item ${shape} ${side}">
     <div class="g-fig">
-      <div class="g-img" data-drift data-radius><div class="par"><img src="${photo(img)}" alt="${alt}"${i ? ' loading="lazy"' : ''}></div></div>
+      <div class="g-img" data-drift data-radius="all"><div class="par"><img src="${photo(img)}" alt="${alt}"${i ? ' loading="lazy"' : ''}></div></div>
       <figcaption class="g-cap"><b>${cap}</b><i>${i + 1} <span>/ ${gallery.length}</span></i></figcaption>
     </div>
   </figure>`).join('');
@@ -40,11 +40,19 @@ const features = [
   [ic('<path d="M1.5 5.5a8 8 0 0111 0M3.5 7.8a5 5 0 017 0M5.5 10a2 2 0 013 0"/><circle cx="7" cy="12" r=".5"/>'), 'Wi-Fi', 'Free'],
   [ic('<circle cx="4" cy="4.5" r="1.2"/><circle cx="10" cy="4.5" r="1.2"/><circle cx="2" cy="8" r="1.1"/><circle cx="12" cy="8" r="1.1"/><path d="M7 7.5c1.8 0 3.2 2 3.2 3.4 0 1-.8 1.6-1.8 1.6H5.6c-1 0-1.8-.6-1.8-1.6C3.8 9.5 5.2 7.5 7 7.5z"/>'), 'Pets Allowed', 'Small dogs'],
 ];
-document.getElementById('sd-features').innerHTML = features.map(([svg, k, v]) => `
-  <li class="sd-feat">
+document.getElementById('sd-features').innerHTML = features.map(([svg, k, v], i) => `
+  <li class="sd-feat" style="--i: ${i}">
     <div class="sd-feat-k"><span class="sd-feat-i" data-show>${svg}</span><p data-rise>${k}</p></div>
-    <p class="sd-feat-v" data-rise>${v}</p>
+    <p class="sd-feat-v" data-fade data-rise>${v}</p>
   </li>`).join('');
+
+// the row lines draw from the left, one after another, once the list is a tenth of the screen in (measured)
+const featList = document.getElementById('sd-features');
+new IntersectionObserver((entries, o) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('drawn');
+  o.disconnect();
+}), { rootMargin: '0px 0px -10% 0px' }).observe(featList);
 
 /* ---------- map of Valmora, drawn from a seeded random street pattern (no real place) ---------- */
 const drawMap = () => {
@@ -53,7 +61,7 @@ const drawMap = () => {
   const out = [];
   // parks and squares
   [[180, 520, 150, 90], [840, 170, 120, 140], [1080, 360, 170, 110], [430, 700, 130, 80], [1230, 640, 110, 120]].forEach(([x, y, w, h]) => {
-    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#f6e3b6"/>`);
+    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#f3e2b4"/>`);
   });
   // two street grids at different angles, clipped by the river
   const grid = (cx, cy, ang, n, len, gap, wMain) => {
@@ -64,29 +72,27 @@ const drawMap = () => {
       lines.push(`<path d="M${-len} ${off.toFixed(1)}H${len}" stroke-width="${w.toFixed(1)}"/>`);
       lines.push(`<path d="M${off.toFixed(1)} ${-len}V${len}" stroke-width="${(w * 0.85).toFixed(1)}"/>`);
     }
-    return `<g transform="translate(${cx} ${cy}) rotate(${ang})" stroke="#fff6e0" stroke-linecap="round" fill="none" opacity="0.75">${lines.join('')}</g>`;
+    return `<g transform="translate(${cx} ${cy}) rotate(${ang})" stroke="#fffaec" stroke-linecap="round" fill="none" opacity="0.85">${lines.join('')}</g>`;
   };
-  out.push(grid(380, 420, 12, 9, 760, 64, 9));
-  out.push(grid(1120, 480, -24, 9, 760, 58, 9));
+  out.push(grid(380, 420, 12, 6, 620, 104, 8));
+  out.push(grid(1120, 480, -24, 6, 600, 96, 8));
   // ring road
-  out.push('<path d="M120 860C180 560 360 180 760 120S1360 260 1400 620" stroke="#fff6e0" stroke-width="12" fill="none"/>');
+  out.push('<path d="M120 860C180 560 360 180 760 120S1360 260 1400 620" stroke="#fffaec" stroke-width="12" fill="none"/>');
   // river with a soft bank
   const river = 'M-40 300C160 340 420 420 600 520S860 760 1020 800 1300 820 1480 760';
-  out.push(`<path d="${river}" stroke="#f3dfb0" stroke-width="96" fill="none" stroke-linecap="round"/>`);
-  out.push(`<path d="${river}" stroke="#efd8a4" stroke-width="70" fill="none" stroke-linecap="round"/>`);
+  out.push(`<path d="${river}" stroke="#f6e8c2" stroke-width="84" fill="none" stroke-linecap="round"/>`);
+  out.push(`<path d="${river}" stroke="#e9dcb4" stroke-width="58" fill="none" stroke-linecap="round"/>`);
   // bridges
-  [[300, 392, 70], [612, 530, 52], [930, 770, 18]].forEach(([x, y, a]) => out.push(`<rect x="${x - 9}" y="${y - 52}" width="18" height="104" fill="#fff6e0" transform="rotate(${a} ${x} ${y})"/>`));
-  // a pale wash towards the top left, like the faded corner of a printed plan
-  out.push('<defs><radialGradient id="wash" cx="0.15" cy="0.1" r="0.9"><stop offset="0" stop-color="#fff0ca" stop-opacity="0.85"/><stop offset="0.6" stop-color="#fff0ca" stop-opacity="0.15"/><stop offset="1" stop-color="#fff0ca" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="900" fill="url(#wash)"/>');
-  document.getElementById('sd-map-art').innerHTML = `<rect width="1440" height="900" fill="#f7e6bd"/>${out.join('')}`;
+  [[300, 392, 70], [612, 530, 52], [930, 770, 18]].forEach(([x, y, a]) => out.push(`<rect x="${x - 9}" y="${y - 52}" width="18" height="104" fill="#fffaec" transform="rotate(${a} ${x} ${y})"/>`));
+  document.getElementById('sd-map-art').innerHTML = out.join('');
 };
 drawMap();
 const places = [
-  ['Sala Nero', 520, 400, 'home'], ['Old Bridge', 270, 300], ['Theatre', 905, 655], ['Market Hall', 790, 545],
-  ['River Steps', 600, 600], ['Cathedral', 880, 400], ['North Station', 90, 600], ['Botanic Garden', 1090, 440],
+  ['Sala Nero', 634, 449, 'home'], ['Old Bridge', 270, 300], ['Theatre', 905, 655], ['Market Hall', 790, 545],
+  ['River Steps', 600, 600], ['Cathedral', 880, 400], ['North Station', 40, 600], ['Botanic Garden', 1090, 440],
   ['Bakery Row', 480, 530], ['Museum', 1230, 790], ['Castle Hill', 1110, 230], ['Harbour', 1250, 560],
 ];
-document.getElementById('sd-map-labels').innerHTML = places.map(([t, x, y, cls]) => `<span class="map-pin ${cls || ''}" style="transform: translate(calc(${x} * var(--f)), calc(${y} * 100vh / 900))" data-show>${t}</span>`).join('') + '<span class="map-here" style="transform: translate(calc(634 * var(--f)), calc(449 * 100vh / 900))" data-show><i></i><b></b></span>';
+document.getElementById('sd-map-labels').innerHTML = places.map(([t, x, y, cls]) => `<span class="map-pin ${cls || ''}" style="transform: translate(calc(${x} * var(--m)${cls ? ' - 22px - 100%' : ''}), calc(${y} * var(--m)${cls ? ' - 22px - 100%' : ''}))" data-show>${t}</span>`).join('') + '<span class="map-here" style="transform: translate(calc(634 * var(--m)), calc(449 * var(--m)))" data-show><i></i><b></b></span>';
 
 /* ---------- other rooms: a wide card and a square card ---------- */
 document.getElementById('sd-more').innerHTML = [suites[1], suites[7]].map(cardHtml).join('');
@@ -109,30 +115,34 @@ const intro = () => {
   // the header menu and button settle in shortly after the letters (as on the reference after a page change)
   const enter = [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }];
   ['.nav-pill', '.bar .btn'].forEach((sel, i) => { const el = document.querySelector(sel); if (el) anims.push(el.animate(enter, { duration: 1000, delay: 300 + i * 100, easing: 'cubic-bezier(.25, .46, .45, .94)', fill: 'backwards' })); });
+  anims.push(document.querySelector('.bar-menu').animate(enter, { duration: 1000, easing: 'cubic-bezier(.25, .46, .45, .94)', fill: 'backwards' })); // phones: first of all
   html.classList.remove('sd-intro');
   Promise.all(anims.map((a) => a.finished)).then(() => anims.forEach((a) => a.cancel()));
 };
 
 /* ---------- end of the gallery: letters leave upwards one after another, the hint fades ----------
-   letter i starts 535 + 27 i px before the title stops sticking and travels -115 % over 262 px on a cubic curve */
+   everything follows the screen height H (measured at 667, 700, 844 and 900): the first letter starts 0.6 H before
+   the title stops sticking, each next one 0.03 H later, and the last lands exactly when it is released */
 const head = document.getElementById('sd-head');
 const book = document.querySelector('.sd-book');
 const foot = document.getElementById('foot');
 const hint = document.querySelector('.sd-hint');
+const smooth = (x) => x * x * (3 - 2 * x);
 const titleOut = () => {
   const r = head.getBoundingClientRect();
   const toEnd = r.bottom - innerHeight; // scroll left until the sticky title is released
+  const step = 0.03 * innerHeight, start = 0.6 * innerHeight, span = start - step * (letters.length - 1);
   letters.forEach((l, i) => {
-    const u = clamp01((535 - 27 * i - toEnd) / 262);
+    const u = clamp01((start - step * i - toEnd) / span);
     const v = u * u * u;
-    l.style.translate = v ? `0 ${(-115 * v).toFixed(2)}%` : '';
+    l.style.translate = v ? `0 ${(-119 * v).toFixed(2)}%` : '';
     l.style.rotate = v ? `${(-8 * v).toFixed(3)}deg` : '';
   });
-  hint.style.opacity = clamp01((toEnd - 63) / 402).toFixed(3);
-  // the booking button fades over the first 270 px of the footer (smoothstep, measured)
+  hint.style.opacity = smooth(clamp01(toEnd / start)).toFixed(3);
+  // the booking button fades while the footer covers the first 0.3 H of the screen
   if (foot) {
-    const p = clamp01((innerHeight - foot.getBoundingClientRect().top) / 270);
-    book.style.opacity = (1 - p * p * (3 - 2 * p)).toFixed(3);
+    const p = clamp01((innerHeight - foot.getBoundingClientRect().top) / (0.3 * innerHeight));
+    book.style.opacity = (1 - smooth(p)).toFixed(3);
     book.style.visibility = p >= 1 ? 'hidden' : '';
   }
 };
