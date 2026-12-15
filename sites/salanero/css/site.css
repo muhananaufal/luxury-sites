@@ -93,12 +93,15 @@ html.cream .bar .btn.light { background: var(--dark); color: var(--cream); }
 /* the label shows as soon as the pill starts to grow and hides once it has shrunk back */
 .cursor-label { display: flex; align-items: center; gap: 6px; visibility: hidden; transition: visibility 0s 0.33s; font-size: 17px; line-height: 20.4px; color: var(--cream); white-space: nowrap; }
 .cursor.big { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: rgba(255, 240, 202, 0.22); transition-duration: 0.45s; }
-.cursor.card { width: 168px; height: 34px; margin: -17px 0 0 -84px; border-radius: 2px; background: var(--dark); }
-.cursor.card .cursor-label { visibility: visible; transition-delay: 0s; }
-.cursor.card .roll .ch { transform: translateY(-100%); }
-.cursor.card .btn-arrow i:first-child { transform: translate(0, 0); }
-.cursor.card .btn-arrow i:last-child { transform: translate(11px, -11px); }
-html.cream .cursor:not(.card) { background: var(--dark); }
+.cursor.is-pill { width: 168px; height: 34px; margin: -17px 0 0 -84px; border-radius: 2px; background: var(--dark); }
+.cursor.is-pill[data-last="map"] { width: 145px; margin-left: -72.5px; }
+/* one pill label per target: suite cards and the map */
+.cursor:not([data-last="map"]) .cursor-label[data-for="map"], .cursor[data-last="map"] .cursor-label[data-for="card"] { display: none; }
+.cursor.is-pill .cursor-label { visibility: visible; transition-delay: 0s; }
+.cursor.is-pill .roll .ch { transform: translateY(-100%); }
+.cursor.is-pill .btn-arrow i:first-child { transform: translate(0, 0); }
+.cursor.is-pill .btn-arrow i:last-child { transform: translate(11px, -11px); }
+html.cream .cursor:not(.is-pill) { background: var(--dark); }
 @media (pointer: coarse), (max-width: 809.98px) { .cursor { display: none; } }
 
 /* ---------- footer ---------- */
@@ -122,3 +125,14 @@ html.cream .cursor:not(.card) { background: var(--dark); }
 /* ---------- marquees ---------- */
 .marquee { overflow: clip; }
 .mq-track { display: flex; width: max-content; will-change: transform; }
+
+/* ---------- page change between Sala Nero pages (browsers with cross-document view transitions) ----------
+   measured on the reference: the old page wipes away upwards while it lifts 15 % and dims to 0.2 over 1.5 s;
+   the new page follows 0.5 s later, rising from 15 % below behind its own upward wipe */
+@view-transition { navigation: auto; }
+@property --wipe { syntax: '<number>'; inherits: false; initial-value: 0; }
+@keyframes sn-page-leave { from { opacity: 1; transform: none; --wipe: 0; } to { opacity: 0.2; transform: translateY(-15%); --wipe: 1; } }
+@keyframes sn-page-enter { from { opacity: 0; transform: translateY(15%); --wipe: 0; } to { opacity: 1; transform: none; --wipe: 1; } }
+::view-transition-old(root) { animation: sn-page-leave 1.5s cubic-bezier(0.52, 0, 0, 1) both; mask-image: linear-gradient(to top, transparent calc(100% * var(--wipe)), black calc(100% * var(--wipe))); }
+::view-transition-new(root) { animation: sn-page-enter 1.5s cubic-bezier(0.52, 0, 0, 1) 0.5s both; mask-image: linear-gradient(to top, black calc(100% * var(--wipe)), transparent calc(100% * var(--wipe))); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

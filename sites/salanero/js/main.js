@@ -40,8 +40,11 @@ if (cursor && matchMedia('(pointer: fine)').matches) {
     // suite cards turn the dot into a labelled pill; every other link grows it into a soft disc (as measured)
     const t = e.target.closest('[data-cursor], a, button');
     const mode = t ? t.dataset.cursor || 'big' : '';
+    const pill = mode === 'card' || mode === 'map';
+    // the label of the last pill stays while the pill shrinks back to a dot
+    if (pill) cursor.dataset.last = mode;
     cursor.classList.toggle('big', mode === 'big');
-    cursor.classList.toggle('card', mode === 'card');
+    cursor.classList.toggle('is-pill', pill);
   });
 }
 
