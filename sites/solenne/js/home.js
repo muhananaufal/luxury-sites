@@ -392,7 +392,7 @@ export const initHome = (main, lenis) => {
       ? `polygon(0% 0%, 100% 0%, 100% 100%, ${a}% 100%, ${a}% ${bt}%, ${inner}% ${bt}%, ${inner}% ${t}%, ${a}% ${t}%, ${a}% 100%, 0% 100%)`
       : `polygon(0% 0%, 100% 0%, 100% 100%, ${inner}% 100%, ${inner}% ${bt}%, ${b}% ${bt}%, ${b}% ${t}%, ${inner}% ${t}%, ${inner}% 100%, 0% 100%)`;
   };
-  const runArchi = (y, vh) => {
+  const runArchi = (y, vh, U) => {
     const T = tops.archi;
     if (isMob()) {
       // a single full picture: the title turns in as it comes into view
@@ -408,8 +408,8 @@ export const initHome = (main, lenis) => {
     frame(mkR, 0, 55.556, 1.111 * (1 - seam), -d, false);
     const p = OPEN(span(y, T + 0.8 * vh, T + 2 * vh));
     mg.style.transform = `scale(${1 + 0.84 * p})`;
-    // the title turns in once, as the frame starts to open
-    if (p > 0.02 && !titleShown) { titleShown = true; charsIn(archiTitle, { clock: performance.now(), at: 0, stagger: 50 }); }
+    // the title turns in once, 511 units plus 0.61 of a screen past the section top (measured on the reference at 1440x900, 1440x700 and 1100x900)
+    if (y >= T + 511 * U + 0.61 * vh && !titleShown) { titleShown = true; charsIn(archiTitle, { clock: performance.now(), at: 0, stagger: 50 }); }
     mg.style.visibility = p >= 1 ? 'hidden' : '';
     archiW.style.transform = `scale(${0.75 + 0.25 * p})`;
     archiImg.style.transform = `translate3d(0, ${0.26 * Math.max(0, y - (T + 2 * vh))}px, 0)`;
@@ -455,7 +455,7 @@ export const initHome = (main, lenis) => {
     // the amenities picture (140% tall) rises from a fifth of its height above to rest while the screen comes in
     const ap = -0.2 * tops.amPicH * (1 - clamp((y - (tops.am - vh)) / vh));
     amPics.forEach((p) => put(p, `translate3d(0, ${ap}px, 0)`));
-    runArchi(y, vh);
+    runArchi(y, vh, U);
     // interiors: the two columns drift past each other by a tenth of the block's height each way. Measured on the
     // reference at 1440x900 and 1600x1100: each runs over the block's height plus 1.5 screens, centred where the block
     // meets the middle of the screen, shifted by its own starting offset. A phone keeps them still.
