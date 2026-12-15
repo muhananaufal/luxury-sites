@@ -8,7 +8,6 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const HERO_OUT = bezier(0.26, 0.14, 0.24, 1.02);
 const HERO_ZOOM = bezier(0.98, 0, 0.54, 0.88);
 const TRACK = bezier(0.3, 0, 0.74, 1.06);
-const WIPE = bezier(0.72, 0.1, 0.34, 0.9);
 const DRAW = bezier(0.56, 0.34, 0.2, 0.7);
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const SETTLE = bezier(0.28, 0.12, 0.24, 0.92);
@@ -339,7 +338,6 @@ export const initHome = (main, lenis) => {
   const info = loc.querySelector('.loc-info');
   const lines = [...loc.querySelectorAll('.loc-title .ln-x')];
   const locImg = loc.querySelector('.loc-img');
-  const locPic = locImg.querySelector('img');
   const pathSvg = loc.querySelector('.loc-path svg');
   const [f1, f2, f3] = ['.loc-f1', '.loc-f2', '.loc-f3'].map((s) => loc.querySelector(s));
   const mp = main.querySelector('.mp');
@@ -369,7 +367,7 @@ export const initHome = (main, lenis) => {
   // on a phone the strip is a plain column: nothing travels, so every scrubbed style is dropped once
   const plain = (els) => els.forEach((el) => { el.style.transform = ''; el.style.clipPath = ''; el.style.opacity = ''; });
   const runLoc = (y, vh, U) => {
-    if (isMob()) { plain([track, info, ...lines, locImg, locPic, pathSvg, f1, f2, f3]); return; }
+    if (isMob()) { plain([track, info, ...lines, pathSvg, f1, f2, f3]); return; }
     const t = clamp((y - tops.loc) / (tops.locH - vh));
     track.style.transform = `translate3d(${-(tops.trackW - innerWidth) * Math.min(1, TRACK(t))}px, 0, 0)`;
     const a = clamp((y - (tops.loc - vh)) / vh), b = span(y, tops.loc - vh / 3, tops.loc);
@@ -379,9 +377,7 @@ export const initHome = (main, lenis) => {
     l1.style.transform = `translateX(${(-33.8 + 67.6 * t) * U}px)`;
     l2.style.transform = `translateX(${(148 - 296 * t) * U}px)`;
     l3.style.transform = `translateX(${(-111.6 + 297.6 * t) * U}px)`;
-    const x = 1 - WIPE(span(t, 0.277, 0.526));
-    locImg.style.clipPath = x > 0 ? `polygon(${x * 100}% 0%, 100% 0%, ${100 + x}% 100%, ${x * 125}% 100%)` : '';
-    locPic.style.transform = x > 0 ? `translateX(${148 * U * x}px) scale(${1 + 0.5 * x})` : '';
+    if (!locImg.classList.contains('is-in') && locImg.getBoundingClientRect().left <= 1.153 * innerWidth) locImg.classList.add('is-in');
     const d = DRAW(span(t, 0.664, 0.972));
     pathSvg.style.clipPath = `inset(-20% ${(1 - d) * 100}% -20% 0%)`;
     f1.style.transform = `translate3d(0, ${(-80 + 160 * span(y, tops.loc - 1.427 * vh, tops.loc + 0.882 * vh)) * U}px, 0)`;

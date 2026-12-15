@@ -119,6 +119,7 @@
   .loc-title .l2 { padding-left: calc(16 * var(--u)); }
   .loc-title .ln-x { transform: none !important; }
   .loc-img { left: calc(120 * var(--u)); top: calc(1031 * var(--u)); width: calc(272 * var(--u)); height: calc(363 * var(--u)); clip-path: none !important; }
+  .loc-img img { transform: none; }
   .loc-txt { left: calc(120 * var(--u)); top: calc(1451 * var(--u)); width: calc(272 * var(--u)); }
   .loc-txt h3 { white-space: normal; }
   .loc-btn { left: calc(169 * var(--u)); top: calc(1732 * var(--u)); }
