@@ -1,12 +1,11 @@
 // Sala Nero home: builds the repeated parts (suite cards, member notes, tunnel objects) and runs the
 // home-only motion. Timings come from frame traces of the reference.
 import { rollify } from './chrome.js';
+import { suites, cardHtml, splitAll, photo } from './parts.js';
 import { setup as setupScroll, update as updateScroll } from './scroll-fx.js';
 
 /* ---------- icons, drawn for this study ---------- */
 const icon = {
-  size: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="13" height="13" rx="1"/><path d="M7 13l6-6M9.5 7H13v3.5"/></svg>',
-  ppl: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="10" cy="6.5" r="3"/><path d="M4 17c.6-3.3 3-5 6-5s5.4 1.7 6 5"/></svg>',
   star: '<svg viewBox="0 0 13 12"><path d="M6.5 0l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>',
   discretion: '<svg viewBox="0 0 112 112" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="40" cy="56" r="30"/><circle cx="72" cy="56" r="30"/><circle cx="56" cy="56" r="12"/></svg>',
   warmth: `<svg viewBox="0 0 112 112" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="56" cy="56" r="14"/>${Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2; const r1 = 22; const r2 = i % 2 ? 40 : 50; return `<path d="M${(56 + Math.cos(a) * r1).toFixed(1)} ${(56 + Math.sin(a) * r1).toFixed(1)}L${(56 + Math.cos(a) * r2).toFixed(1)} ${(56 + Math.sin(a) * r2).toFixed(1)}"/>`; }).join('')}</svg>`,
@@ -14,30 +13,7 @@ const icon = {
 };
 
 /* ---------- suites ---------- */
-const suites = [
-  ['Salon', 'N°1', 's', 62, 3, 'Fireplace', 'suite-1'],
-  ['Salon', 'N°2', 'w', 45, 3, 'Fireplace', 'suite-2'],
-  ['Salon', 'N°3', 'w', 118, 6, 'Fireplace', 'suite-3'],
-  ['Salon', 'N°4', 's', 45, 4, 'Fireplace', 'suite-4'],
-  ['Atelier', 'N°1', 's', 45, 4, '', 'suite-5'],
-  ['Atelier', 'N°2', 'w', 60, 4, '', 'suite-6'],
-  ['Atelier', 'N°3', 'w', 80, 5, '', 'suite-7'],
-  ['Garden', 'N°1', 's', 40, 3, '', 'suite-8'],
-  ['Tower', 'N°1', 's', 40, 2, 'Fireplace', 'suite-9'],
-];
-const list = document.getElementById('suite-list');
-list.innerHTML = suites.map(([a, b, shape, m2, ppl, extra, img]) => `
-  <a class="card ${shape === 'w' ? 'h' : 'sq'}" href="./suite.html" data-cursor="card" data-fade>
-    <div class="card-img" data-drift><div class="par"><img src="./img/photos/${img}.jpg" alt="" loading="lazy"></div></div>
-    <div class="card-row">
-      <h3 class="card-title" data-rise>${a} ${b}</h3>
-      <div class="pills" data-show>
-        <span class="pill size">${icon.size}<span>${m2}m<sup>2</sup></span></span>
-        <span class="pill ppl">${icon.ppl}<span>${ppl}</span></span>
-        ${extra ? `<span class="pill extra"><span>${extra}</span></span>` : ''}
-      </div>
-    </div>
-  </a>`).join('');
+document.getElementById('suite-list').innerHTML = suites.map(cardHtml).join('');
 
 /* ---------- member notes ---------- */
 const notes = [
@@ -63,30 +39,7 @@ document.querySelector('.notes-head .mq-track').innerHTML = Array.from({ length:
 document.querySelectorAll('[data-icon]').forEach((el) => { el.innerHTML = icon[el.dataset.icon]; });
 
 /* ---------- word and letter splitting ---------- */
-const splitWords = (el, cls = 'w') => {
-  const walk = (node) => {
-    [...node.childNodes].forEach((c) => {
-      if (c.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.append(part); return; }
-          const s = document.createElement('span');
-          s.className = cls;
-          s.textContent = part;
-          frag.append(s);
-        });
-        c.replaceWith(frag);
-      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
-    });
-  };
-  walk(el);
-  return [...el.querySelectorAll(`.${cls}`)];
-};
-document.querySelectorAll('[data-scrub], [data-words], [data-rise], [data-words-scroll]').forEach((el) => {
-  // rising words keep their order as a delay step
-  splitWords(el).forEach((w, i) => w.style.setProperty('--i', i));
-});
+splitAll();
 document.querySelectorAll('[data-letters]').forEach((el) => {
   const t = el.textContent;
   el.innerHTML = [...t].map((c) => `<span class="lt">${c}</span>`).join('');
@@ -159,7 +112,7 @@ document.fonts.ready.then(intro);
 
 /* ---------- tunnel objects: our own photos on the measured flight paths ---------- */
 const objects = ['obj-candle', 'obj-whisky', 'obj-lamp', 'obj-chandelier', 'obj-vinyl', 'obj-gin', 'obj-bulb', 'obj-stair'];
-document.getElementById('tunnel-items').innerHTML = objects.map((o) => `<div class="t-item"><img src="./img/photos/${o}.jpg" alt="" loading="lazy"></div>`).join('');
+document.getElementById('tunnel-items').innerHTML = objects.map((o) => `<div class="t-item"><img src="${photo(o)}" alt="" loading="lazy"></div>`).join('');
 
 /* ---------- scroll-linked motion runs on every Lenis frame ---------- */
 const startScroll = () => {

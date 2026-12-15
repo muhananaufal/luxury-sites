@@ -31,21 +31,6 @@
 /* ---------- suites grid ---------- */
 .suites { padding: 32px var(--pad) 256px; }
 .suite-list { display: grid; grid-template-columns: 1fr 1fr; gap: 128px 12px; align-items: start; }
-.card { display: flex; flex-direction: column; gap: 12px; }
-.card-img { position: relative; overflow: hidden; aspect-ratio: 1; }
-.card.h .card-img { aspect-ratio: 3 / 2; }
-.card-img .par { position: absolute; left: 0; right: 0; top: 0; height: 116%; will-change: transform; }
-.card-img img { width: 100%; height: 100%; object-fit: cover; }
-.card-row { display: flex; justify-content: space-between; align-items: flex-start; height: 30px; }
-.card-title { display: flex; gap: calc(6.048 * var(--f)); font-size: calc(21.6 * var(--f)); line-height: 1; }
-.pills { display: flex; gap: 2px; align-items: center; }
-.pill { display: flex; align-items: center; gap: 6px; height: 30px; font-size: 15px; line-height: 15px; background: rgba(255, 240, 202, 0.07); }
-.pill > * { opacity: 0.8; }
-.pill.size { border-radius: 2px; padding: 5px 8px 5px 6px; }
-.pill.ppl { border-radius: 64px; padding: 5px 12px 5px 10px; }
-.pill.extra { border-radius: 64px; padding: 5px 12px; }
-.pill svg { width: 20px; height: 20px; }
-.pill sup { font-size: 8px; line-height: 8px; vertical-align: top; margin-left: 1px; }
 
 /* ---------- host and location ---------- */
 .host { display: flex; flex-direction: column; gap: 32px; padding: 256px var(--pad) 64px; }
@@ -113,8 +98,6 @@
 /* ---------- reveal motions ---------- */
 [data-rise] .w { display: inline-block; }
 
-/* sections below the cream trigger are written dark on the light page */
-.on-cream { color: var(--dark); }
 
 /* ---------- intro start state (before the script takes over) ---------- */
 .is-intro:not(.intro-run) .hero-words, .is-intro:not(.intro-run) .hero-tag { visibility: hidden; }
@@ -125,40 +108,20 @@
 .hero-tag .wm, [data-words-scroll] .wm { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .hero-tag .w { display: inline-block; }
 
-/* ---------- scroll motion hooks (values set by js/scroll-fx.js) ---------- */
-@property --show { syntax: '<number>'; inherits: false; initial-value: 1; }
-[data-fade], [data-show] { opacity: calc(var(--fade, 1) * var(--show, 1)); }
-/* fade-in once in view: 0.4 s ease-in-out, starting a little after the element appears (measured 130 ms) */
-[data-show] { --show: 0; transition: --show 0.4s cubic-bezier(.45, 0, .55, 1) 0.13s; }
-[data-show].in { --show: 1; }
-.box[data-show] { transition-duration: 1s; transition-delay: 0s; }
-
-/* rising words: tilted 8 degrees and pushed down, released with a long ease-out once in view */
-[data-rise], [data-words] { --rise: 100px; }
-.t72[data-rise] { --rise: calc(140 * var(--f)); }
-.t135[data-rise] { --rise: calc(480 * var(--f)); }
-.t100[data-rise] { --rise: calc(400 * var(--f)); }
-.card-title[data-rise] { --rise: calc(50 * var(--f)); }
-[data-rise] .w, [data-words] .w { display: inline-block; transform: translateY(var(--rise)) rotate(8deg); }
-:is([data-rise], [data-words]).in .w { transform: none; transition: transform 1.14s cubic-bezier(.01, .65, .16, 1) calc(var(--i, 0) * 20ms); }
 
 /* parallax photo: 130 % tall, starting 15 % above the frame */
 .pimg-frame { position: relative; transform-origin: 50% 50%; }
 .pimg-frame img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; }
-.card-img .par, .host-img .par { top: -8%; }
 
 /* tunnel line drawing, scaled about its centre */
 .tunnel-art { position: absolute; left: 0; top: 0; width: calc(137 * var(--f)); height: calc(194 * var(--f)); margin: calc(-97 * var(--f)) 0 0 calc(-68.5 * var(--f)); will-change: transform; }
 .tunnel-art svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 240, 202, 0.35); stroke-width: 1; }
 .tunnel-art path { vector-effect: non-scaling-stroke; }
 
-/* cream page: background eases in 0.5 s, header colours 0.65 s (measured) */
-.bg-layer { transition: background-color 0.5s cubic-bezier(.45, 0, .55, 1) 0.09s; }
-.bar-logo, .nav-link, .nav-pill, .bar .btn { transition-duration: 0.65s; }
 
 /* home: the header logo stays off over the hero and fades in once the hero is half gone (0.5 s, measured) */
-.bar-logo { opacity: 0; transition: opacity 0.5s cubic-bezier(.45, 0, .55, 1) 0.04s, color 0.65s var(--ease-out); }
-html.logo-on .bar-logo { opacity: 1; }
+.home .bar-logo { opacity: 0; transition: opacity 0.5s cubic-bezier(.45, 0, .55, 1) 0.04s, color 0.65s var(--ease-out); }
+html.logo-on .home .bar-logo { opacity: 1; }
 
 /* tunnel title words: moved by the scroll script, inline-block so they can tilt */
 [data-words-scroll] .w { display: inline-block; }
