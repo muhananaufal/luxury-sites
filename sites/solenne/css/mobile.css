@@ -253,15 +253,15 @@
   /* ---------- apartments ---------- */
   .apts-title { margin: 0 calc(24 * var(--u)); padding-top: calc(152 * var(--u)); }
   .apts .flower.apart { width: calc(560 * var(--u)); height: calc(560 * var(--u)); left: calc(40 * var(--u)); top: calc(-440 * var(--u)); transform: rotate(150deg); }
-  .apts-body { margin: calc(16 * var(--u)) calc(24 * var(--u)) 0; padding-bottom: calc(96 * var(--u)); }
+  .apts-body { margin: calc(16 * var(--u)) calc(24 * var(--u)) 0; padding-bottom: calc(128 * var(--u)); }
   /* the three choices stack in a column, with reset at the foot of the frame */
   .ap-filter { grid-template-columns: 1fr; height: auto; row-gap: calc(12 * var(--u)); padding: calc(24 * var(--u)) 0; }
   .ap-f-item { padding-left: calc(24 * var(--u)); }
   .ap-reset { top: auto; bottom: calc(20 * var(--u)); transform: none; right: calc(24 * var(--u)); }
   .sel-drop { left: calc(-16 * var(--u)); width: calc(240 * var(--u)); }
-  .ap-list { grid-template-columns: 1fr; }
-  .ap-card, .ap-perk { height: calc(560 * var(--u)); }
-  .ap-c { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(40 * var(--u)); }
+  .ap-list { grid-template-columns: 1fr; gap: calc(8 * var(--u)); }
+  .ap-card, .ap-perk { height: calc(510.7 * var(--u)); }
+  .ap-c { left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(32 * var(--u)); }
   .ap-img { width: calc(320 * var(--u)); height: calc(320 * var(--u)); }
   .ap-perk-in { left: calc(24 * var(--u)); right: calc(24 * var(--u)); bottom: calc(24 * var(--u)); }
 }
