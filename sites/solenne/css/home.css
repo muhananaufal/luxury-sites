@@ -117,10 +117,11 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .loc-f3 { left: calc(816 * var(--u)); top: calc(-144 * var(--u)); }
 
 .loc-info { position: absolute; inset: 0; text-align: center; transform-origin: 50% 50%; }
-.loc-kicker { position: absolute; left: 50%; top: calc(392 * var(--u)); width: calc(288 * var(--u)); transform: translateX(-50%); }
-.loc-lead { position: absolute; left: 50%; top: calc(440 * var(--u)); width: calc(896 * var(--u)); transform: translateX(-50%); line-height: calc(56 * var(--u)); }
-.loc-body { position: absolute; left: 50%; top: calc(782 * var(--u)); width: calc(288 * var(--u)); transform: translateX(-50%); }
-.loc-mark { position: absolute; left: 50%; top: calc(902 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-left: calc(-24 * var(--u)); }
+/* like the reference: the kicker and lead are centred on the screen height (a 1000-unit frame at 50vh), the body and mark hang from the screen bottom */
+.loc-kicker { position: absolute; left: 50%; top: calc(50vh + (392 - 500) * var(--u)); width: calc(288 * var(--u)); transform: translateX(-50%); }
+.loc-lead { position: absolute; left: 50%; top: calc(50vh + (440 - 500) * var(--u)); width: calc(896 * var(--u)); transform: translateX(-50%); line-height: calc(56 * var(--u)); }
+.loc-body { position: absolute; left: 50%; top: calc(100vh - 216 * var(--u)); width: calc(288 * var(--u)); transform: translateX(-50%); }
+.loc-mark { position: absolute; left: 50%; top: calc(100vh - 94 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-left: calc(-24 * var(--u)); }
 .loc-mark svg, .stop .mark svg { width: 100%; height: 100%; display: block; }
 .loc-region { position: absolute; left: calc(152 * var(--u)); top: calc(486 * var(--u)); width: calc(288 * var(--u)); text-align: center; }
 .t-c1 .sx { letter-spacing: calc(31.25 * var(--u)); }
@@ -179,21 +180,23 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 
 /* ---------- apartment types: the same autoplaying slider, with figures and a picture ---------- */
 .types { position: relative; z-index: 3; height: 100vh; background: var(--blue); color: var(--navy); overflow: hidden; }
+/* the reference centres the picture and texts on the screen height (tops measured from a 1000-unit frame centred at 50vh);
+   the big title and the pager sit on the bottom of the screen instead */
 .at-slides { position: absolute; inset: 0; }
 .at-slide { position: absolute; inset: 0; visibility: hidden; }
 .at-slide.is-active, .at-slide.is-leaving { visibility: visible; }
-.at-img { position: absolute; left: 50%; top: calc(174 * var(--u)); width: calc(440 * var(--u)); height: calc(587 * var(--u)); margin-left: calc(-220 * var(--u)); overflow: hidden; }
+.at-img { position: absolute; left: 50%; top: calc(50vh + (174 - 500) * var(--u)); width: calc(440 * var(--u)); height: calc(587 * var(--u)); margin-left: calc(-220 * var(--u)); overflow: hidden; }
 .at-img img { width: 100%; height: 100%; object-fit: cover; }
-.at-data { position: absolute; left: calc(352 * var(--u)); top: calc(388 * var(--u)); width: calc(288 * var(--u)); margin: 0; }
+.at-data { position: absolute; left: calc(352 * var(--u)); top: calc(50vh + (388 - 500) * var(--u)); width: calc(288 * var(--u)); margin: 0; }
 .at-data > div + div { margin-top: calc(32 * var(--u)); }
 .at-data dt { margin-bottom: calc(8 * var(--u)); }
 .at-data dd { margin: 0; white-space: nowrap; }
 .at-data dd .ln > span { transform-origin: 0 50%; }
 .at-data dd { transform: scaleX(0.64); transform-origin: 0 50%; width: calc(100% / 0.64); }
-.at-desc { position: absolute; left: calc(1112 * var(--u)); top: calc(388 * var(--u)); width: calc(288 * var(--u)); }
+.at-desc { position: absolute; left: calc(1112 * var(--u)); top: calc(50vh + (388 - 500) * var(--u)); width: calc(288 * var(--u)); }
 .at-btn { margin-top: calc(24 * var(--u)); }
-.at-title { position: absolute; left: 0; right: 0; top: calc(768 * var(--u)); display: flex; justify-content: center; white-space: nowrap; }
-.types .pag { top: calc(904 * var(--u)); }
+.at-title { position: absolute; left: 0; right: 0; top: calc(100vh - 232 * var(--u)); display: flex; justify-content: center; white-space: nowrap; }
+.types .pag { top: calc(100vh - 96 * var(--u)); }
 
 
 /* ---------- info: a short centred statement between two pictures ---------- */
@@ -218,7 +221,7 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .am-img i { position: absolute; left: 0; width: 100%; pointer-events: none; }
 .am-img .grad-top { top: 0; height: 100%; background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0)); }
 .am-img .grad-bot { bottom: 0; height: calc(432 * var(--u)); background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3)); }
-.am-b { position: absolute; left: 0; right: 0; bottom: calc(91 * var(--u)); }
+.am-b { position: absolute; left: 0; right: 0; bottom: calc(48 * var(--u)); }
 .am-title { margin: 0 0 calc(32 * var(--u)) calc(352 * var(--u)); width: calc(440 * var(--u)); }
 .am-desc { margin: 0 0 0 calc(200 * var(--u)); width: calc(592 * var(--u)); }
 .am-desc .sxb .ln:first-child, .am-desc .sxb:not([data-lines-done]) { text-indent: calc(152 * var(--u) / 0.64); }
@@ -228,8 +231,10 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .am-tab { display: block; width: 100%; height: calc(40 * var(--u)); text-align: left; white-space: nowrap; opacity: 0.4; transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
 .am-tab .sx { display: inline-block; transform-origin: 0 50%; }
 .am-tab:hover, .am-tab.is-active { opacity: 1; }
-.am-btn { position: absolute; left: calc(1112 * var(--u)); top: calc(743 * var(--u)); }
-.info-f > .fl-rot { transform: rotate(180deg); }
+/* the text block and the circle both stand 48 units above the bottom of the screen, as in the reference, at any screen height */
+.am-btn { position: absolute; left: calc(1112 * var(--u)); bottom: calc(48 * var(--u)); }
+/* turned so the spray grows from the lower left, then shrunk about that root (15% 85% of the box) to sit in the corner like the reference's branch */
+.info-f > .fl-rot { transform: translateX(calc(-140 * var(--u))) translate(-35%, 35%) scale(0.6) translate(35%, -35%) rotate(145deg); }
 
 /* ---------- interiors: a cream arch rising over the amenities ---------- */
 .intr { position: relative; z-index: 4; background: var(--cream); color: var(--navy); border-radius: calc(800 * var(--u)) calc(800 * var(--u)) 0 0; padding: calc(272 * var(--u)) 0 calc(96 * var(--u)); overflow: clip; }
