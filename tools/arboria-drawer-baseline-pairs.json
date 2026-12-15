@@ -1,0 +1,8 @@
+[
+  { "name": "drawer header", "ref": ".drawer-header .destinations", "clone": ".drawer-header .destinations", "within": ".drawer-header" },
+  { "name": "drawer close", "ref": ".drawer-header .close-button .text", "clone": ".drawer-header .close-button .text", "within": ".drawer-header" },
+  { "name": "drawer title", "ref": ".drawer-title h3", "clone": ".drawer-title h3", "within": ".drawer-body" },
+  { "name": "drawer body", "ref": ".drawer-description p", "clone": ".drawer-description p", "within": ".drawer-body" },
+  { "name": "drawer footer", "ref": ".drawer-footer p", "clone": ".drawer-footer p" },
+  { "name": "drawer cta", "ref": ".drawer-cta span", "clone": ".drawer-cta span", "within": ".drawer-cta" }
+]

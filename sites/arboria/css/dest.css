@@ -1,0 +1,271 @@
+/* Arboria destinations: one full screen slideshow plus a side drawer.
+   Vertical sizes follow the viewport height (--v = 1/812 of it), horizontal page margins use --u. */
+
+html, body.is-dest { height: 100%; overflow: hidden; }
+.wellness-slideshow { position: relative; height: 100vh; overflow: hidden; color: #fff; }
+.wellness-slideshow .image-wrapper { position: absolute; inset: 0; }
+.wellness-slideshow .image { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.wellness-slideshow .image.is-current { z-index: 1; }
+.wellness-slideshow .image.is-next { z-index: 2; }
+.wellness-slideshow .image-scale { position: absolute; inset: 0; will-change: transform; }
+.wellness-slideshow .image-scale img { width: 100%; height: 100%; object-fit: cover; }
+.wellness-slideshow .overlay-gradient { position: absolute; inset: 0; background: linear-gradient(0deg, #000, transparent); opacity: 0.5; z-index: 3; pointer-events: none; }
+
+.wellness-slideshow .content { position: absolute; inset: 0; z-index: 4; padding: calc(285 * var(--v)) calc(64 * var(--u)) calc(80 * var(--v)); }
+.wellness-slideshow .title-wrapper { position: relative; height: calc(110 * var(--v)); }
+.wellness-slideshow .title { position: absolute; left: 0; top: 0; font-size: calc(110 * var(--v)); line-height: calc(110 * var(--v)); }
+.wellness-slideshow .title .masking-text { padding-bottom: 0.15em; margin-top: -0.15em; }
+/* slide change, fitted frame by frame on the reference (tools/ease-fit.mjs): every piece travels 120% of its line
+   with expo out over 1.2s; the outgoing slide leaves at once, the incoming one starts 0.3s later. Title letters
+   step 20ms apart both ways; description lines and location words step 100ms coming in and leave together. */
+.wellness-slideshow .title .char { display: inline-block; transform: translate3d(0, 120%, 0);
+  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) calc(0.3s + var(--c, 0) * 0.02s); }
+/* their lines stay put (the drawer choreography still moves them, with its own rules) */
+.wellness-slideshow .title .line, .wellness-slideshow .location .line { transform: none; transition: none; }
+.wellness-slideshow .title.is-in .char { transform: none; }
+.wellness-slideshow .title.is-out .char { transform: translate3d(0, -120%, 0); transition-delay: calc(var(--c, 0) * 0.02s); }
+.wellness-slideshow .border { height: 1px; background: var(--sand); margin-top: calc(48 * var(--v)); }
+.wellness-slideshow .center { position: relative; display: flex; justify-content: space-between; align-items: center; padding: calc(20 * var(--v)) 0; height: calc(63.4 * var(--v)); }
+.wellness-slideshow .center + .border { margin-top: 0; }
+.wellness-slideshow .explore { display: flex; align-items: center; gap: calc(20 * var(--v)); color: #fff; cursor: pointer; }
+.wellness-slideshow .explore .icon { width: calc(12 * var(--v)); height: calc(23.5 * var(--v)); display: flex; align-items: center; }
+.wellness-slideshow .explore .icon svg { width: 100%; height: calc(14.8 * var(--v)); }
+.wellness-slideshow .explore .text { font-size: calc(20 * var(--v)); line-height: calc(20 * var(--v)); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--expo); }
+.wellness-slideshow .explore:hover .text { background-size: 100% 1px; }
+.wellness-slideshow .number { display: flex; font-size: calc(20 * var(--v)); line-height: calc(23.5 * var(--v)); }
+.wellness-slideshow .current { display: inline-block; height: calc(23.5 * var(--v)); overflow: hidden; }
+.wellness-slideshow .current__inner { display: flex; flex-direction: column; transition: transform 0.9s var(--expo); }
+.wellness-slideshow .current__inner span { height: calc(23.5 * var(--v)); }
+.wellness-slideshow .inactive { opacity: 0.5; white-space: pre; }
+.wellness-slideshow .location-wrapper { position: absolute; left: calc(761 * var(--u)); top: calc(20.7 * var(--v)); width: calc(250 * var(--v)); height: calc(48 * var(--v)); overflow: hidden; }
+.wellness-slideshow .location { position: absolute; left: 0; top: 0; font-size: calc(20 * var(--v)); line-height: calc(24 * var(--v)); }
+.wellness-slideshow .footer { position: absolute; left: 0; right: 0; bottom: calc(80 * var(--v)); padding: 0 calc(64 * var(--u)); }
+.wellness-slideshow .desc-wrapper { position: relative; width: calc(310 * var(--v)); height: calc(72 * var(--v)); overflow: hidden; }
+.wellness-slideshow .desc { position: absolute; left: 0; top: 0; font-size: calc(18 * var(--v)); line-height: calc(24 * var(--v)); }
+.wellness-slideshow .desc .line, .wellness-slideshow .location .w { transform: translate3d(0, 120%, 0);
+  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) calc(0.3s + var(--i, 0) * 0.1s); }
+.wellness-slideshow .location .w { display: inline-block; }
+.wellness-slideshow .location .w:nth-child(2) { --i: 1; } .wellness-slideshow .location .w:nth-child(3) { --i: 2; }
+.wellness-slideshow .location .w:nth-child(4) { --i: 3; } .wellness-slideshow .location .w:nth-child(5) { --i: 4; }
+.wellness-slideshow .location .w:nth-child(6) { --i: 5; }
+.wellness-slideshow .desc.is-in .line, .wellness-slideshow .location.is-in .w { transform: none; }
+.wellness-slideshow .desc.is-out .line, .wellness-slideshow .location.is-out .w { transform: translate3d(0, -120%, 0); transition-delay: 0s; }
+/* the first slide is already in place when the page shows (load and arrival alike): no transition for it */
+.wellness-slideshow.is-static .char, .wellness-slideshow.is-static .line, .wellness-slideshow.is-static .w { transition: none; }
+
+.wellness-slideshow .preview { position: absolute; right: calc(64 * var(--v)); bottom: calc(80 * var(--v)); display: flex; align-items: center; gap: calc(10 * var(--v)); }
+.preview__item { display: flex; flex-direction: column; gap: calc(6 * var(--v)); width: calc(156 * var(--v)); color: #fff; text-align: left; cursor: pointer; }
+.preview__number { font-size: calc(18 * var(--v)); line-height: calc(24 * var(--v)); }
+.preview__image { display: block; position: relative; width: 100%; height: calc(96 * var(--v)); overflow: hidden; }
+.preview__image-wrapper { position: absolute; inset: 0; transition: transform 1.2s var(--expo); }
+.preview__image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.preview__item.active .preview__image-wrapper { transform: scale(1.092); }
+.preview__loading { position: absolute; left: 0; right: 0; top: calc(100% + 14 * var(--v)); display: flex; gap: calc(10 * var(--v)); }
+.preview__bar { position: relative; width: calc(156 * var(--v)); height: 2px; background: rgba(255, 255, 255, 0.4); transform-origin: 0 0; }
+.preview__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+
+/* ---------- drawer ---------- */
+.drawer { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.drawer-overlay { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 0.8s var(--ease); }
+.drawer-content { position: absolute; top: 0; right: 0; width: calc(784 * var(--u)); height: 100%; background: var(--ink); color: var(--sand); overflow-y: auto; scrollbar-width: none; transform: translateX(105%); transition: transform 1s var(--expo); }
+.drawer-content::-webkit-scrollbar { display: none; }
+.drawer.open { pointer-events: auto; }
+.drawer.open .drawer-overlay { opacity: 0.4; }
+.drawer.open .drawer-content { transform: none; }
+.drawer-scroll { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+/* every drawer measure scales with the width, as on the reference (1440: 1 unit = 1px) */
+.drawer-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: calc(56 * var(--u) + 1px); padding: 0 calc(32 * var(--u)); background: var(--ink); border-bottom: 1px solid rgba(208, 203, 190, 0.5); font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); }
+.drawer-header .name { position: absolute; left: 50%; transform: translateX(-50%); }
+.close-button { display: flex; align-items: center; gap: calc(16 * var(--u)); padding: calc(7 * var(--u)) calc(16 * var(--u)); margin-right: calc(-16 * var(--u)); color: var(--sand); font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); }
+.close-button svg { width: calc(12 * var(--u)); height: calc(12 * var(--u)); transition: transform 0.6s var(--expo); }
+.close-button:hover svg { transform: rotate(90deg); }
+.drawer-body { width: calc(396 * var(--u)); margin: 0 auto; padding: calc(96 * var(--u)) 0 calc(76 * var(--u)); }
+.drawer-image { width: calc(192 * var(--u)); height: calc(232 * var(--u)); overflow: hidden; }
+.drawer-image img { width: 100%; height: 100%; object-fit: cover; }
+.drawer-title { margin-top: calc(64 * var(--u)); }
+.drawer-description { margin-top: calc(40 * var(--u)); display: flex; flex-direction: column; gap: calc(18 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(24 * var(--u)); }
+.drawer-cta { margin-top: calc(64 * var(--u)); }
+.drawer-cta .discover { display: flex; align-items: center; justify-content: space-between; height: calc(48.8 * var(--u)); padding: calc(18 * var(--u)) calc(20 * var(--u)); position: relative; color: var(--sand); font-size: calc(16 * var(--u)); line-height: calc(12.8 * var(--u)); }
+.drawer-cta svg:not(.frame) { width: calc(10 * var(--u)); height: 0.8em; }
+/* the frame is drawn, not a border (so it takes no room): a half-strength outline, and on hover a full one traced
+   round from the bottom-left corner (0.8s, 0.2s in / 0.3s out), as on the reference; its viewBox is the button's
+   whole-pixel size x 1.2, set by dest.js */
+.drawer-cta .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.drawer-cta .frame path { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.drawer-cta .frame path:first-child { opacity: 0.5; }
+.drawer-cta .frame path + path { stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s cubic-bezier(0.24, 0.43, 0.15, 0.97) 0.3s; }
+.drawer-cta .discover:hover .frame path + path { stroke-dashoffset: 0; transition-delay: 0.2s; }
+.drawer-footer { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 calc(32 * var(--u)) calc(32 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); pointer-events: none; }
+.drawer-footer .overlay-gradient { position: absolute; left: 0; right: 0; top: calc(-60 * var(--u)); height: calc(120 * var(--u)); background: linear-gradient(rgba(43, 53, 48, 0), var(--ink)); z-index: -1; }
+.drawer-footer svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+
+/* ---------- phone ---------- */
+@media (max-width: 767.98px) {
+  .wellness-slideshow .content { padding: calc(345 * var(--v)) calc(15 * var(--u)) calc(163 * var(--v)); }
+  .wellness-slideshow .title-wrapper { height: calc(55 * var(--v)); }
+  .wellness-slideshow .title { font-size: calc(55 * var(--v)); line-height: calc(55 * var(--v)); }
+  .wellness-slideshow .border { margin-top: calc(40 * var(--v)); }
+  .wellness-slideshow .center { height: calc(53.3 * var(--v)); padding: calc(16 * var(--v)) 0; }
+  .wellness-slideshow .explore, .wellness-slideshow .location-wrapper { display: none; }
+  .wellness-slideshow .number { font-size: calc(16 * var(--v)); line-height: calc(19.2 * var(--v)); }
+  .wellness-slideshow .current, .wellness-slideshow .current__inner span { height: calc(19.2 * var(--v)); }
+  .wellness-slideshow .footer { position: static; padding: 0; margin-top: calc(40 * var(--v)); }
+  .wellness-slideshow .desc-wrapper { width: calc(260 * var(--v)); height: calc(60 * var(--v)); }
+  .wellness-slideshow .desc { font-size: calc(16 * var(--v)); line-height: calc(20 * var(--v)); }
+  .wellness-slideshow .preview { right: calc(20 * var(--v)); bottom: calc(40 * var(--v)); gap: calc(10 * var(--v)); }
+  .preview__item { width: calc(76 * var(--v)); gap: 0; }
+  .preview__number { display: none; }
+  .preview__image { height: calc(48 * var(--v)); }
+  .preview__loading { top: calc(100% + 7 * var(--v)); gap: calc(10 * var(--v)); }
+  .preview__bar { width: calc(76 * var(--v)); height: 1px; }
+  .drawer-content { width: 100%; }
+  /* phones: the destination name sits left in the header, no "Destinations" label and no Scroll footer */
+  .drawer-header { height: calc(56 * var(--u) + 1.3px); padding: 0 calc(20 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); }
+  .drawer-header .destinations { display: none; }
+  .drawer-header .name { position: static; transform: none; }
+  .close-button { gap: calc(8 * var(--u)); padding: calc(6 * var(--u)) calc(14 * var(--u)); margin-right: calc(-14 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); }
+  .close-button svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+  .drawer-body { width: auto; padding: calc(96 * var(--u)) calc(48 * var(--u)) calc(76 * var(--u)); }
+  .drawer-description { gap: calc(16 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(64 / 3 * var(--u)); }
+  .drawer-footer { display: none; }
+}
+
+/* measured: the title is set at 144 units on a 110 unit tall box (72 on 55 on phones) */
+.wellness-slideshow .title { height: calc(110 * var(--v)); font-size: calc(144 * var(--v)); line-height: calc(144 * var(--v)); }
+.wellness-slideshow .explore { text-align: left; }
+.wellness-slideshow .desc, .wellness-slideshow .location { color: #fff; }
+@media (max-width: 767.98px) {
+  .wellness-slideshow .title { height: calc(55 * var(--v)); font-size: calc(72 * var(--v)); line-height: calc(72 * var(--v)); }
+  /* the reference: a 1.333337 line, and a box 3.75em tall (the last line's descenders just clipped, as there) */
+  .wellness-slideshow .desc { line-height: calc(16 * 1.333337 * var(--v)); }
+  .wellness-slideshow .desc-wrapper { height: calc(60 * var(--v)); }
+  .wellness-slideshow .center { height: calc(51.3 * var(--v)); }
+}
+
+/* narrower screens (seen from 800 to 1025 wide, not at 1100): the block moves up and the text sits 372 units above the bottom */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .wellness-slideshow .content { padding-top: calc(140 * var(--v)); }
+  .wellness-slideshow .footer { bottom: calc(300 * var(--v)); }
+}
+.wellness-slideshow { cursor: pointer; }
+.wellness-slideshow .explore .text, .wellness-slideshow .explore:hover .text { background: none; }
+/* the slide's own footer row is not the site footer: no band behind it */
+.wellness-slideshow .footer { background: none; }
+/* location sits at a height-driven distance from the right edge: fitted on 5 viewports (1100-2133 wide, 700-1080 high), all within 1px */
+@media (min-width: 768px) { .wellness-slideshow .location-wrapper { left: calc(100vw - 556.2 * var(--v) - 62.5 * var(--u)); } }
+/* texts sit on the reference's baselines through the shared --bl offset (tools/baseline-match.mjs). The slide counter
+   is set in the reference face's normal line, round(ascent) + round(descent), so it gets that box here; the drawer
+   copy keeps the reference's 1.33333 line. */
+.wellness-slideshow .number { line-height: calc(round(0.96em, 1px) + round(0.218em, 1px)); }
+.drawer-description { line-height: 1.33333; }
+@media (max-width: 767.98px) { .close-button { line-height: 1.25; } }
+/* the slide title and location are absolutely placed (top 0): they take the offset as a margin */
+.wellness-slideshow .title, .wellness-slideshow .location { margin-top: var(--bl); }
+.wellness-slideshow .explore .text, .wellness-slideshow .number > span,
+.drawer-header .destinations, .close-button .text, .drawer-title h3, .drawer-description p, .drawer-footer p { position: relative; top: var(--bl); }
+
+/* ---------- drawer choreography, timed frame by frame on the reference ----------
+   open: the slide steps aside: image -15vw, header up 120%, gradient off (one tween with the panel), texts rise
+   out of their masks (expo out 1.2s, title first), thumbnails slide 350% right (expo 1.4s), rules shrink to the right.
+   close (is-drawer-snap for one frame, then is-drawer-back): texts rise back from below, rules grow from the left. */
+.drawer-content { transition: transform 0.872s cubic-bezier(0.25, 0.5, 0.15, 1) 0.03s; }
+.drawer.open .drawer-content { transition: transform 0.826s cubic-bezier(0.2, 0.4, 0.15, 1) 0.02s; }
+.drawer.open .drawer-overlay { opacity: 0; }
+html.is-drawer-open .wellness-slideshow .image-wrapper,
+html.is-drawer-open .site-header,
+html.is-drawer-open .wellness-slideshow .overlay-gradient { transition: transform 0.826s cubic-bezier(0.2, 0.4, 0.15, 1) 0.02s, opacity 0.826s cubic-bezier(0.2, 0.4, 0.15, 1) 0.02s; }
+html.is-drawer-snap .wellness-slideshow .image-wrapper, html.is-drawer-back .wellness-slideshow .image-wrapper,
+html.is-drawer-snap .site-header, html.is-drawer-back .site-header,
+html.is-drawer-snap .wellness-slideshow .overlay-gradient, html.is-drawer-back .wellness-slideshow .overlay-gradient { transition: transform 0.872s cubic-bezier(0.25, 0.5, 0.15, 1) 0.03s, opacity 0.872s cubic-bezier(0.25, 0.5, 0.15, 1) 0.03s; }
+html.is-drawer-open .wellness-slideshow .image-wrapper { transform: translateX(-15vw); }
+html.is-drawer-open .site-header { transform: translateY(-120%); }
+html.is-drawer-open .wellness-slideshow .overlay-gradient { opacity: 0; }
+
+/* texts */
+html.is-drawer-open .wellness-slideshow .title.is-in .line { transform: translate3d(0, -120%, 0); transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+html.is-drawer-open .wellness-slideshow .desc.is-in .line,
+html.is-drawer-open .wellness-slideshow .location.is-in .line { transform: translate3d(0, -120%, 0); transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.06s; }
+.wellness-slideshow .explore, .wellness-slideshow .number { clip-path: inset(0 -20px 0 -20px); }
+html.is-drawer-open .wellness-slideshow .explore,
+html.is-drawer-open .wellness-slideshow .number { transform: translateY(-120%); clip-path: inset(120% -20px -120% -20px); transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.03s, clip-path 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.03s; }
+html.is-drawer-open .wellness-slideshow .number { transition-delay: 0.09s; }
+html.is-drawer-snap .wellness-slideshow .title.is-in .line,
+html.is-drawer-snap .wellness-slideshow .desc.is-in .line,
+html.is-drawer-snap .wellness-slideshow .location.is-in .line { transform: translate3d(0, 120%, 0); transition: none; }
+html.is-drawer-snap .wellness-slideshow .explore,
+html.is-drawer-snap .wellness-slideshow .number { transform: translateY(120%); clip-path: inset(-120% -20px 120% -20px); transition: none; }
+html.is-drawer-back .wellness-slideshow .title.is-in .line { transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+html.is-drawer-back .wellness-slideshow .desc.is-in .line,
+html.is-drawer-back .wellness-slideshow .location.is-in .line { transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.15s; }
+html.is-drawer-back .wellness-slideshow .explore,
+html.is-drawer-back .wellness-slideshow .number { transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), clip-path 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+html.is-drawer-back .wellness-slideshow .number { transition-delay: 0.07s; }
+
+/* thumbnails and rules */
+html.is-drawer-open .wellness-slideshow .preview__item { transform: translateX(350%); transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1) 0.06s; }
+html.is-drawer-snap .wellness-slideshow .preview__item, html.is-drawer-back .wellness-slideshow .preview__item { transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1); }
+.wellness-slideshow .border { transform-origin: left; }
+html.is-drawer-open .wellness-slideshow .border { transform: scaleX(0); transform-origin: right; transition: transform 1.4s cubic-bezier(0.33, 1, 0.68, 1); }
+html.is-drawer-snap .wellness-slideshow .border, html.is-drawer-back .wellness-slideshow .border { transition: transform 1s cubic-bezier(0.33, 1, 0.68, 1); }
+/* the drawer photo settles from 1.2 to 1 as the panel opens (cubic out, 1.4s) */
+.drawer-image img { transform: scale(1.2); transition: transform 1.4s cubic-bezier(0.33, 1, 0.68, 1); }
+.drawer.open .drawer-image img { transform: none; }
+/* thumbnails: the photo zooms to 1.1 under the pointer, 0.8s on the reference's curve, both ways */
+.preview__image img { transition: transform 0.8s cubic-bezier(0.24, 0.43, 0.15, 0.97); }
+@media (hover: hover) { .preview__item:hover .preview__image img { transform: scale(1.1); } }
+/* the reference centres the location box 489v from the top of the slide; .center itself sits at 443v + 1px */
+@media (min-width: 768px) { .wellness-slideshow .location-wrapper { top: calc(22 * var(--v) - 1px); } }
+/* the reference's label: a row as tall as its face's normal line (round ascent + round descent), the text box
+   0.05em short of its lines and the text pulled up 0.05em inside it */
+@media (min-width: 768px) {
+  .wellness-slideshow .explore { font-size: calc(20 * var(--v)); }
+  .wellness-slideshow .explore .icon { height: calc(round(0.96em, 1px) + round(0.218em, 1px)); }
+  .wellness-slideshow .explore .text { margin-bottom: -0.05em; top: calc(var(--bl) - 0.05em); }
+  /* the icon is an inline svg standing on the baseline of that normal line */
+  .wellness-slideshow .explore .icon { display: block; line-height: calc(round(0.96em, 1px) + round(0.218em, 1px)); }
+  .wellness-slideshow .explore .icon svg { display: inline-block; vertical-align: baseline; position: relative; top: var(--bl); }
+}
+/* 768 to 1080 wide the row is a 12-column grid (gutter 100vw/60): the label gets 4 columns, so on tall screens its
+   text wraps and the icon shrinks with it (flex), and the row grows with its content */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .wellness-slideshow .center { --gut: calc(100vw / 60); --col: calc((100vw - 128 * var(--u) - 11 * var(--gut)) / 12); height: auto; }
+  .wellness-slideshow .explore { width: calc(4 * var(--col) + 3 * var(--gut)); align-self: flex-start; }
+  .wellness-slideshow .explore .icon { flex: 0 1 auto; min-width: 0; }
+  .wellness-slideshow .explore .icon svg { height: auto; aspect-ratio: 12 / 14.8; }
+  .wellness-slideshow .explore .text { flex: 0 1 auto; min-width: 0; }
+  /* the counter keeps to the top of a grown row and gets 2 columns, ending at the right: when that is too narrow
+     (tall tablets) its parts shrink, "— 03" wraps and the rolling digit window grows with the row, as on the reference */
+  .wellness-slideshow .number { align-self: stretch; width: calc(2 * var(--col) + var(--gut)); justify-content: flex-end; }
+  .wellness-slideshow .number > span { flex: 0 1 auto; min-width: 0; }
+  .wellness-slideshow .inactive { white-space: normal; }
+}
+/* the digits roll in steps of the counter's line, the face's normal line (round ascent + round descent) */
+.wellness-slideshow .current, .wellness-slideshow .current__inner span { height: calc(round(0.96em, 1px) + round(0.218em, 1px)); }
+@media (min-width: 768px) and (max-width: 1080px) { .wellness-slideshow .current { height: auto; } .wellness-slideshow .current__inner { height: 0; } }
+/* from 768 to 1080 wide (inclusive, like the reference) the reference centres it 346v down, while .center starts at 298v + 1px */
+@media (min-width: 768px) and (max-width: 1080px) { .wellness-slideshow .location-wrapper { top: calc(24 * var(--v) - 1px); } }
+/* counter widths as on the reference (measured in em): the digit window is "01" plus two spaces wide, the dash run
+   1.0718em with its dash inked from 0.041em to 0.717em, the total 1.271em. The stand-in face's spaces (0.26em) are
+   narrowed to 0.0273em and its em dash (ink 0.02-1.04em) is drawn 0.6637 wide, in a 1.0172em box. Same on phones. */
+.wellness-slideshow .current { width: 1.5917em; flex-shrink: 0; }
+.wellness-slideshow .inactive { word-spacing: -0.2327em; }
+.wellness-slideshow .dash { display: inline-block; width: 1.0172em; transform: scaleX(0.6637); transform-origin: 0 0; }
+.wellness-slideshow .total { display: inline-block; width: 1.271em; word-spacing: normal; }
+/* the middle row is its content (the normal line of the label and the counter) plus 20v above and below */
+@media (min-width: 768px) { .wellness-slideshow .center { height: auto; } }
+/* the description is absolutely placed too: it takes the baseline offset as a margin */
+.wellness-slideshow .desc { margin-top: var(--bl); }
+/* the reference's drawer is a plain block: on screens taller than its content (portrait tablets) the footer follows
+   the content instead of the bottom edge. Its footer is held 32u off the bottom by its sticky offset, not padding. */
+.drawer-scroll { display: block; min-height: auto; flex-shrink: 0; }
+@media (min-width: 768px) { .drawer-footer { padding: 0 calc(32 * var(--u)); bottom: calc(32 * var(--u)); } }
+/* and its scroller is a column flex box around that block, which is what lets the stuck footer's 32u count in the
+   scroll range (699 at 1440 x 900, as on the reference) */
+.drawer-content { display: flex; flex-direction: column; justify-content: space-between; }
+/* phones: the reference's button sits 48u under the copy, its label 14u on a 0.8 line */
+@media (max-width: 767.98px) {
+  .drawer-cta { margin-top: calc(48 * var(--u)); }
+  .drawer-cta .discover { height: calc(47.2 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(11.2 * var(--u)); }
+}
+/* the button label needs no offset: measured against the button at 375-2560 it already sits on the reference's
+   baseline (its weight's metrics differ from the regular face the --bl formula assumes) */

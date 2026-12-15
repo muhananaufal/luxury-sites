@@ -1,0 +1,7 @@
+[
+  { "name": "slide number", "ref": ".wellness-slideshow .number .total", "clone": ".wellness-slideshow .number .total" },
+  { "name": "slide explore", "ref": ".wellness-slideshow .explore .title", "clone": ".wellness-slideshow .explore .text" },
+  { "name": "slide location", "ref": ".location-0", "clone": ".location-0" },
+  { "name": "slide title", "ref": ".wellness-slideshow .title-0", "clone": ".wellness-slideshow .title-0" },
+  { "name": "slide desc", "ref": ".wellness-slideshow .desc-0", "clone": ".wellness-slideshow .desc-0" }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "name": "menu item",
+    "orig": ".popup .menu__item:nth-child(2) .button-link",
+    "clone": ".popup .menu__item:nth-child(2) .button-link",
+    "pre": {
+      "orig": "header .hamburger",
+      "clone": ".site-header .hamburger"
+    }
+  },
+  {
+    "name": "menu email",
+    "orig": ".popup .contact .item .link",
+    "clone": ".popup .contact a.link >> nth=0",
+    "pre": {
+      "orig": "header .hamburger",
+      "clone": ".site-header .hamburger"
+    }
+  },
+  {
+    "name": "menu social",
+    "orig": ".popup .socmed-list li a",
+    "clone": ".popup .socials li a",
+    "pre": {
+      "orig": "header .hamburger",
+      "clone": ".site-header .hamburger"
+    }
+  },
+  {
+    "name": "header link",
+    "orig": "header nav .menu a.link >> nth=1",
+    "clone": ".site-header .nav .menu a.link >> nth=1"
+  },
+  {
+    "name": "discover button",
+    "orig": "a.button-link:has-text('Discover ELEMENTIS')",
+    "clone": "a.button-link:has-text('Discover Arboria')"
+  },
+  {
+    "name": "nature row",
+    "orig": ".buttonlist-directional >> nth=1",
+    "clone": ".buttonlist-directional >> nth=1"
+  },
+  {
+    "name": "sign up",
+    "orig": "button.form-button",
+    "clone": "button.form-button"
+  },
+  {
+    "name": "footer link",
+    "orig": "footer a.link:has-text('Wellness')",
+    "clone": "footer a.link:has-text('Wellness')"
+  },
+  {
+    "name": "footer social",
+    "orig": "footer .socmed-list li a",
+    "clone": "footer .socmed-list li a"
+  },
+  {
+    "name": "cookie",
+    "orig": ".popup-cookies .content",
+    "clone": ".popup-cookies .content",
+    "keepCookie": true
+  },
+  {
+    "name": "header join",
+    "orig": "header div.btn",
+    "clone": ".site-header .join-btn"
+  },
+  {
+    "name": "hamburger",
+    "orig": "header .hamburger-spacing",
+    "clone": ".site-header .hamburger-spacing"
+  }
+]

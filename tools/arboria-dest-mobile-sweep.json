@@ -1,0 +1,9 @@
+[
+  { "name": "desc top", "sel": ".wellness-slideshow .desc|.wellness-slideshow .desc", "prop": "text-top" },
+  { "name": "desc left", "sel": ".wellness-slideshow .desc|.wellness-slideshow .desc", "prop": "text-left" },
+  { "name": "desc width", "sel": ".wellness-slideshow .desc|.wellness-slideshow .desc", "prop": "width" },
+  { "name": "desc font", "sel": ".wellness-slideshow .desc|.wellness-slideshow .desc", "prop": "fontSize" },
+  { "name": "desc lh", "sel": ".wellness-slideshow .desc|.wellness-slideshow .desc", "prop": "lineHeight" },
+  { "name": "number top", "sel": ".wellness-slideshow .number|.wellness-slideshow .number", "prop": "text-top" },
+  { "name": "border top", "sel": ".wellness-slideshow .border|.wellness-slideshow .border", "prop": "top" }
+]
