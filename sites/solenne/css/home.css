@@ -348,14 +348,15 @@ html[data-theme='light'] .btn-circle-bg .base, .on-light .btn-circle-bg .base { 
 .pin.is-open .pin-dot svg { transform: rotate(225deg); }
 .tips { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .tip { position: absolute; left: 0; top: 0; }
-/* closing runs on the reference's quicker ease-in; opening on its 0.8 s nav curve */
+/* closing runs on the reference's quicker ease-in; opening on its 0.8 s nav curve.
+   The scale comes first, as the reference's separate scale property does, so the 32-unit step and the half-height lift shrink with the card */
 .tip-card {
-  position: absolute; left: calc(32 * var(--u)); top: 0; width: calc(304 * var(--u)); height: calc(376 * var(--u)); padding: calc(24 * var(--u));
+  position: absolute; left: 0; top: 0; width: calc(304 * var(--u)); height: calc(376 * var(--u)); padding: calc(24 * var(--u));
   display: flex; flex-direction: column; justify-content: space-between; background: var(--cream); color: var(--navy); border-radius: calc(4 * var(--u));
-  transform: translateY(-50%) scale(0.75); opacity: 0; visibility: hidden;
+  transform: scale(0.75) translate(calc(32 * var(--u)), -50%); opacity: 0; visibility: hidden;
   transition: opacity 0.4s cubic-bezier(0.5, 0, 0.75, 0), transform 0.4s cubic-bezier(0.5, 0, 0.75, 0), visibility 0s 0.4s;
 }
-.tip.is-open .tip-card { opacity: 1; transform: translateY(-50%); visibility: visible; transition: opacity 0.8s var(--ease-nav), transform 0.8s var(--ease-nav), visibility 0s; }
+.tip.is-open .tip-card { opacity: 1; transform: scale(1) translate(calc(32 * var(--u)), -50%); visibility: visible; transition: opacity 0.8s var(--ease-nav), transform 0.8s var(--ease-nav), visibility 0s; }
 .tip-t, .tip-b { position: relative; margin: 0; }
 .tip-t .sx { white-space: normal; transform-origin: 0 0; width: calc(100% / 0.64); }
 /* a hairline frame 8 units in, its corners cut by 16-unit diagonals */
