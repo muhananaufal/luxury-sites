@@ -11,7 +11,7 @@
   --s: 1px;
   --pad: calc(48 * var(--s));
   --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Alike', Georgia, serif;
+  --serif: 'Asul', Georgia, serif;
   /* easing curves, named for where they were measured */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-menu: cubic-bezier(0.55, 0, 0, 1); /* phone menu, fitted rms 0.003 */

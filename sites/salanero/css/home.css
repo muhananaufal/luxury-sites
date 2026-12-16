@@ -6,9 +6,9 @@
 .hero-clip { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .hero-img, .hero-clip video { position: absolute; left: -2px; top: -2px; width: calc(100% + 4px); height: calc(100% + 4px); object-fit: cover; }
 .hero-words { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero-word { position: absolute; font-family: var(--serif); font-size: calc(180 * var(--f)); line-height: 1.2; white-space: nowrap; color: var(--cream); }
-.hero-word.w1 { left: var(--pad); top: 10px; }
-.hero-word.w2 { right: var(--pad); bottom: 4px; }
+.hero-word { position: absolute; font-family: var(--serif); font-weight: 700; font-size: calc(185.3 * var(--f)); line-height: calc(216 * var(--f)); white-space: nowrap; color: var(--cream); }
+.hero-word.w1 { left: var(--pad); top: 8px; margin-left: -0.033em; }
+.hero-word.w2 { right: var(--pad); bottom: 7px; margin-right: -0.022em; }
 .hero-word .lt { display: inline-block; }
 .hero-tag { position: absolute; z-index: 1; left: var(--pad); bottom: calc(44 * var(--s)); width: calc(432 * var(--f)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(24 * var(--s)); }
 
@@ -130,8 +130,9 @@ html.logo-on .home .bar-logo { opacity: 1; }
 
 /* ---------- phone layout (below 810px), written from the reference at 390 x 844 and 375 x 667 ---------- */
 @media (max-width: 809.98px) {
-  .hero-word { font-size: 54px; line-height: 0.9; }
-  .hero-word.w2 { bottom: 10px; }
+  .hero-word { font-size: 55.6px; line-height: 48.6px; }
+  .hero-word.w1 { top: 9px; }
+  .hero-word.w2 { bottom: 11px; }
   /* our hero photo is bright where the tagline sits: a soft shade keeps it readable (not in the reference) */
   .hero-clip::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgba(14, 18, 1, 0.6), rgba(14, 18, 1, 0.5) 45%, transparent); }
   .hero-tag { bottom: 89px; width: 320px; gap: 12px; }
