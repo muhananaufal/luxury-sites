@@ -1,0 +1,47 @@
+{
+ "w-lounge": {
+  "q": "lounge"
+ },
+ "w-bar-interior": {
+  "q": "bar interior"
+ },
+ "w-pub": {
+  "q": "pub"
+ },
+ "w-library": {
+  "q": "library"
+ },
+ "w-hotel-lobby": {
+  "q": "hotel lobby"
+ },
+ "w-restaurant-interior": {
+  "q": "restaurant interior"
+ },
+ "w-cafe-interior": {
+  "q": "cafe interior"
+ },
+ "w-wine-bar": {
+  "q": "wine bar"
+ },
+ "w-living-room": {
+  "q": "living room"
+ },
+ "w-fireplace": {
+  "q": "fireplace"
+ },
+ "w-bartender": {
+  "q": "bartender"
+ },
+ "w-old-building": {
+  "q": "old building"
+ },
+ "w-townhouse": {
+  "q": "townhouse"
+ },
+ "w-dark-interior": {
+  "q": "dark interior"
+ },
+ "w-candles": {
+  "q": "candles"
+ }
+}

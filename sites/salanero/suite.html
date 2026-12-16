@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="sd-intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salon N°1 — Sala Nero (design study)</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta name="description" content="Salon N°1, a suite of the fictional Sala Nero members' club, built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asul:wght@700&family=Inter+Tight:wght@400&display=block">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/parts.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+  <link rel="stylesheet" href="./css/suite.css">
+</head>
+<body class="suite">
+  <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
+  <div id="chrome-slot"></div>
+
+  <main class="page" data-page="suite">
+    <!-- the booking button rides along the whole page, pinned to the bottom of the screen -->
+    <div class="sd-book-layer" aria-hidden="false">
+      <div class="sd-book">
+        <a class="btn light large" href="#book" data-book><span class="roll" data-roll>Check Availability</span><span class="btn-arrow"><i></i><i></i></span></a>
+      </div>
+    </div>
+
+    <section class="sd-head" id="sd-head">
+      <div class="sd-stick">
+        <div class="sd-hint">
+          <span class="sd-hint-n" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 .2v13M2.3 8.6L7 13.2l4.7-4.6"/></svg></span>
+          <span class="sd-hint-t">Scroll to Explore</span>
+        </div>
+        <h1 class="sd-title" id="sd-title">Salon N°1</h1>
+      </div>
+
+      <div class="sd-gallery" id="sd-gallery"></div>
+      <div class="sd-hold" aria-hidden="true"></div>
+    </section>
+
+    <div class="trigger-cream" id="trigger-cream" aria-hidden="true"></div>
+
+    <section class="sd-details on-cream">
+      <h2 class="t72" data-fade data-rise>Suite Details</h2>
+      <div class="sd-row">
+        <p class="sd-label" data-fade data-rise>Description</p>
+        <p class="sd-desc" data-fade data-words>A long salon with a wood fire, deep sofas and a desk under the tall window; the bedroom looks onto the quiet courtyard. Salon N°1 is the warmest room in the house, filled with old pieces from many decades, as if a friend with good taste had just stepped out for a moment.</p>
+      </div>
+      <div class="sd-row">
+        <p class="sd-label" data-fade data-rise>Features</p>
+        <ul class="sd-features" id="sd-features"></ul>
+      </div>
+    </section>
+
+    <section class="sd-loc-head on-cream">
+      <h2 class="t72" data-fade data-rise>Location</h2>
+      <a class="btn dark" href="#map" data-book data-fade data-show><span class="roll" data-roll>Open in Maps</span><span class="btn-arrow"><i></i><i></i></span></a>
+    </section>
+    <a class="sd-map" id="map" href="#map" aria-label="A drawn map of the old quarter of Valmora (fictional)" data-cursor="map">
+      <svg class="sd-map-art" id="sd-map-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="sd-map-labels" id="sd-map-labels"></div>
+    </a>
+
+    <section class="sd-more on-cream">
+      <div class="sd-more-head">
+        <h2 class="t72" data-fade data-rise>Other Rooms to Stay</h2>
+        <a class="btn dark" href="./index.html#suites" data-fade data-show><span class="roll" data-roll>All Suites</span><span class="btn-arrow"><i></i><i></i></span></a>
+      </div>
+      <div class="sd-more-list" id="sd-more"></div>
+    </section>
+
+    <div id="footer-slot"></div>
+  </main>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" data-for="card"><span class="roll" data-roll>Suite Details</span><span class="btn-arrow"><i></i><i></i></span></span><span class="cursor-label" data-for="map"><span class="roll" data-roll>Open in Maps</span><span class="btn-arrow"><i></i><i></i></span></span></div>
+
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/suite.js"></script>
+</body>
+</html>

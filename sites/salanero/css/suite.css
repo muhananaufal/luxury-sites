@@ -1,0 +1,133 @@
+/* Sala Nero suite page: layout measured on the reference detail page at 1440 x 900. */
+
+/* ---------- booking button pinned to the bottom of the screen for the whole page ---------- */
+.sd-book-layer { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.sd-book { position: sticky; bottom: var(--pad); display: flex; justify-content: center; height: calc(20px + 32 * var(--s)); }
+.sd-book .btn { pointer-events: auto; }
+.btn.large { height: calc(20px + 32 * var(--s)); padding: calc(16 * var(--s)) calc(20 * var(--s)); gap: calc(8 * var(--s)); }
+html.cream .sd-book .btn.light { background: var(--dark); color: var(--cream); }
+.sd-book .btn { transition: background-color 0.65s var(--ease-out), color 0.65s var(--ease-out); }
+
+/* ---------- sticky title with the gallery scrolling over it ---------- */
+.sd-head { position: relative; }
+.sd-stick { position: sticky; top: 0; z-index: 0; height: 100vh; margin-bottom: -100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: calc(32 * var(--s)); gap: calc(8 * var(--s)); pointer-events: none; }
+.sd-hint { display: flex; gap: calc(2 * var(--s)); height: calc(15px + 15 * var(--s)); color: rgba(255, 240, 202, 0.8); }
+.sd-hint-n { display: flex; align-items: center; justify-content: center; width: calc(15px + 15 * var(--s)); border-radius: 2px; background: rgba(255, 240, 202, 0.07); }
+.sd-hint-n svg { width: 14px; height: 14px; animation: sd-bob 1.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+/* the arrow keeps bobbing, 2.4 s there and back (measured) */
+@keyframes sd-bob { from { transform: translateY(3px); } to { transform: translateY(-1.5px); } }
+.sd-hint-t { display: flex; align-items: center; padding: 0 calc(12 * var(--s)); border-radius: 64px; background: rgba(255, 240, 202, 0.07); font-size: 15px; line-height: 15px; }
+.sd-title { font-size: calc(180 * var(--f)); line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; color: var(--cream); }
+/* each word is a mask; its letters rise in on load and leave upwards at the end of the gallery */
+.sd-title .tw { display: inline-flex; overflow: hidden; padding: 0 0.06em; margin: 0 -0.06em; }
+.sd-title .tl { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+
+.sd-gallery { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(320 * var(--s)); padding: calc(100vh + 256 * var(--s)) var(--pad) 0; }
+.g-item { display: flex; margin: 0; }
+.g-item.right { justify-content: flex-end; }
+.g-fig { display: flex; flex-direction: column; gap: calc(12 * var(--s)); }
+.g-item.sq .g-fig, .g-item.pt .g-fig { width: calc((100% - 12 * var(--s)) / 2); }
+.g-item.wd .g-fig { width: calc(75% - 3 * var(--s)); }
+.g-img { position: relative; overflow: hidden; }
+.g-item.sq .g-img { aspect-ratio: 1; }
+.g-item.wd .g-img { aspect-ratio: 1005 / 670; }
+.g-item.pt .g-img { aspect-ratio: 666 / 833; }
+.g-img .par { position: absolute; left: 0; right: 0; top: -8%; height: 116%; will-change: transform; }
+.g-img img { width: 100%; height: 100%; object-fit: cover; }
+.g-cap { display: flex; justify-content: space-between; font-size: 15px; line-height: 15px; }
+.g-cap b, .g-cap i { font: inherit; }
+.g-cap span { opacity: 0.6; }
+.sd-hold { height: calc(100vh - 110px); } /* one screen less the header */
+
+/* the page turns cream 0.15 H before the title is released (measured at five sizes); the script tests the middle of
+   the screen, so the marker sits 0.65 H higher */
+.trigger-cream { position: relative; top: -65vh; }
+
+/* ---------- details: description and the feature list ---------- */
+.sd-details { padding: calc(128 * var(--s)) var(--pad); display: flex; flex-direction: column; gap: calc(128 * var(--s)); }
+.sd-row { display: flex; gap: calc(12 * var(--s)); }
+.sd-label { flex: 1; font-size: calc(18 * var(--f)); line-height: 1.3; letter-spacing: -0.18px; }
+.sd-desc { width: calc((100% - 12 * var(--s)) / 2); font-size: calc(28.8 * var(--f)); line-height: 1.2; letter-spacing: -0.2px; }
+.sd-desc[data-words] { --rise: 60px; }
+.sd-label[data-rise] { --rise: 100px; }
+.sd-features { width: calc((100% - 12 * var(--s)) / 2); }
+.sd-feat { display: flex; justify-content: space-between; align-items: center; gap: calc(24 * var(--s)); padding: calc(12 * var(--s)) 0; position: relative; font-size: calc(18 * var(--f)); line-height: 1.2; letter-spacing: -0.18px; }
+.sd-feat:first-child { padding-top: 0; }
+.sd-feat::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(14, 18, 1, 0.1); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s cubic-bezier(0.3, 0, 0, 1) calc(var(--i) * 0.1s); }
+.drawn .sd-feat::after { transform: none; }
+.sd-feat-k p { color: rgba(14, 18, 1, 0.6); }
+.sd-feat-k { display: flex; align-items: center; gap: calc(10 * var(--s)); }
+.sd-feat-i { display: flex; align-items: center; justify-content: center; width: calc(20 * var(--s)); height: calc(20 * var(--s)); opacity: 0.6; }
+.sd-feat-i svg { width: calc(14 * var(--s)); height: calc(14 * var(--s)); }
+.sd-feat-v { text-align: right; }
+.sd-feat p { overflow: clip; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+
+/* ---------- location: a heading row and a drawn map of the fictional town ---------- */
+.sd-loc-head { display: flex; align-items: flex-end; gap: calc(32 * var(--s)); padding: calc(128 * var(--s)) var(--pad) calc(48 * var(--s)); }
+.sd-loc-head .btn, .sd-more-head .btn { margin-bottom: calc(14 * var(--s)); }
+/* the map is a 1440 x 900 drawing: --m is the size of one of its units, --ox / --oy its top left corner */
+.sd-map { --m: var(--f); --ox: 0px; --oy: 0px; position: relative; display: block; height: calc(900 * var(--f)); overflow: hidden; }
+.sd-map-art { position: absolute; left: var(--ox); top: var(--oy); width: calc(1440 * var(--m)); height: calc(900 * var(--m)); -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+.sd-map-labels { position: absolute; left: var(--ox); top: var(--oy); }
+.map-pin { position: absolute; left: 0; top: 0; padding: calc(5 * var(--s)) calc(8 * var(--s)); border-radius: 2px; background: rgba(189, 131, 70, 0.1); color: var(--dark); font-size: 14px; line-height: 16.8px; white-space: nowrap; }
+.map-pin.home { background: var(--terra); color: var(--cream); }
+
+/* ---------- other suites ---------- */
+.sd-more { display: flex; flex-direction: column; gap: calc(64 * var(--s)); padding: calc(256 * var(--s)) var(--pad) calc(48 * var(--s)); }
+.sd-more-head { display: flex; align-items: flex-end; gap: calc(32 * var(--s)); }
+.sd-more-list { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--s)); align-items: start; }
+
+/* ---------- start state of the load animation ---------- */
+.sd-intro .sd-title .tl { transform: translateY(400px) rotate(8deg); }
+.sd-intro .sd-hint, .sd-intro .sd-book .btn, .sd-intro .bar-menu { opacity: 0; }
+
+/* booking button pulse: a ring grows from -1 to 15 px while it fades out, every 2.5 s (fitted, rms 0.001) */
+@keyframes sd-pulse {
+  0% { box-shadow: 0 0 0 -1px rgb(var(--ring) / 0.85); animation-timing-function: cubic-bezier(0.69, -0.01, 0.03, 0.97); }
+  96%, 100% { box-shadow: 0 0 0 15px rgb(var(--ring) / 0); }
+}
+.sd-book .btn { --ring: 255 240 202; animation: sd-pulse 2.5s infinite; }
+html.cream .sd-book .btn { --ring: 14 18 1; }
+/* the club on the map: a dot with a ring that grows and fades every 2.55 s (measured) */
+.map-here { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.map-here b { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--terra); }
+.map-here i { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--terra); animation: sd-map-pulse 2.55s cubic-bezier(0.66, 0, 0, 1) infinite; }
+@keyframes sd-map-pulse { from { transform: scale(0.45); opacity: 0.18; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .map-here i, .sd-book .btn, .sd-hint-n svg { animation: none; } .sd-feat::after { transition: none; } }
+
+/* ---------- phone (below 810px), measured at 390 x 844 and 375 x 667 ---------- */
+@media (max-width: 809.98px) {
+  .sd-book { bottom: 12px; height: 50px; }
+  .btn.large { height: 50px; }
+
+  .sd-stick { padding-bottom: 96px; }
+  .sd-hint { height: 28px; }
+  .sd-hint-n { width: 28px; }
+  .sd-hint-t { font-size: 13px; line-height: 13px; }
+  .sd-title { font-size: 56px; }
+
+  .sd-gallery { gap: 96px; padding-top: calc(100vh + 96px); }
+  .g-item.sq .g-fig, .g-item.pt .g-fig { width: calc(75% - 3px); }
+  .g-cap { font-size: 13px; line-height: 13px; }
+  .sd-hold { height: calc(100vh - 54px); }
+
+  .sd-details { padding: 96px var(--pad) 0; gap: 48px; }
+  .sd-row { flex-direction: column; gap: 12px; }
+  .sd-row:last-child { gap: 20px; }
+  .sd-label { flex: none; font-size: 15px; color: rgba(14, 18, 1, 0.6); }
+  .sd-desc, .sd-features { width: 100%; }
+  .sd-desc { font-size: 24px; }
+  .sd-feat { font-size: 15px; }
+
+  .sd-loc-head { flex-direction: column; align-items: flex-start; gap: 16px; padding: 96px var(--pad) 48px; }
+  /* the club stays in the middle of a 300px strip; the drawing only grows when the strip is wider than its halves */
+  .sd-map { --m: max(0.4444px, 50vw / 634); --ox: calc(50vw - 634 * var(--m)); --oy: calc(150px - 449 * var(--m)); height: 300px; }
+  .map-pin { padding: 3px 6px; font-size: 12px; line-height: 14.4px; }
+
+  .sd-loc-head .btn, .sd-more-head .btn { margin-bottom: 0; }
+
+  .sd-more { gap: 48px; padding: 96px var(--pad) 48px; }
+  .sd-more-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .sd-more-list { grid-template-columns: 1fr; gap: 48px; }
+  .sd-more-list .card.h .card-img { aspect-ratio: 3 / 2; }
+}
