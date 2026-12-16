@@ -19,6 +19,8 @@ export default defineConfig({
         arboriaDestinations: resolve(root, 'arboria/destinations.html'),
         solenne: resolve(root, 'solenne/index.html'),
         solenneApartments: resolve(root, 'solenne/apartments.html'),
+        salanero: resolve(root, 'salanero/index.html'),
+        salaneroSuite: resolve(root, 'salanero/suite.html'),
       },
     },
   },

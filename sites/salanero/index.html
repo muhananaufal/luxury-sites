@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="is-intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala Nero — private members' club (design study)</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta name="description" content="Sala Nero is a fictional members' club, built as a layout and motion study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asul:wght@700&family=Inter+Tight:wght@400&display=block">
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/parts.css">
+  <link rel="stylesheet" href="./css/mobile.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <script>
+    // the intro plays on a typed URL or a reload; coming back from another Sala Nero page skips it
+    (() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { same = false; }
+      if (nav && nav.type !== 'reload' && same) document.documentElement.classList.remove('is-intro');
+    })();
+  </script>
+</head>
+<body class="home">
+  <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
+  <div id="chrome-slot"></div>
+
+  <main class="page" data-page="home">
+    <h1 class="sr-only">Sala Nero — a private members' club with suites in the old quarter</h1>
+
+    <section class="hero" id="hero">
+      <div class="hero-media" id="hero-media">
+        <div class="hero-clip">
+          <img class="hero-img" src="./img/photos/hero.jpg" alt="An iced drink on a wooden table in front of a dim bar">
+        </div>
+      </div>
+      <div class="hero-words" aria-hidden="true">
+        <p class="hero-word w1" data-letters>SALA</p>
+        <p class="hero-word w2" data-letters>NERO</p>
+      </div>
+      <div class="hero-tag">
+        <p class="t28" data-words>A Members' Club with Suites in the Quiet Heart of Valmora</p>
+        <a class="btn light" href="#book" data-book><span class="roll" data-roll>Become a Member</span><span class="btn-arrow"><i></i><i></i></span></a>
+      </div>
+    </section>
+
+    <div class="big-text">
+      <p class="bt-p1" data-fade data-scrub="0.85,0.45">Behind</p>
+      <p class="bt-p2" data-fade data-scrub="0.85,0.45">an unmarked door lies a room of low light and long talk, where evenings slow down and stay.</p>
+    </div>
+
+    <div class="pimg" data-pimg data-fade>
+      <div class="pimg-frame"><img src="./img/photos/lounge.jpg" alt="Wooden chairs and tables on a patterned tile floor" loading="lazy"></div>
+      <div class="info" data-show><span class="info-a">Salon N°3</span><span class="info-b">The Lounge</span></div>
+    </div>
+
+    <section class="sec-head" id="suites">
+      <div class="badge" data-show><span class="badge-n" data-fade>9</span><span class="badge-t" data-fade>Suites</span></div>
+      <h2 class="t72" data-fade data-rise>Suites</h2>
+    </section>
+
+    <section class="suites">
+      <div class="suite-list" id="suite-list"></div>
+    </section>
+
+    <section class="host">
+      <h2 class="t135" data-fade data-rise>Hi, I'm Elena</h2>
+      <div class="host-row">
+        <div class="host-text">
+          <p class="t28" data-words>I opened Sala Nero for evenings that run long: a few lamps, one big table and nobody watching the clock.<br><br>What I care about is simple: that you walk in and feel expected. The rooms upstairs are not staged. They are warm, lived-in suites you can truly settle into, filled with old pieces and small finds that each carry a story, so that every suite keeps a character of its own.<br><br>I look after our members myself and take real joy in it, before, during and long after your stay.</p>
+          <a class="btn light" href="#book" data-book data-show><span class="roll" data-roll>Become a Member</span><span class="btn-arrow"><i></i><i></i></span></a>
+        </div>
+        <div class="host-img" data-radius data-drift="-1" data-fade><div class="par"><img src="./img/photos/host.jpg" alt="Hands pressing a lemon over a cocktail shaker" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <div class="tunnel" id="tunnel">
+      <div class="tunnel-stick">
+        <div class="tunnel-art" id="tunnel-art" aria-hidden="true"><svg viewBox="-68.5 -97 137 194" preserveAspectRatio="none"><path d="M-60 97V-30A60 60 0 0 1 60 -30V97M-44 97V-24A44 44 0 0 1 44 -24V97M-68.5 97H68.5"/><path d="M-30 -62h60M0 -97v35"/></svg></div>
+        <div class="tunnel-items" id="tunnel-items"></div>
+        <div class="tunnel-title"><h2 class="t100" data-words-scroll>Stay Late. Talk Longer.</h2></div>
+      </div>
+    </div>
+
+    <div class="trigger-cream" id="trigger-cream"></div>
+
+    <div class="big-text cream">
+      <p class="bt-p1" data-fade data-scrub="0.85,0.45">We believe</p>
+      <p class="bt-p2" data-fade data-scrub="0.85,0.45">a good evening deserves just as much care as a good home.</p>
+    </div>
+
+    <div class="pimg" data-pimg data-fade>
+      <div class="pimg-frame"><img src="./img/photos/bar.jpg" alt="Dark tables under low pendant lights" loading="lazy"></div>
+      <div class="info" data-show><span class="info-a">Salon N°1</span><span class="info-b">The Bar</span></div>
+    </div>
+
+    <section class="sec-head phil-head on-cream">
+      <h2 class="t72" data-fade data-rise>Our Philosophy</h2>
+    </section>
+
+    <section class="phil">
+      <div class="phil-row">
+        <article class="box b1" data-fade data-show>
+          <div class="box-top"><span class="box-icon" data-icon="discretion"></span><span class="ind">1</span></div>
+          <div class="box-text">
+            <h3 class="t28" data-scrub="1,0.6">Discretion</h3>
+            <p class="t18" data-scrub="0.85,0.35">No sign on the door, no lists, no photos. What is said at the table stays at the table, and every member is a guest.</p>
+          </div>
+        </article>
+        <article class="box b2" data-fade data-show>
+          <div class="box-top"><span class="box-icon" data-icon="warmth"></span><span class="ind">2</span></div>
+          <div class="box-text">
+            <h3 class="t28" data-scrub="0.85,0.45">Warmth</h3>
+            <p class="t18" data-scrub="0.85,0.35">Every room has a fire or a lamp worth sitting near. Soft chairs, slow service and small kind gestures make a place to return to.</p>
+          </div>
+        </article>
+        <article class="box b3" data-fade data-show>
+          <div class="box-top"><span class="box-icon" data-icon="heritage"></span><span class="ind">3</span></div>
+          <div class="box-text">
+            <h3 class="t28" data-scrub="0.85,0.45">Heritage</h3>
+            <p class="t18" data-scrub="0.85,0.35">An old townhouse, kept as it was. Worn floors, panelled walls and pieces with a past that were made to be used.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div class="notes-head marquee"><ul class="mq-track"></ul></div>
+      <div class="notes-cards marquee" data-marquee="-1" data-speed="40"><ul class="mq-track" id="notes-track"></ul></div>
+      <div class="stats">
+        <div class="stat"><p class="stat-v">1,204</p><p class="stat-l">Members</p></div>
+        <div class="stat"><p class="stat-v">12 / 12</p><p class="stat-l">Suites open</p></div>
+        <div class="stat"><p class="stat-v">4.92<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 0l3.2 6.6 7.3 1-5.3 5.1 1.3 7.3L11 16.6 4.5 20l1.3-7.3L.5 7.6l7.3-1z"/></svg></p><p class="stat-l">Member rating</p></div>
+      </div>
+    </section>
+
+    <section class="host loc on-cream">
+      <h2 class="t135" data-fade data-rise>Location</h2>
+      <div class="host-row">
+        <div class="host-text">
+          <p class="t28" data-words>Sala Nero sits behind a plain door in the old quarter of Valmora, steps from the river, the theatre and two late bakeries. Old stone, quiet rooms and the town right outside.</p>
+          <a class="btn dark" href="#book" data-book data-show><span class="roll" data-roll>Book Now</span><span class="btn-arrow"><i></i><i></i></span></a>
+        </div>
+        <div class="host-img sq" data-radius data-drift="-1" data-fade><div class="par"><img src="./img/photos/facade.jpg" alt="A brick front with warm light in the windows" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <div id="footer-slot"></div>
+  </main>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" data-for="card"><span class="roll" data-roll>Suite Details</span><span class="btn-arrow"><i></i><i></i></span></span></div>
+
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/home.js"></script>
+</body>
+</html>

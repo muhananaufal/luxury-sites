@@ -1,0 +1,92 @@
+{
+ "x-lounge": {
+  "q": "lounge"
+ },
+ "x-bar": {
+  "q": "bar"
+ },
+ "x-cocktail": {
+  "q": "cocktail"
+ },
+ "x-whisky": {
+  "q": "whisky"
+ },
+ "x-fireplace": {
+  "q": "fireplace"
+ },
+ "x-armchair": {
+  "q": "armchair"
+ },
+ "x-sofa": {
+  "q": "sofa"
+ },
+ "x-lamp": {
+  "q": "lamp"
+ },
+ "x-bedroom": {
+  "q": "bedroom"
+ },
+ "x-hotel-room": {
+  "q": "hotel room"
+ },
+ "x-interior": {
+  "q": "interior"
+ },
+ "x-restaurant": {
+  "q": "restaurant"
+ },
+ "x-library": {
+  "q": "library"
+ },
+ "x-staircase": {
+  "q": "staircase"
+ },
+ "x-door": {
+  "q": "door"
+ },
+ "x-window": {
+  "q": "window"
+ },
+ "x-candle": {
+  "q": "candle"
+ },
+ "x-wine": {
+  "q": "wine"
+ },
+ "x-building": {
+  "q": "building"
+ },
+ "x-facade": {
+  "q": "facade"
+ },
+ "x-bartender": {
+  "q": "bartender"
+ },
+ "x-chandelier": {
+  "q": "chandelier"
+ },
+ "x-bathroom": {
+  "q": "bathroom"
+ },
+ "x-dining-table": {
+  "q": "dining table"
+ },
+ "x-books": {
+  "q": "books"
+ },
+ "x-vintage": {
+  "q": "vintage"
+ },
+ "x-velvet": {
+  "q": "velvet"
+ },
+ "x-wood-interior": {
+  "q": "wood interior"
+ },
+ "x-night-street": {
+  "q": "night street"
+ },
+ "x-plant": {
+  "q": "plant"
+ }
+}

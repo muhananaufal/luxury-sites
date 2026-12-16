@@ -1,0 +1,46 @@
+/* Sala Nero: parts shared by the home and suite pages (cards, pills, photo drift, scroll motion hooks). */
+
+/* ---------- suite cards ---------- */
+.card { display: flex; flex-direction: column; gap: calc(12 * var(--s)); }
+.card-img { position: relative; overflow: hidden; aspect-ratio: 1; }
+.card.h .card-img { aspect-ratio: 3 / 2; }
+.card-img .par { position: absolute; left: 0; right: 0; top: 0; height: 116%; will-change: transform; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-row { display: flex; justify-content: space-between; align-items: flex-start; height: calc(20px + 10 * var(--s)); }
+.card-title { display: flex; gap: calc(6.048 * var(--f)); font-size: calc(21.6 * var(--f)); line-height: 1; }
+.pills { display: flex; gap: calc(2 * var(--s)); align-items: center; }
+.pill { display: flex; align-items: center; gap: calc(6 * var(--s)); height: calc(20px + 10 * var(--s)); font-size: 15px; line-height: 15px; background: rgba(255, 240, 202, 0.07); }
+.pill > * { opacity: 0.8; }
+.pill.size { border-radius: 2px; padding: calc(5 * var(--s)) calc(8 * var(--s)) calc(5 * var(--s)) calc(6 * var(--s)); }
+.pill.ppl { border-radius: 64px; padding: calc(5 * var(--s)) calc(12 * var(--s)) calc(5 * var(--s)) calc(10 * var(--s)); }
+.pill.extra { border-radius: 64px; padding: calc(5 * var(--s)) calc(12 * var(--s)); }
+.pill svg { width: 20px; height: 20px; }
+.pill sup { font-size: 8px; line-height: 8px; vertical-align: top; margin-left: 1px; }
+
+/* sections below the cream trigger are written dark on the light page */
+.on-cream { color: var(--dark); }
+
+/* ---------- scroll motion hooks (values set by js/scroll-fx.js) ---------- */
+@property --show { syntax: '<number>'; inherits: false; initial-value: 1; }
+[data-fade], [data-show] { opacity: calc(var(--fade, 1) * var(--show, 1)); }
+/* fade-in once in view: 0.4 s ease-in-out, starting a little after the element appears (measured 130 ms) */
+[data-show] { --show: 0; transition: --show 0.4s cubic-bezier(.45, 0, .55, 1) 0.13s; }
+[data-show].in { --show: 1; }
+.box[data-show] { transition-duration: 1s; transition-delay: 0s; }
+
+/* rising words: tilted 8 degrees and pushed down, released with a long ease-out once in view */
+[data-rise], [data-words] { --rise: 100px; }
+.t72[data-rise] { --rise: calc(140 * var(--f)); }
+.t135[data-rise] { --rise: calc(480 * var(--f)); }
+.t100[data-rise] { --rise: calc(400 * var(--f)); }
+.card-title[data-rise] { --rise: calc(50 * var(--f)); }
+[data-rise] .w, [data-words] .w { display: inline-block; transform: translateY(var(--rise)) rotate(8deg); }
+:is([data-rise], [data-words]).in .w { transform: none; transition: transform 1.14s cubic-bezier(.01, .65, .16, 1) calc(var(--i, 0) * 20ms); }
+
+/* photos that drift inside their frame */
+.card-img .par, .host-img .par { top: -8%; }
+
+/* cream page: background eases in 0.5 s, header colours 0.65 s (measured) */
+.bg-layer { transition: background-color 0.5s cubic-bezier(.45, 0, .55, 1) 0.09s; }
+.bar-logo, .nav-link, .nav-pill, .bar .btn { transition-duration: 0.65s; }
+.on-cream .pill { background: rgba(14, 18, 1, 0.07); }
