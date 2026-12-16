@@ -61,5 +61,5 @@
   .foot-logo svg { width: 1203px; height: 150px; }
   .foot-legal { flex-direction: column; align-items: stretch; }
   .foot-legal nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-  .foot-note { font-size: 13px; }
+  .foot-note { font-size: 13px; white-space: normal; }
 }

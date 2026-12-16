@@ -1,7 +1,7 @@
 // Shared page chrome for the Sala Nero study: header, footer and the rolling-letter labels.
-// The wordmark is set in Alike Angular for this study; no mark from the reference is used.
+// The wordmark is set in Alike for this study; no mark from the reference is used.
 
-export const logo = `<svg viewBox="0 0 217 27" aria-label="Sala Nero"><text x="0" y="27" fill="currentColor" font-family="'Alike Angular', Georgia, serif" font-size="37.5" textLength="217" lengthAdjust="spacingAndGlyphs">SALA NERO</text></svg>`;
+export const logo = `<svg viewBox="0 0 217 27" aria-label="Sala Nero"><text x="0" y="26" fill="currentColor" font-family="'Alike', Georgia, serif" font-size="35.4" textLength="217" lengthAdjust="spacingAndGlyphs">SALA NERO</text></svg>`;
 
 export const nav = [['Suites', './index.html#suites'], ['About', '#about'], ['Contact', '#contact']];
 

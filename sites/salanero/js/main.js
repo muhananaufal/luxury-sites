@@ -77,11 +77,11 @@ const footReveal = () => {
   // phones show the footer as it is
   if (isPhone()) { footIn.style.transform = ''; footIn.style.opacity = ''; return; }
   const r = foot.getBoundingClientRect();
-  // measured: from the footer's top entering (p = 0) to the page end (p = 1) it rises from -270 px,
-  // and its opacity runs 0 -> 1 between p = 0.138 and p = 1
+  // measured: from the footer's top entering (p = 0) to the page end (p = 1) it rises from -210 px,
+  // and its opacity runs 0.1 -> 1 (the same at 1440 x 700, 1440 x 900, 1024 x 768 and 1920 x 1080)
   const p = clamp01((innerHeight - r.top) / r.height);
-  footIn.style.transform = `translateY(${(-270 * (1 - p)).toFixed(2)}px)`;
-  footIn.style.opacity = clamp01((p - 0.138) / 0.862).toFixed(3);
+  footIn.style.transform = `translateY(${(-210 * (1 - p)).toFixed(2)}px)`;
+  footIn.style.opacity = (0.1 + 0.9 * p).toFixed(3);
 };
 lenis.on('scroll', footReveal);
 addEventListener('resize', footReveal);
