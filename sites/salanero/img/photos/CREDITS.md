@@ -5,11 +5,11 @@ scaled down for this design study. No attribution is required by the licences; i
 
 | File | Title | Author | Provider | Licence | Source page |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| hero.jpg | Hotel Lounge | Daria Nepriakhina | stocksnap | CC0 | https://stocksnap.io/photo/hotel-lounge-904EAD50B0 |
-| lounge.jpg | Books Library | Janko Ferlic | stocksnap | CC0 | https://stocksnap.io/photo/books-library-6XANS2384I |
-| bar.jpg | Bar Drinks | Kevin Sequeira | stocksnap | CC0 | https://stocksnap.io/photo/bar-drinks-SJTHV6RIVB |
-| host.jpg | Bar Bartender | Leeroy | stocksnap | CC0 | https://stocksnap.io/photo/bar-bartender-B344F5C660 |
-| facade.jpg | Building Facades | Matt Bango | stocksnap | CC0 | https://stocksnap.io/photo/building-facades-BAXJHTLAWN |
+| hero.jpg | Iced cocktail in a textured glass on a wooden table, garnished with purple flowers and a lemon slice, with a dark blurred bar interior in the background. | Guste Cibulskyte | wordpress | CC0 | https://wordpress.org/photos/photo/8516a216ef/ |
+| lounge.jpg | A cozy cafe interior with wooden chairs and tables arranged neatly on a patterned tile floor. Large windows allow natural light to illuminate the space. The decor features rustic elements, creating a warm and inviting atmosphere. | Nilo Velez | wordpress | CC0 | https://wordpress.org/photos/photo/78067a4728/ |
+| bar.jpg | A modern restaurant interior with wooden flooring and neatly arranged dark wooden tables and chairs. Each table is set with silver trays. The lighting is dim and atmospheric, with several pendant lights hanging from the ceiling. | Nilo Velez | wordpress | CC0 | https://wordpress.org/photos/photo/46677d64d9/ |
+| host.jpg | Close-up of a bartender hands squeezing fresh lemon juice through a metal citrus press into a cocktail shaker, with a green bar background. | Guste Cibulskyte | wordpress | CC0 | https://wordpress.org/photos/photo/486a216f78/ |
+| facade.jpg | Bar front in Thessaloniki port | Evangelos Derventzis | wordpress | CC0 | https://wordpress.org/photos/photo/38563952ac/ |
 | suite-1.jpg | Hotel room | Martin Sauter | wordpress | CC0 | https://wordpress.org/photos/photo/13561ef8ec/ |
 | suite-2.jpg | Bedroom Bed | Jay Mantri | stocksnap | CC0 | https://stocksnap.io/photo/bedroom-bed-12B5400E80 |
 | suite-3.jpg | A black and white American Cocker Spaniel relaxing on a comfortable brown leather armchair next to a classic wood-burning stove. | syoichi | wordpress | CC0 | https://wordpress.org/photos/photo/8476a1846f/ |
