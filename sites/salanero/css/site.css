@@ -93,7 +93,7 @@ html.cream .bar .btn.light { background: var(--dark); color: var(--cream); }
 .cursor:not(.on) { visibility: hidden; }
 /* the label shows as soon as the pill starts to grow and hides once it has shrunk back */
 .cursor-label { display: flex; align-items: center; gap: 6px; visibility: hidden; transition: visibility 0s 0.33s; font-size: 17px; line-height: 20.4px; color: var(--cream); white-space: nowrap; }
-.cursor.big { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: rgba(128, 121, 101, 0.44); transition-duration: 0.45s; }
+.cursor.big { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: rgba(255, 240, 202, 0.22); transition-duration: 0.45s; }
 .cursor.is-pill { width: 168px; height: 34px; margin: -17px 0 0 -84px; border-radius: 2px; background: var(--dark); }
 .cursor.is-pill[data-last="map"] { width: 145px; margin-left: -72.5px; }
 /* one pill label per target: suite cards and the map */
@@ -102,7 +102,9 @@ html.cream .bar .btn.light { background: var(--dark); color: var(--cream); }
 .cursor.is-pill .roll .ch { transform: translateY(-100%); }
 .cursor.is-pill .btn-arrow i:first-child { transform: translate(0, 0); }
 .cursor.is-pill .btn-arrow i:last-child { transform: translate(11px, -11px); }
-html.cream .cursor:not(.is-pill, .big) { background: var(--dark); }
+/* the dot inverts what is under it: cream on dark, black on cream (matches the sampled pixels) */
+.cursor { mix-blend-mode: difference; }
+.cursor.is-pill { mix-blend-mode: normal; }
 @media (pointer: coarse), (max-width: 809.98px) { .cursor { display: none; } }
 
 /* ---------- footer ---------- */
