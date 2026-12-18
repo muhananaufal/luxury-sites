@@ -21,8 +21,10 @@
 @media (max-width: 767.98px) { :root { --u: calc(100vw / 375); } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scrollbar-width: none; -webkit-text-size-adjust: 100%; }
-html::-webkit-scrollbar { display: none; }
+/* no scrollbar is drawn anywhere, by choice; wheel, keys and touch still scroll */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { margin: 0; background: var(--ink); color: var(--sand); font-family: var(--sans); font-weight: 400; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
